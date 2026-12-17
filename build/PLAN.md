@@ -26,8 +26,12 @@ analysed Pi v1.1.0 (`abe508e`). Live URL stays `https://pi-analysis-apv.pages.de
 /apps/p4/slides.html            p4 deck
 /roadmap/index.html             this plan + the Pi changelog + the changes in this site edition
 /slides.html                    main deck
+/blog/index.html                long-form index, same source as the pages above
+/blog/<slug>/index.html         one expanded article per overview, package, p4 and roadmap
 /assets/                        css, js, subset fonts, stats.json, pages.json
 ```
+
+`blog/` at the repo root is the Markdown export of those articles (`00-overview.md` …) plus standalone SVGs in `blog/images/`. `build/blog.py` writes it in the same run, from the HTML just generated, so the two editions stay on the same facts.
 
 Shared chrome on every page:
 - the top bar (brand `图解 Pi Agent` + `v1.10.0` badge, a **package switcher** dropdown with status dots that is also visible on mobile, Overview, Roadmap, Slides, language, theme, GitHub at the tag)

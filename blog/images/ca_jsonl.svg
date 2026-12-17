@@ -1,0 +1,135 @@
+<svg class="pd" id="pd-ca_jsonl" viewBox="0 0 1120 684" width="1120" height="684" role="img" aria-label="The session file: JSONL anatomy, write &amp; read paths" xmlns="http://www.w3.org/2000/svg"><style>
+svg.pd{
+  --font:"Inter","Pi CJK","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,"Pi CJK",monospace;
+  --bg:#ffffff;--bg-2:#f7f8fa;--surface:#ffffff;--surface-2:#f9fafb;--border:#e7e9ee;--border-2:#d9dde4;
+  --text:#0b0d12;--text-2:#475061;--text-3:#8a93a3;--accent:#6b4cf6;--accent-2:#8b5cf6;--accent-soft:#f1edff;
+  --code-bg:#f3f4f7;--code-text:#3b2a8a;--shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px -12px rgba(16,24,40,.12);
+  --modes:#f59e0b;--coding:#8b5cf6;--ext:#14b8a6;--agent:#3b82f6;--ai:#10b981;--tui:#ec4899;--infra:#a3adbb;--err:#ef4444;
+  --modes-bg:#fff6e5;--coding-bg:#f2edff;--ext-bg:#e5f8f5;--agent-bg:#e8f0ff;--ai-bg:#e6f7ef;--tui-bg:#fdebf4;--infra-bg:#f3f5f8;
+  --modes-fg:#7a3e06;--coding-fg:#3b1a7a;--ext-fg:#0f4c45;--agent-fg:#1e3a8a;--ai-fg:#064e3b;--tui-fg:#831843;--infra-fg:#334155;
+  color-scheme:light;
+--dg-grid:#e3e7ee;--dg-card:#fbfcfe;--dg-card-top:#ffffff;--dg-card-stroke:#dde2ea;--dg-edge:#97a1b2;--dg-edge-2:#c3cad6;
+  --dg-shadow:rgba(15,23,42,.10);--dg-shadow2:rgba(15,23,42,.07);--dg-step-text:#ffffff;--dg-label:#ffffff;--dg-band:#f6f7f9;--dg-fx:rgba(255,255,255,.95);--accent-c:#6b4cf6--font:"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--mono:ui-monospace,"JetBrains Mono",monospace;}
+svg.pd text.en{display:none!important}
+/* Hand-drawn SVG diagram system: one palette (layer tokens from base.css), light + dark via CSS variables */
+
+:root[data-theme=dark]{--dg-grid:#1b1f29;--dg-card:#131720;--dg-card-top:#181d28;--dg-card-stroke:#2a3141;--dg-edge:#5f6a7e;--dg-edge-2:#3a4252;
+  --dg-shadow:rgba(0,0,0,.55);--dg-shadow2:rgba(0,0,0,.35);--dg-step-text:#0b0d12;--dg-label:#0f1218;--dg-band:#10131a;--dg-fx:rgba(255,255,255,.75);--accent-c:#a78bfa}
+.dg{line-height:1}
+.dg svg.pd{display:block;margin:0 auto;height:auto;max-width:100%}
+.pd{font-family:var(--font);user-select:none;-webkit-user-select:none}
+.pd text{fill:var(--text)}
+.pd .mono{font-family:var(--mono);font-feature-settings:normal}
+.pd .c-modes{--c:var(--modes);--cb:var(--modes-bg);--cf:var(--modes-fg)}
+.pd .c-coding{--c:var(--coding);--cb:var(--coding-bg);--cf:var(--coding-fg)}
+.pd .c-ext{--c:var(--ext);--cb:var(--ext-bg);--cf:var(--ext-fg)}
+.pd .c-agent{--c:var(--agent);--cb:var(--agent-bg);--cf:var(--agent-fg)}
+.pd .c-ai{--c:var(--ai);--cb:var(--ai-bg);--cf:var(--ai-fg)}
+.pd .c-tui{--c:var(--tui);--cb:var(--tui-bg);--cf:var(--tui-fg)}
+.pd .c-infra{--c:#8b95a7;--cb:var(--infra-bg);--cf:var(--infra-fg)}
+:root[data-theme=dark] .pd .c-infra{--c:#7d889c}
+.pd .c-err{--c:var(--err);--cb:color-mix(in srgb,var(--err) 10%,var(--surface));--cf:var(--err)}
+.pd .c-accent{--c:var(--accent-c);--cb:var(--accent-soft);--cf:var(--accent)}
+.pd .c-term{--c:var(--text);--cb:var(--text);--cf:var(--bg)}
+/* containers */
+.pd .grp-bg{fill:color-mix(in srgb,var(--c) 5.5%,var(--surface));stroke:color-mix(in srgb,var(--c) 34%,transparent);stroke-width:1}
+.pd .grp.dash .grp-bg{stroke-dasharray:5 4;fill:color-mix(in srgb,var(--c) 3%,var(--surface))}
+.pd .grp .tile{fill:color-mix(in srgb,var(--c) 16%,transparent)}
+.pd .grp-t{fill:var(--cf)}
+.pd .grp-s{fill:var(--text-3)}
+.pd .band{fill:var(--dg-band);stroke:var(--border);stroke-dasharray:3 4}
+.pd .band-s{fill:color-mix(in srgb,var(--c) 6%,transparent);stroke:none}
+/* nodes */
+.pd .card{fill:url(#pd-card);stroke:var(--dg-card-stroke);stroke-width:1}
+.pd .nd.strong .card{stroke:color-mix(in srgb,var(--c) 60%,var(--dg-card-stroke));stroke-width:1.25}
+.pd .nd .topbar{fill:var(--c)}
+.pd .nd .tile{fill:color-mix(in srgb,var(--c) 15%,transparent)}
+.pd .ico{fill:none;stroke:var(--c);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pd .n-t{fill:var(--text)}
+.pd .n-s{fill:var(--text-2)}
+.pd .nd .tag{fill:color-mix(in srgb,var(--c) 14%,transparent)}
+.pd .tag-t{fill:var(--cf)}
+.pd .k-tint .card{fill:color-mix(in srgb,var(--c) 9%,var(--surface));stroke:color-mix(in srgb,var(--c) 45%,transparent)}
+.pd .k-term .card{fill:var(--c);stroke:none}
+.pd .k-term .n-t,.pd .k-term .n-s{fill:var(--bg)}
+.pd .k-term .tile{fill:color-mix(in srgb,var(--bg) 18%,transparent)}
+.pd .k-term .ico{stroke:var(--bg)}
+.pd .k-pill .card{fill:color-mix(in srgb,var(--c) 10%,var(--surface));stroke:color-mix(in srgb,var(--c) 50%,transparent)}
+.pd .k-pill .n-t{fill:var(--cf)}
+.pd .k-dec .card{fill:var(--surface);stroke:color-mix(in srgb,var(--c) 55%,var(--dg-card-stroke));stroke-dasharray:4 3}
+.pd .decg{fill:color-mix(in srgb,var(--c) 22%,transparent);stroke:var(--c);stroke-width:1.3}
+.pd .k-err .card{fill:color-mix(in srgb,var(--err) 7%,var(--surface));stroke:color-mix(in srgb,var(--err) 55%,transparent)}
+.pd .k-err .n-t{fill:color-mix(in srgb,var(--err) 80%,var(--text))}
+.pd .k-ghost .card{fill:transparent;stroke:var(--dg-card-stroke);stroke-dasharray:4 3;filter:none}
+.pd .k-ghost .n-t{fill:var(--text-3)}
+.pd .k-ghost .n-s{fill:var(--text-3)}
+/* chips */
+.pd .chipg rect{fill:color-mix(in srgb,var(--c) 10%,var(--surface));stroke:color-mix(in srgb,var(--c) 32%,transparent)}
+.pd .chipg .chip-t{fill:var(--cf)}
+.pd .chipg .dot{fill:var(--c)}
+.pd .chipg.plain rect{fill:var(--surface);stroke:var(--dg-card-stroke)}
+.pd .chipg.plain .chip-t{fill:var(--text-2)}
+.pd .chipg.solid rect{fill:var(--c);stroke:none}
+.pd .chipg.solid .chip-t{fill:var(--dg-step-text)}
+/* edges */
+.pd .ed .ln{fill:none;stroke:var(--dg-edge);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pd .ed .ah{fill:var(--dg-edge);stroke:var(--dg-edge);stroke-width:.8;stroke-linejoin:round}
+.pd .ed.k-main .ln,.pd .ed[class*=" c-"] .ln{stroke:var(--c)}
+.pd .ed.k-main .ln{stroke-width:2}
+.pd .ed.k-main .ah,.pd .ed[class*=" c-"] .ah{fill:var(--c);stroke:var(--c)}
+.pd .ed.k-event .ln,.pd .ed.k-dev .ln{stroke-dasharray:5 4}
+.pd .ed.k-ref .ln{stroke-dasharray:1.5 4;stroke-width:1.6}
+.pd .ed.k-err .ln{stroke:var(--err);stroke-dasharray:5 4}
+.pd .ed.k-err .ah{fill:var(--err);stroke:var(--err)}
+.pd .ed.k-faint .ln{stroke:var(--dg-edge-2)}
+.pd .ed.k-faint .ah{fill:var(--dg-edge-2);stroke:var(--dg-edge-2)}
+.pd .ed .fx{fill:none;stroke:var(--dg-fx);stroke-width:1.2;stroke-dasharray:2 14;stroke-linecap:round;animation:pd-flow 1.6s linear infinite;opacity:.9}
+@keyframes pd-flow{to{stroke-dashoffset:-32}}
+.pd .el rect{fill:var(--dg-label);stroke:var(--dg-card-stroke)}
+.pd .el .el-t{fill:var(--text-2)}
+.pd .el[class*=" c-"] rect{fill:color-mix(in srgb,var(--c) 8%,var(--dg-label));stroke:color-mix(in srgb,var(--c) 40%,transparent)}
+.pd .el[class*=" c-"] .el-t{fill:var(--cf)}
+.pd .el.err rect{fill:color-mix(in srgb,var(--err) 7%,var(--dg-label));stroke:color-mix(in srgb,var(--err) 45%,transparent)}
+.pd .el.err .el-t{fill:color-mix(in srgb,var(--err) 85%,var(--text))}
+.pd .ed .mk{stroke:var(--dg-edge);stroke-width:1.3;stroke-linejoin:round}
+.pd .ed .mk.diamond{fill:var(--dg-edge)}
+.pd .ed .mk.odiamond,.pd .ed .mk.tri{fill:var(--surface)}
+.pd .ed[class*=" c-"] .mk{stroke:var(--c)}
+.pd .ed[class*=" c-"] .mk.diamond{fill:var(--c)}
+.pd .stp circle{fill:var(--c);stroke:var(--surface);stroke-width:2}
+.pd .stp text{fill:var(--dg-step-text);font-family:var(--font)}
+.pd .faint{fill:var(--text-3)}
+.pd .muted{fill:var(--text-2)}
+.pd .strongt{fill:var(--text)}
+.pd .cf{fill:var(--cf)}
+.pd .lg-t{fill:var(--text-2)}
+.pd .lg-sw{fill:color-mix(in srgb,var(--c) 18%,var(--surface));stroke:var(--c)}
+.pd .rule{stroke:var(--border);stroke-width:1}
+.pd .rule-d{stroke:var(--border-2);stroke-width:1;stroke-dasharray:3 4}
+.pd .life{stroke:var(--dg-edge-2);stroke-width:1.2;stroke-dasharray:3 4}
+.pd .act{fill:color-mix(in srgb,var(--c) 22%,var(--surface));stroke:color-mix(in srgb,var(--c) 70%,transparent);stroke-width:1}
+.pd .fillc{fill:var(--c)}
+.pd .fillcb{fill:color-mix(in srgb,var(--c) 14%,var(--surface));stroke:color-mix(in srgb,var(--c) 45%,transparent)}
+.pd .codebg{fill:var(--code-bg);stroke:var(--border)}
+.pd .hl-row{fill:color-mix(in srgb,var(--accent-c) 9%,transparent)}
+/* hover focus */
+.pd .nd,.pd .ed,.pd .el,.pd .chipg{transition:opacity .18s ease}
+.pd .nd{cursor:default}
+.pd.focus .nd:not(.on),.pd.focus .ed:not(.on){opacity:.18}
+.pd.focus .nd.on .card{stroke:var(--c);stroke-width:1.6}
+.pd.focus .ed.on .ln{stroke-width:2.2}
+@media (prefers-reduced-motion:reduce){.pd .ed .fx{display:none}}
+
+.pd .uml-h{fill:var(--cb)}
+.pd .k-uml .card{fill:var(--dg-card)}
+</style><defs>
+<pattern id="pd-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" style="fill:var(--dg-grid)"/></pattern>
+<linearGradient id="pd-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--dg-card-top)"/><stop offset="1" style="stop-color:var(--dg-card)"/></linearGradient>
+<filter id="pd-sh" x="-8%" y="-12%" width="116%" height="150%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="0.6" result="b1"/><feOffset in="b1" dy="0.6" result="o1"/>
+<feFlood style="flood-color:var(--dg-shadow)" result="c1"/><feComposite in="c1" in2="o1" operator="in" result="s1"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b2"/><feOffset in="b2" dy="4" result="o2"/>
+<feFlood style="flood-color:var(--dg-shadow2)" result="c2"/><feComposite in="c2" in2="o2" operator="in" result="s2"/>
+<feMerge><feMergeNode in="s2"/><feMergeNode in="s1"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs><rect x="0" y="0" width="1120" height="684" fill="var(--bg)"/><title>The session file: JSONL anatomy, write &amp; read paths</title><rect class="pd-grid" x="0" y="0" width="1120" height="684" fill="url(#pd-dots)"/><rect class="codebg" x="24" y="52" width="520" height="84" rx="8"/><rect class="codebg" x="24" y="160" width="520" height="169" rx="8"/><g class="grp c-coding" data-id="et"><rect class="grp-bg" x="568" y="52" width="536" height="252" rx="16"/><rect class="tile" x="582" y="64" width="22" height="22" rx="6"/><g class="ico" transform="translate(585.0,67.0) scale(0.6667)"><path d="M8.5 3.5c-2 0-3 1-3 3v2.3c0 1.4-.8 2.4-2 3.2 1.2.8 2 1.8 2 3.2v2.3c0 2 1 3 3 3M15.5 3.5c2 0 3 1 3 3v2.3c0 1.4.8 2.4 2 3.2-1.2.8-2 1.8-2 3.2v2.3c0 2-1 3-3 3"/></g><text class="zh grp-t" x="612.0" y="79.5" font-size="12.5" font-weight="650">条目类型</text><text class="en grp-t" x="612.0" y="79.5" font-size="12.5" font-weight="650">Entry types</text><text class="zh grp-s" x="691.9" y="79.5" font-size="11.5" font-weight="450">11 种 · 都有 id / parentId / timestamp</text><text class="en grp-s" x="691.9" y="79.5" font-size="11.5" font-weight="450">11 kinds · all carry id / parentId / timestamp</text></g><g class="ed k-main c-coding " data-a="w0" data-b="w1"><path class="ln" d="M220.0 403.0L241.0 403.0"/><path class="ah" d="M247.0 403.0L239.0 407.2Q241.0 403.0 239.0 398.8Z"/></g><g class="ed k-main c-coding " data-a="w1" data-b="w2"><path class="ln" d="M443.0 403.0L464.0 403.0"/><path class="ah" d="M470.0 403.0L462.0 407.2Q464.0 403.0 462.0 398.8Z"/></g><g class="ed k-main c-coding " data-a="w2" data-b="w3"><path class="ln" d="M666.0 403.0L687.0 403.0"/><path class="ah" d="M693.0 403.0L685.0 407.2Q687.0 403.0 685.0 398.8Z"/></g><g class="ed k-main c-coding " data-a="w3" data-b="w4"><path class="ln" d="M889.0 403.0L910.0 403.0"/><path class="ah" d="M916.0 403.0L908.0 407.2Q910.0 403.0 908.0 398.8Z"/></g><g class="ed k-main c-agent " data-a="r0" data-b="r1"><path class="ln" d="M194.0 523.0L200.0 523.0"/><path class="ah" d="M206.0 523.0L198.0 527.2Q200.0 523.0 198.0 518.8Z"/></g><g class="ed k-main c-agent " data-a="r1" data-b="r2"><path class="ln" d="M468.0 523.0L474.0 523.0"/><path class="ah" d="M480.0 523.0L472.0 527.2Q474.0 523.0 472.0 518.8Z"/></g><g class="ed k-main c-agent " data-a="r2" data-b="r3"><path class="ln" d="M612.0 523.0L618.0 523.0"/><path class="ah" d="M624.0 523.0L616.0 527.2Q618.0 523.0 616.0 518.8Z"/></g><g class="ed k-main c-agent " data-a="r3" data-b="r4"><path class="ln" d="M872.0 523.0L878.0 523.0"/><path class="ah" d="M884.0 523.0L876.0 527.2Q878.0 523.0 876.0 518.8Z"/></g><g class="chipg c-coding "><rect x="700.0" y="100.0" width="56.0" height="21" rx="6"/><text class="chip-t mono" x="707.0" y="114.1" font-size="10" font-weight="550">message</text></g><g class="chipg c-coding "><rect x="762.0" y="100.0" width="98.0" height="21" rx="6"/><text class="chip-t mono" x="769.0" y="114.1" font-size="10" font-weight="550">custom_message</text></g><g class="chipg c-modes "><rect x="700.0" y="134.0" width="86.0" height="21" rx="6"/><text class="chip-t mono" x="707.0" y="148.1" font-size="10" font-weight="550">model_change</text></g><g class="chipg c-modes "><rect x="792.0" y="134.0" width="140.0" height="21" rx="6"/><text class="chip-t mono" x="799.0" y="148.1" font-size="10" font-weight="550">thinking_level_change</text></g><g class="chipg c-modes "><rect x="938.0" y="134.0" width="86.0" height="21" rx="6"/><text class="chip-t mono" x="945.0" y="148.1" font-size="10" font-weight="550">session_info</text></g><g class="chipg c-modes "><rect x="1030.0" y="134.0" width="44.0" height="21" rx="6"/><text class="chip-t mono" x="1037.0" y="148.1" font-size="10" font-weight="550">label</text></g><g class="chipg c-ext "><rect x="700.0" y="168.0" width="74.0" height="21" rx="6"/><text class="chip-t mono" x="707.0" y="182.1" font-size="10" font-weight="550">compaction</text></g><g class="chipg c-ext "><rect x="780.0" y="168.0" width="98.0" height="21" rx="6"/><text class="chip-t mono" x="787.0" y="182.1" font-size="10" font-weight="550">branch_summary</text></g><g class="chipg c-ext "><rect x="884.0" y="168.0" width="86.0" height="21" rx="6"/><text class="chip-t mono" x="891.0" y="182.1" font-size="10" font-weight="550">context_edit</text></g><g class="chipg c-infra "><rect x="700.0" y="202.0" width="44.0" height="21" rx="6"/><text class="chip-t mono" x="707.0" y="216.1" font-size="10" font-weight="550">usage</text></g><g class="chipg c-infra "><rect x="750.0" y="202.0" width="50.0" height="21" rx="6"/><text class="chip-t mono" x="757.0" y="216.1" font-size="10" font-weight="550">custom</text></g><g class="nd c-coding k-card" data-id="w0"><rect class="card" x="24" y="376" width="196" height="54" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="36.0" y="399.7" font-size="11" font-weight="620">appendMessage() …</text><text class="zh n-s" x="36.0" y="414.3" font-size="9.6" font-weight="450">append*() 方法之一</text><text class="en n-s" x="36.0" y="414.3" font-size="9.6" font-weight="450">one of the append*() methods</text></g><g class="nd c-coding k-card" data-id="w1"><rect class="card" x="247" y="376" width="196" height="54" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="259.0" y="399.7" font-size="11" font-weight="620">_appendEntry(e)</text><text class="zh n-s" x="259.0" y="414.3" font-size="9.6" font-weight="450">入内存索引 · leafId = e.id</text><text class="en n-s" x="259.0" y="414.3" font-size="9.6" font-weight="450">index in memory · leafId = e.id</text></g><g class="nd c-err k-dec" data-id="w2"><rect class="card" x="470" y="376" width="196" height="54" rx="10" filter="url(#pd-sh)"/><path class="decg" d="M487 397.0l6 6-6 6-6-6z"/><text class="zh n-t" x="499.0" y="399.8" font-size="11.5" font-weight="620">还没有对话？</text><text class="en n-t" x="499.0" y="399.8" font-size="11.5" font-weight="620">no conversation yet?</text><text class="zh n-s" x="499.0" y="415.0" font-size="9.6" font-weight="450">只有设置条目 → 不建文件</text><text class="en n-s" x="499.0" y="415.0" font-size="9.6" font-weight="450">setup entries only → no file</text></g><g class="nd c-coding k-card" data-id="w3"><rect class="card" x="693" y="376" width="196" height="54" rx="10" filter="url(#pd-sh)"/><text class="zh n-t" x="705.0" y="399.8" font-size="11.5" font-weight="620">首次 user / assistant</text><text class="en n-t" x="705.0" y="399.8" font-size="11.5" font-weight="620">first user / assistant</text><text class="zh n-s" x="705.0" y="415.0" font-size="9.6" font-weight="450">openSync(&quot;wx&quot;) 写出全部缓冲</text><text class="en n-s" x="705.0" y="415.0" font-size="9.6" font-weight="450">openSync(&quot;wx&quot;) flushes the buffer</text></g><g class="nd c-coding k-card" data-id="w4"><rect class="card" x="916" y="376" width="196" height="54" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="928.0" y="399.7" font-size="11" font-weight="620">appendFileSync()</text><text class="zh n-s" x="928.0" y="414.3" font-size="9.6" font-weight="450">之后每条追加一行</text><text class="en n-s" x="928.0" y="414.3" font-size="9.6" font-weight="450">one line per entry afterwards</text></g><g class="nd c-ai k-card" data-id="r0"><rect class="card" x="24" y="496" width="170" height="54" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="36.0" y="519.8" font-size="10.5" font-weight="620">loadEntriesFromFile()</text><text class="zh n-s" x="36.0" y="533.6" font-size="9.4" font-weight="450">逐行解析，跳过坏行</text><text class="en n-s" x="36.0" y="533.6" font-size="9.4" font-weight="450">line by line, skips bad lines</text></g><g class="nd c-ai k-card" data-id="r1"><rect class="card" x="206" y="496" width="262" height="54" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="218.0" y="519.8" font-size="10.5" font-weight="620">migrate → v3</text><text class="zh n-s" x="218.0" y="533.6" font-size="9.4" font-weight="450">v1→v2 补 id · v2→v3 hookMessage→custom</text><text class="en n-s" x="218.0" y="533.6" font-size="9.4" font-weight="450">v1→v2 ids · v2→v3 hookMessage→custom</text></g><g class="nd c-ai k-card" data-id="r2"><rect class="card" x="480" y="496" width="132" height="54" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="492.0" y="519.8" font-size="10.5" font-weight="620">_rewriteFile()</text><text class="zh n-s" x="492.0" y="533.6" font-size="9.4" font-weight="450">迁移后整体重写</text><text class="en n-s" x="492.0" y="533.6" font-size="9.4" font-weight="450">rewrite if migrated</text></g><g class="nd c-agent k-card strong" data-id="r3"><rect class="card" x="624" y="496" width="248" height="54" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="636.0" y="519.8" font-size="10.5" font-weight="620">buildSessionProjection(leaf)</text><text class="zh n-s" x="636.0" y="533.6" font-size="9.4" font-weight="450">根→leaf · context_edit · 最新压缩</text><text class="en n-s" x="636.0" y="533.6" font-size="9.4" font-weight="450">root→leaf · context_edit · newest compaction</text></g><g class="nd c-agent k-card" data-id="r4"><rect class="card" x="884" y="496" width="212" height="54" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="896.0" y="519.8" font-size="10.5" font-weight="620">SessionContext</text><text class="n-s" x="896.0" y="533.6" font-size="9.4" font-weight="450">messages · model · thinkingLevel</text></g><text class="zh faint" x="36.0" y="73.0" font-size="10" font-weight="650" letter-spacing=".04em">位置：每个 cwd 一个目录</text><text class="en faint" x="36.0" y="73.0" font-size="10" font-weight="650" letter-spacing=".04em">LOCATION: one directory per cwd</text><text class="muted mono" x="36.0" y="94.0" font-size="10.5" font-weight="450">~/.pi/agent/sessions/</text><text class="muted mono" x="50.0" y="110.0" font-size="10.5" font-weight="450">--home-me-proj--/</text><text class="strongt mono" x="64.0" y="126.0" font-size="10.5" font-weight="600">2026-10-07T09-12-33-123Z_&lt;uuidv7&gt;.jsonl</text><text class="zh faint" x="36.0" y="181.0" font-size="10" font-weight="650" letter-spacing=".04em">内容：第 1 行是头，其余每行一个条目</text><text class="en faint" x="36.0" y="181.0" font-size="10" font-weight="650" letter-spacing=".04em">CONTENT: line 1 is the header, one entry per line after</text><text class="strongt mono" x="36.0" y="205.0" font-size="9.6" font-weight="600">{&quot;type&quot;:&quot;session&quot;,&quot;version&quot;:3,&quot;id&quot;:&quot;…&quot;,&quot;cwd&quot;:&quot;/home/me/proj&quot;}</text><text class="muted mono" x="36.0" y="224.0" font-size="9.6" font-weight="450">{&quot;type&quot;:&quot;model_change&quot;,&quot;id&quot;:&quot;a1&quot;,&quot;parentId&quot;:null,…}</text><text class="muted mono" x="36.0" y="243.0" font-size="9.6" font-weight="450">{&quot;type&quot;:&quot;thinking_level_change&quot;,&quot;id&quot;:&quot;b2&quot;,&quot;parentId&quot;:&quot;a1&quot;}</text><text class="muted mono" x="36.0" y="262.0" font-size="9.6" font-weight="450">{&quot;type&quot;:&quot;message&quot;,&quot;id&quot;:&quot;c3&quot;,&quot;parentId&quot;:&quot;b2&quot;,&quot;message&quot;:{role:&quot;user&quot;}}</text><text class="muted mono" x="36.0" y="281.0" font-size="9.6" font-weight="450">{&quot;type&quot;:&quot;message&quot;,&quot;id&quot;:&quot;d4&quot;,&quot;parentId&quot;:&quot;c3&quot;,…assistant}</text><text class="muted mono" x="36.0" y="300.0" font-size="9.6" font-weight="450">{&quot;type&quot;:&quot;compaction&quot;,&quot;id&quot;:&quot;e5&quot;,&quot;firstKeptEntryId&quot;:&quot;c3&quot;,…}</text><text class="zh muted mono" x="36.0" y="319.0" font-size="9.6" font-weight="450">{&quot;type&quot;:&quot;message&quot;,&quot;id&quot;:&quot;f6&quot;,&quot;parentId&quot;:&quot;c3&quot;,…}  ← 分支</text><text class="en muted mono" x="36.0" y="319.0" font-size="9.6" font-weight="450">{&quot;type&quot;:&quot;message&quot;,&quot;id&quot;:&quot;f6&quot;,&quot;parentId&quot;:&quot;c3&quot;,…}  ← branch</text><text class="zh faint" x="588.0" y="114.0" font-size="10.5" font-weight="650">对话</text><text class="en faint" x="588.0" y="114.0" font-size="10.5" font-weight="650">conversation</text><text class="zh faint" x="588.0" y="148.0" font-size="10.5" font-weight="650">状态</text><text class="en faint" x="588.0" y="148.0" font-size="10.5" font-weight="650">state</text><text class="zh faint" x="588.0" y="182.0" font-size="10.5" font-weight="650">上下文改写</text><text class="en faint" x="588.0" y="182.0" font-size="10.5" font-weight="650">context rewrites</text><text class="zh faint" x="588.0" y="216.0" font-size="10.5" font-weight="650">记账</text><text class="en faint" x="588.0" y="216.0" font-size="10.5" font-weight="650">bookkeeping</text><text class="zh muted" x="588.0" y="254.0" font-size="10" font-weight="450">CustomMessage / bashExecution 等宿主消息不直接作为 message 写入；</text><text class="en muted" x="588.0" y="254.0" font-size="10" font-weight="450">Host messages (custom, bashExecution) are not written as plain message entries;</text><text class="zh muted" x="588.0" y="272.0" font-size="10" font-weight="450">压缩与分支摘要必须是顶层条目。</text><text class="en muted" x="588.0" y="272.0" font-size="10" font-weight="450">compaction and branch summaries must be top-level entries.</text><text class="zh faint" x="24.0" y="366.0" font-size="10.5" font-weight="700" letter-spacing=".08em">写入路径</text><text class="en faint" x="24.0" y="366.0" font-size="10.5" font-weight="700" letter-spacing=".08em">WRITE PATH</text><text class="zh faint" x="24.0" y="486.0" font-size="10.5" font-weight="700" letter-spacing=".08em">读取路径</text><text class="en faint" x="24.0" y="486.0" font-size="10.5" font-weight="700" letter-spacing=".08em">READ PATH</text><text class="zh faint" x="24.0" y="592.0" font-size="10.5" font-weight="450">分支不是复制：fork / navigateTree 只移动 leafId，或用 createBranchedSession() 把根到 leaf 的路径写进新文件。</text><text class="en faint" x="24.0" y="592.0" font-size="10.5" font-weight="450">Branching copies nothing: fork / navigateTree just moves leafId, or createBranchedSession() writes the root → leaf path into a new file.</text><text class="zh faint" x="24.0" y="612.0" font-size="10.5" font-weight="450">SessionManager.inMemory() 用于 --no-session、--help、测试：同一套 API，只是从不落盘。</text><text class="en faint" x="24.0" y="612.0" font-size="10.5" font-weight="450">SessionManager.inMemory() backs --no-session, --help and tests: the same API, never written to disk.</text><g class="lg"><g class="ed k-main c-accent"><path class="ln" d="M24.0 664h22"/><path class="ah" d="M52.0 664l-8 -4.2q2 4.2 0 8.4z"/></g><text class="zh lg-t" x="60.0" y="668.0" font-size="11" font-weight="500">数据流</text><text class="en lg-t" x="60.0" y="668.0" font-size="11" font-weight="500">data flow</text><rect class="lg-sw c-coding" x="130.6" y="658" width="14" height="12" rx="3.5"/><text class="zh lg-t" x="150.6" y="668.0" font-size="11" font-weight="500">写入</text><text class="en lg-t" x="150.6" y="668.0" font-size="11" font-weight="500">write</text><rect class="lg-sw c-ai" x="198.9" y="658" width="14" height="12" rx="3.5"/><text class="zh lg-t" x="218.9" y="668.0" font-size="11" font-weight="500">加载与迁移</text><text class="en lg-t" x="218.9" y="668.0" font-size="11" font-weight="500">load &amp; migrate</text><rect class="lg-sw c-agent" x="316.4" y="658" width="14" height="12" rx="3.5"/><text class="zh lg-t" x="336.4" y="668.0" font-size="11" font-weight="500">投影成上下文</text><text class="en lg-t" x="336.4" y="668.0" font-size="11" font-weight="500">project into context</text></g></svg>

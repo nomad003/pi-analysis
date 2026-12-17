@@ -1,0 +1,135 @@
+<svg class="pd" id="pd-modes" viewBox="0 0 1120 504" width="1120" height="504" role="img" aria-label="Run modes" xmlns="http://www.w3.org/2000/svg"><style>
+svg.pd{
+  --font:"Inter","Pi CJK","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,"Pi CJK",monospace;
+  --bg:#ffffff;--bg-2:#f7f8fa;--surface:#ffffff;--surface-2:#f9fafb;--border:#e7e9ee;--border-2:#d9dde4;
+  --text:#0b0d12;--text-2:#475061;--text-3:#8a93a3;--accent:#6b4cf6;--accent-2:#8b5cf6;--accent-soft:#f1edff;
+  --code-bg:#f3f4f7;--code-text:#3b2a8a;--shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px -12px rgba(16,24,40,.12);
+  --modes:#f59e0b;--coding:#8b5cf6;--ext:#14b8a6;--agent:#3b82f6;--ai:#10b981;--tui:#ec4899;--infra:#a3adbb;--err:#ef4444;
+  --modes-bg:#fff6e5;--coding-bg:#f2edff;--ext-bg:#e5f8f5;--agent-bg:#e8f0ff;--ai-bg:#e6f7ef;--tui-bg:#fdebf4;--infra-bg:#f3f5f8;
+  --modes-fg:#7a3e06;--coding-fg:#3b1a7a;--ext-fg:#0f4c45;--agent-fg:#1e3a8a;--ai-fg:#064e3b;--tui-fg:#831843;--infra-fg:#334155;
+  color-scheme:light;
+--dg-grid:#e3e7ee;--dg-card:#fbfcfe;--dg-card-top:#ffffff;--dg-card-stroke:#dde2ea;--dg-edge:#97a1b2;--dg-edge-2:#c3cad6;
+  --dg-shadow:rgba(15,23,42,.10);--dg-shadow2:rgba(15,23,42,.07);--dg-step-text:#ffffff;--dg-label:#ffffff;--dg-band:#f6f7f9;--dg-fx:rgba(255,255,255,.95);--accent-c:#6b4cf6--font:"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--mono:ui-monospace,"JetBrains Mono",monospace;}
+svg.pd text.en{display:none!important}
+/* Hand-drawn SVG diagram system: one palette (layer tokens from base.css), light + dark via CSS variables */
+
+:root[data-theme=dark]{--dg-grid:#1b1f29;--dg-card:#131720;--dg-card-top:#181d28;--dg-card-stroke:#2a3141;--dg-edge:#5f6a7e;--dg-edge-2:#3a4252;
+  --dg-shadow:rgba(0,0,0,.55);--dg-shadow2:rgba(0,0,0,.35);--dg-step-text:#0b0d12;--dg-label:#0f1218;--dg-band:#10131a;--dg-fx:rgba(255,255,255,.75);--accent-c:#a78bfa}
+.dg{line-height:1}
+.dg svg.pd{display:block;margin:0 auto;height:auto;max-width:100%}
+.pd{font-family:var(--font);user-select:none;-webkit-user-select:none}
+.pd text{fill:var(--text)}
+.pd .mono{font-family:var(--mono);font-feature-settings:normal}
+.pd .c-modes{--c:var(--modes);--cb:var(--modes-bg);--cf:var(--modes-fg)}
+.pd .c-coding{--c:var(--coding);--cb:var(--coding-bg);--cf:var(--coding-fg)}
+.pd .c-ext{--c:var(--ext);--cb:var(--ext-bg);--cf:var(--ext-fg)}
+.pd .c-agent{--c:var(--agent);--cb:var(--agent-bg);--cf:var(--agent-fg)}
+.pd .c-ai{--c:var(--ai);--cb:var(--ai-bg);--cf:var(--ai-fg)}
+.pd .c-tui{--c:var(--tui);--cb:var(--tui-bg);--cf:var(--tui-fg)}
+.pd .c-infra{--c:#8b95a7;--cb:var(--infra-bg);--cf:var(--infra-fg)}
+:root[data-theme=dark] .pd .c-infra{--c:#7d889c}
+.pd .c-err{--c:var(--err);--cb:color-mix(in srgb,var(--err) 10%,var(--surface));--cf:var(--err)}
+.pd .c-accent{--c:var(--accent-c);--cb:var(--accent-soft);--cf:var(--accent)}
+.pd .c-term{--c:var(--text);--cb:var(--text);--cf:var(--bg)}
+/* containers */
+.pd .grp-bg{fill:color-mix(in srgb,var(--c) 5.5%,var(--surface));stroke:color-mix(in srgb,var(--c) 34%,transparent);stroke-width:1}
+.pd .grp.dash .grp-bg{stroke-dasharray:5 4;fill:color-mix(in srgb,var(--c) 3%,var(--surface))}
+.pd .grp .tile{fill:color-mix(in srgb,var(--c) 16%,transparent)}
+.pd .grp-t{fill:var(--cf)}
+.pd .grp-s{fill:var(--text-3)}
+.pd .band{fill:var(--dg-band);stroke:var(--border);stroke-dasharray:3 4}
+.pd .band-s{fill:color-mix(in srgb,var(--c) 6%,transparent);stroke:none}
+/* nodes */
+.pd .card{fill:url(#pd-card);stroke:var(--dg-card-stroke);stroke-width:1}
+.pd .nd.strong .card{stroke:color-mix(in srgb,var(--c) 60%,var(--dg-card-stroke));stroke-width:1.25}
+.pd .nd .topbar{fill:var(--c)}
+.pd .nd .tile{fill:color-mix(in srgb,var(--c) 15%,transparent)}
+.pd .ico{fill:none;stroke:var(--c);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pd .n-t{fill:var(--text)}
+.pd .n-s{fill:var(--text-2)}
+.pd .nd .tag{fill:color-mix(in srgb,var(--c) 14%,transparent)}
+.pd .tag-t{fill:var(--cf)}
+.pd .k-tint .card{fill:color-mix(in srgb,var(--c) 9%,var(--surface));stroke:color-mix(in srgb,var(--c) 45%,transparent)}
+.pd .k-term .card{fill:var(--c);stroke:none}
+.pd .k-term .n-t,.pd .k-term .n-s{fill:var(--bg)}
+.pd .k-term .tile{fill:color-mix(in srgb,var(--bg) 18%,transparent)}
+.pd .k-term .ico{stroke:var(--bg)}
+.pd .k-pill .card{fill:color-mix(in srgb,var(--c) 10%,var(--surface));stroke:color-mix(in srgb,var(--c) 50%,transparent)}
+.pd .k-pill .n-t{fill:var(--cf)}
+.pd .k-dec .card{fill:var(--surface);stroke:color-mix(in srgb,var(--c) 55%,var(--dg-card-stroke));stroke-dasharray:4 3}
+.pd .decg{fill:color-mix(in srgb,var(--c) 22%,transparent);stroke:var(--c);stroke-width:1.3}
+.pd .k-err .card{fill:color-mix(in srgb,var(--err) 7%,var(--surface));stroke:color-mix(in srgb,var(--err) 55%,transparent)}
+.pd .k-err .n-t{fill:color-mix(in srgb,var(--err) 80%,var(--text))}
+.pd .k-ghost .card{fill:transparent;stroke:var(--dg-card-stroke);stroke-dasharray:4 3;filter:none}
+.pd .k-ghost .n-t{fill:var(--text-3)}
+.pd .k-ghost .n-s{fill:var(--text-3)}
+/* chips */
+.pd .chipg rect{fill:color-mix(in srgb,var(--c) 10%,var(--surface));stroke:color-mix(in srgb,var(--c) 32%,transparent)}
+.pd .chipg .chip-t{fill:var(--cf)}
+.pd .chipg .dot{fill:var(--c)}
+.pd .chipg.plain rect{fill:var(--surface);stroke:var(--dg-card-stroke)}
+.pd .chipg.plain .chip-t{fill:var(--text-2)}
+.pd .chipg.solid rect{fill:var(--c);stroke:none}
+.pd .chipg.solid .chip-t{fill:var(--dg-step-text)}
+/* edges */
+.pd .ed .ln{fill:none;stroke:var(--dg-edge);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pd .ed .ah{fill:var(--dg-edge);stroke:var(--dg-edge);stroke-width:.8;stroke-linejoin:round}
+.pd .ed.k-main .ln,.pd .ed[class*=" c-"] .ln{stroke:var(--c)}
+.pd .ed.k-main .ln{stroke-width:2}
+.pd .ed.k-main .ah,.pd .ed[class*=" c-"] .ah{fill:var(--c);stroke:var(--c)}
+.pd .ed.k-event .ln,.pd .ed.k-dev .ln{stroke-dasharray:5 4}
+.pd .ed.k-ref .ln{stroke-dasharray:1.5 4;stroke-width:1.6}
+.pd .ed.k-err .ln{stroke:var(--err);stroke-dasharray:5 4}
+.pd .ed.k-err .ah{fill:var(--err);stroke:var(--err)}
+.pd .ed.k-faint .ln{stroke:var(--dg-edge-2)}
+.pd .ed.k-faint .ah{fill:var(--dg-edge-2);stroke:var(--dg-edge-2)}
+.pd .ed .fx{fill:none;stroke:var(--dg-fx);stroke-width:1.2;stroke-dasharray:2 14;stroke-linecap:round;animation:pd-flow 1.6s linear infinite;opacity:.9}
+@keyframes pd-flow{to{stroke-dashoffset:-32}}
+.pd .el rect{fill:var(--dg-label);stroke:var(--dg-card-stroke)}
+.pd .el .el-t{fill:var(--text-2)}
+.pd .el[class*=" c-"] rect{fill:color-mix(in srgb,var(--c) 8%,var(--dg-label));stroke:color-mix(in srgb,var(--c) 40%,transparent)}
+.pd .el[class*=" c-"] .el-t{fill:var(--cf)}
+.pd .el.err rect{fill:color-mix(in srgb,var(--err) 7%,var(--dg-label));stroke:color-mix(in srgb,var(--err) 45%,transparent)}
+.pd .el.err .el-t{fill:color-mix(in srgb,var(--err) 85%,var(--text))}
+.pd .ed .mk{stroke:var(--dg-edge);stroke-width:1.3;stroke-linejoin:round}
+.pd .ed .mk.diamond{fill:var(--dg-edge)}
+.pd .ed .mk.odiamond,.pd .ed .mk.tri{fill:var(--surface)}
+.pd .ed[class*=" c-"] .mk{stroke:var(--c)}
+.pd .ed[class*=" c-"] .mk.diamond{fill:var(--c)}
+.pd .stp circle{fill:var(--c);stroke:var(--surface);stroke-width:2}
+.pd .stp text{fill:var(--dg-step-text);font-family:var(--font)}
+.pd .faint{fill:var(--text-3)}
+.pd .muted{fill:var(--text-2)}
+.pd .strongt{fill:var(--text)}
+.pd .cf{fill:var(--cf)}
+.pd .lg-t{fill:var(--text-2)}
+.pd .lg-sw{fill:color-mix(in srgb,var(--c) 18%,var(--surface));stroke:var(--c)}
+.pd .rule{stroke:var(--border);stroke-width:1}
+.pd .rule-d{stroke:var(--border-2);stroke-width:1;stroke-dasharray:3 4}
+.pd .life{stroke:var(--dg-edge-2);stroke-width:1.2;stroke-dasharray:3 4}
+.pd .act{fill:color-mix(in srgb,var(--c) 22%,var(--surface));stroke:color-mix(in srgb,var(--c) 70%,transparent);stroke-width:1}
+.pd .fillc{fill:var(--c)}
+.pd .fillcb{fill:color-mix(in srgb,var(--c) 14%,var(--surface));stroke:color-mix(in srgb,var(--c) 45%,transparent)}
+.pd .codebg{fill:var(--code-bg);stroke:var(--border)}
+.pd .hl-row{fill:color-mix(in srgb,var(--accent-c) 9%,transparent)}
+/* hover focus */
+.pd .nd,.pd .ed,.pd .el,.pd .chipg{transition:opacity .18s ease}
+.pd .nd{cursor:default}
+.pd.focus .nd:not(.on),.pd.focus .ed:not(.on){opacity:.18}
+.pd.focus .nd.on .card{stroke:var(--c);stroke-width:1.6}
+.pd.focus .ed.on .ln{stroke-width:2.2}
+@media (prefers-reduced-motion:reduce){.pd .ed .fx{display:none}}
+
+.pd .uml-h{fill:var(--cb)}
+.pd .k-uml .card{fill:var(--dg-card)}
+</style><defs>
+<pattern id="pd-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" style="fill:var(--dg-grid)"/></pattern>
+<linearGradient id="pd-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--dg-card-top)"/><stop offset="1" style="stop-color:var(--dg-card)"/></linearGradient>
+<filter id="pd-sh" x="-8%" y="-12%" width="116%" height="150%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="0.6" result="b1"/><feOffset in="b1" dy="0.6" result="o1"/>
+<feFlood style="flood-color:var(--dg-shadow)" result="c1"/><feComposite in="c1" in2="o1" operator="in" result="s1"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b2"/><feOffset in="b2" dy="4" result="o2"/>
+<feFlood style="flood-color:var(--dg-shadow2)" result="c2"/><feComposite in="c2" in2="o2" operator="in" result="s2"/>
+<feMerge><feMergeNode in="s2"/><feMergeNode in="s1"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs><rect x="0" y="0" width="1120" height="504" fill="var(--bg)"/><title>Run modes</title><rect class="pd-grid" x="0" y="0" width="1120" height="504" fill="url(#pd-dots)"/><g class="ed k-main c-modes " data-a="argv" data-b="res"><path class="ln" d="M194.0 236.0L226.0 236.0"/><path class="ah" d="M232.0 236.0L224.0 240.2Q226.0 236.0 224.0 231.8Z"/></g><g class="ed k-dep c-modes " data-a="res" data-b="rpc"><path class="ln" d="M468.0 236.0L492.0 236.0Q500.0 236.0 500.0 228.0L500.0 80.0Q500.0 72.0 508.0 72.0L534.0 72.0"/><path class="ah" d="M540.0 72.0L532.0 76.2Q534.0 72.0 532.0 67.8Z"/></g><g class="ed k-dep c-modes " data-a="res" data-b="json"><path class="ln" d="M468.0 236.0L492.0 236.0Q500.0 236.0 500.0 228.0L500.0 184.0Q500.0 176.0 508.0 176.0L534.0 176.0"/><path class="ah" d="M540.0 176.0L532.0 180.2Q534.0 176.0 532.0 171.8Z"/></g><g class="ed k-dep c-modes " data-a="res" data-b="print"><path class="ln" d="M468.0 236.0L492.0 236.0Q500.0 236.0 500.0 244.0L500.0 272.0Q500.0 280.0 508.0 280.0L534.0 280.0"/><path class="ah" d="M540.0 280.0L532.0 284.2Q534.0 280.0 532.0 275.8Z"/></g><g class="ed k-dep c-modes " data-a="res" data-b="im"><path class="ln" d="M468.0 236.0L492.0 236.0Q500.0 236.0 500.0 244.0L500.0 376.0Q500.0 384.0 508.0 384.0L534.0 384.0"/><path class="ah" d="M540.0 384.0L532.0 388.2Q534.0 384.0 532.0 379.8Z"/></g><g class="ed k-main c-coding flow " data-a="rpc" data-b="rt"><path class="ln" d="M830.0 72.0L874.0 72.0"/><path class="fx" d="M830.0 72.0L874.0 72.0"/><path class="ah" d="M880.0 72.0L872.0 76.2Q874.0 72.0 872.0 67.8Z"/></g><g class="ed k-main c-coding flow " data-a="json" data-b="rt"><path class="ln" d="M830.0 176.0L874.0 176.0"/><path class="fx" d="M830.0 176.0L874.0 176.0"/><path class="ah" d="M880.0 176.0L872.0 180.2Q874.0 176.0 872.0 171.8Z"/></g><g class="ed k-main c-coding flow " data-a="print" data-b="rt"><path class="ln" d="M830.0 280.0L874.0 280.0"/><path class="fx" d="M830.0 280.0L874.0 280.0"/><path class="ah" d="M880.0 280.0L872.0 284.2Q874.0 280.0 872.0 275.8Z"/></g><g class="ed k-main c-coding flow " data-a="im" data-b="rt"><path class="ln" d="M830.0 384.0L874.0 384.0"/><path class="fx" d="M830.0 384.0L874.0 384.0"/><path class="ah" d="M880.0 384.0L872.0 388.2Q874.0 384.0 872.0 379.8Z"/></g><g class="ed k-main c-tui " data-a="im" data-b="tui"><path class="ln" d="M600.0 416.0L600.0 434.0"/><path class="ah" d="M600.0 440.0L595.8 432.0Q600.0 434.0 604.2 432.0Z"/></g><g class="nd c-term k-term" data-id="argv"><rect class="card" x="24" y="208" width="170" height="56" rx="28.0" filter="url(#pd-sh)"/><rect class="tile" x="34" y="223.0" width="26" height="26" rx="7"/><g class="ico" transform="translate(39.0,228.0) scale(0.6667)"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15h4.5"/></g><text class="n-t mono" x="69.0" y="232.1" font-size="13" font-weight="620">pi &lt;args&gt;</text><text class="zh n-s" x="69.0" y="249.2" font-size="11.5" font-weight="450">命令行入口</text><text class="en n-s" x="69.0" y="249.2" font-size="11.5" font-weight="450">CLI entry</text></g><g class="nd c-modes strong" data-id="res"><rect class="card" x="232" y="128" width="236" height="216" rx="12" filter="url(#pd-sh)"/><rect class="tile" x="244" y="140" width="26" height="26" rx="7"/><g class="ico" transform="translate(249.0,145.0) scale(0.6667)"><path d="M3.5 5h17l-6.5 7.5v5.5l-4 2.5v-8z"/></g><text class="n-t mono" x="278.0" y="158.0" font-size="13" font-weight="650">resolveAppMode()</text><g class="stp c-modes"><circle cx="254" cy="190" r="8"/><text x="254" y="193.6" text-anchor="middle" font-size="9.5" font-weight="700">1</text></g><text class="n-t mono" x="270.0" y="194.0" font-size="11" font-weight="550">--mode rpc</text><text class="n-s mono" x="270.0" y="209.0" font-size="10.5" font-weight="500">→ rpc</text><g class="stp c-modes"><circle cx="254" cy="228" r="8"/><text x="254" y="231.6" text-anchor="middle" font-size="9.5" font-weight="700">2</text></g><text class="n-t mono" x="270.0" y="232.0" font-size="11" font-weight="550">--mode json</text><text class="n-s mono" x="270.0" y="247.0" font-size="10.5" font-weight="500">→ json</text><g class="stp c-modes"><circle cx="254" cy="266" r="8"/><text x="254" y="269.6" text-anchor="middle" font-size="9.5" font-weight="700">3</text></g><text class="n-t mono" x="270.0" y="270.0" font-size="11" font-weight="550">-p · stdin/stdout ≠ TTY</text><text class="n-s mono" x="270.0" y="285.0" font-size="10.5" font-weight="500">→ print</text><g class="stp c-modes"><circle cx="254" cy="304" r="8"/><text x="254" y="307.6" text-anchor="middle" font-size="9.5" font-weight="700">4</text></g><text class="zh n-t" x="270.0" y="308.0" font-size="11" font-weight="550">否则</text><text class="en n-t" x="270.0" y="308.0" font-size="11" font-weight="550">otherwise</text><text class="n-s mono" x="270.0" y="323.0" font-size="10.5" font-weight="500">→ interactive</text></g><g class="nd c-modes k-card" data-id="rpc"><rect class="card" x="540" y="40" width="290" height="64" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="550" y="59.0" width="26" height="26" rx="7"/><g class="ico" transform="translate(555.0,64.0) scale(0.6667)"><path d="M8.5 3.5c-2 0-3 1-3 3v2.3c0 1.4-.8 2.4-2 3.2 1.2.8 2 1.8 2 3.2v2.3c0 2 1 3 3 3M15.5 3.5c2 0 3 1 3 3v2.3c0 1.4.8 2.4 2 3.2-1.2.8-2 1.8-2 3.2v2.3c0 2-1 3-3 3"/></g><rect class="tag" x="783.5" y="48" width="38.5" height="15" rx="4"/><text class="tag-t mono" x="802.8" y="58.8" font-size="9.5" font-weight="650" text-anchor="middle">stdio</text><text class="n-t mono" x="585.0" y="68.1" font-size="13" font-weight="620">runRpcMode()</text><text class="zh n-s" x="585.0" y="85.2" font-size="11.5" font-weight="450">33 种 JSONL 命令 · 响应与事件</text><text class="en n-s" x="585.0" y="85.2" font-size="11.5" font-weight="450">33 JSONL commands · events out</text></g><g class="nd c-modes k-card" data-id="json"><rect class="card" x="540" y="144" width="290" height="64" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="550" y="163.0" width="26" height="26" rx="7"/><g class="ico" transform="translate(555.0,168.0) scale(0.6667)"><path d="M3 7.5c2.2 0 2.2-2.5 4.5-2.5S9.8 7.5 12 7.5s2.2-2.5 4.5-2.5S18.8 7.5 21 7.5"/><path d="M3 13c2.2 0 2.2-2.5 4.5-2.5S9.8 13 12 13s2.2-2.5 4.5-2.5S18.8 13 21 13"/><path d="M3 18.5c2.2 0 2.2-2.5 4.5-2.5s2.3 2.5 4.5 2.5 2.2-2.5 4.5-2.5 2.3 2.5 4.5 2.5"/></g><rect class="tag" x="777.8" y="152" width="44.2" height="15" rx="4"/><text class="tag-t mono" x="799.9" y="162.8" font-size="9.5" font-weight="650" text-anchor="middle">stdout</text><text class="n-t mono" x="585.0" y="172.1" font-size="13" font-weight="620">runPrintMode() · json</text><text class="zh n-s" x="585.0" y="189.2" font-size="11.5" font-weight="450">每个事件一行 JSON</text><text class="en n-s" x="585.0" y="189.2" font-size="11.5" font-weight="450">every event as a JSON line</text></g><g class="nd c-modes k-card" data-id="print"><rect class="card" x="540" y="248" width="290" height="64" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="550" y="267.0" width="26" height="26" rx="7"/><g class="ico" transform="translate(555.0,272.0) scale(0.6667)"><path d="M14 2.8H7a2.2 2.2 0 0 0-2.2 2.2v14a2.2 2.2 0 0 0 2.2 2.2h10a2.2 2.2 0 0 0 2.2-2.2V8z"/><path d="M14 2.8V8h5.2M8.5 13h7M8.5 17h5"/></g><rect class="tag" x="777.8" y="256" width="44.2" height="15" rx="4"/><text class="tag-t mono" x="799.9" y="266.8" font-size="9.5" font-weight="650" text-anchor="middle">stdout</text><text class="n-t mono" x="585.0" y="276.1" font-size="13" font-weight="620">runPrintMode() · text</text><text class="zh n-s" x="585.0" y="293.2" font-size="11.5" font-weight="450">一次性运行，只输出最终文本</text><text class="en n-s" x="585.0" y="293.2" font-size="11.5" font-weight="450">one-shot, prints the final text</text></g><g class="nd c-modes k-card strong" data-id="im"><rect class="card" x="540" y="352" width="290" height="64" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="550" y="371.0" width="26" height="26" rx="7"/><g class="ico" transform="translate(555.0,376.0) scale(0.6667)"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.6-3.9 3.7-6.5 7.5-6.5s6.9 2.6 7.5 6.5"/></g><rect class="tag" x="794.9" y="360" width="27.1" height="15" rx="4"/><text class="tag-t mono" x="808.5" y="370.8" font-size="9.5" font-weight="650" text-anchor="middle">TTY</text><text class="n-t mono" x="585.0" y="380.1" font-size="13" font-weight="620">InteractiveMode</text><text class="zh n-s" x="585.0" y="397.2" font-size="11.5" font-weight="450">编辑器 · 聊天视图 · /命令</text><text class="en n-s" x="585.0" y="397.2" font-size="11.5" font-weight="450">editor · chat viewport · /commands</text></g><g class="nd c-coding strong" data-id="rt"><rect class="card" x="880" y="40" width="216" height="376" rx="12" filter="url(#pd-sh)"/><rect class="tile" x="892" y="52" width="26" height="26" rx="7"/><g class="ico" transform="translate(897.0,57.0) scale(0.6667)"><path d="M12 3.5l8.5 4.5-8.5 4.5L3.5 8z"/><path d="M3.5 12.5l8.5 4.5 8.5-4.5"/><path d="M3.5 16.5l8.5 4.5 8.5-4.5"/></g><text class="n-t mono" x="926.0" y="70.0" font-size="12" font-weight="650">AgentSessionRuntime</text><text class="n-s mono" x="926.0" y="86.0" font-size="10.5" font-weight="450">→ AgentSession</text><line class="rule" x1="892" y1="100" x2="1084" y2="100"/><text class="zh n-s" x="894.0" y="124.0" font-size="10.5" font-weight="450">四种模式驱动同一个运行时</text><text class="en n-s" x="894.0" y="124.0" font-size="10.5" font-weight="450">all four modes drive one runtime</text><text class="zh n-s" x="894.0" y="140.0" font-size="10.5" font-weight="450">并各自调用</text><text class="en n-s" x="894.0" y="140.0" font-size="10.5" font-weight="450">and each calls</text><rect class="tag" x="892" y="146" width="156" height="18" rx="5"/><text class="tag-t mono" x="898.0" y="159.0" font-size="10" font-weight="600">bindExtensions({ mode })</text><text class="zh n-s" x="894.0" y="224.0" font-size="10.5" font-weight="450">非交互模式会先接管</text><text class="en n-s" x="894.0" y="224.0" font-size="10.5" font-weight="450">non-interactive modes</text><text class="zh n-s" x="894.0" y="240.0" font-size="10.5" font-weight="450">stdout，日志转到 stderr</text><text class="en n-s" x="894.0" y="240.0" font-size="10.5" font-weight="450">take over stdout first</text><text class="zh n-s" x="894.0" y="256.0" font-size="10.5" font-weight="450"></text><text class="en n-s" x="894.0" y="256.0" font-size="10.5" font-weight="450">so logs go to stderr</text><text class="zh n-s" x="894.0" y="328.0" font-size="10.5" font-weight="450">RPC 把扩展 UI 请求</text><text class="en n-s" x="894.0" y="328.0" font-size="10.5" font-weight="450">RPC forwards extension</text><text class="zh n-s" x="894.0" y="344.0" font-size="10.5" font-weight="450">转成</text><text class="en n-s" x="894.0" y="344.0" font-size="10.5" font-weight="450">UI requests as</text><rect class="tag" x="892" y="350" width="132" height="18" rx="5"/><text class="tag-t mono" x="898.0" y="363.0" font-size="10" font-weight="600">extension_ui_request</text></g><g class="nd c-tui k-card" data-id="tui"><rect class="card" x="540" y="440" width="290" height="48" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="550" y="451.0" width="26" height="26" rx="7"/><g class="ico" transform="translate(555.0,456.0) scale(0.6667)"><rect x="2.8" y="3.8" width="18.4" height="12.4" rx="2.2"/><path d="M8.5 20.5h7M12 16.2v4.3"/></g><text class="n-t mono" x="585.0" y="460.1" font-size="13" font-weight="620">pi-tui</text><text class="n-s" x="585.0" y="477.2" font-size="11.5" font-weight="450">TuiMainScreen | TuiAltScreen</text></g><circle cx="500" cy="236" r="2.6" style="fill:var(--modes)"/><text class="muted mono" x="612.0" y="432.0" font-size="9.5" font-weight="550">createInteractiveTui()</text><g class="lg"><g class="ed k-main c-accent"><path class="ln" d="M24.0 476h22"/><path class="ah" d="M52.0 476l-8 -4.2q2 4.2 0 8.4z"/></g><text class="zh lg-t" x="60.0" y="480.0" font-size="11" font-weight="500">调用 / 驱动</text><text class="en lg-t" x="60.0" y="480.0" font-size="11" font-weight="500">calls / drives</text><rect class="lg-sw c-modes" x="148.5" y="470" width="14" height="12" rx="3.5"/><text class="zh lg-t" x="168.5" y="480.0" font-size="11" font-weight="500">运行模式</text><text class="en lg-t" x="168.5" y="480.0" font-size="11" font-weight="500">run mode</text><rect class="lg-sw c-coding" x="240.6" y="470" width="14" height="12" rx="3.5"/><text class="lg-t" x="260.6" y="480.0" font-size="11" font-weight="500">pi-coding-agent</text><rect class="lg-sw c-tui" x="368.2" y="470" width="14" height="12" rx="3.5"/><text class="lg-t" x="388.2" y="480.0" font-size="11" font-weight="500">pi-tui</text></g></svg>

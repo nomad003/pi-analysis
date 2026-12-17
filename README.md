@@ -3,6 +3,7 @@
 对开源项目 [earendil-works/pi](https://github.com/earendil-works/pi) 的架构分析站点：结构化中英双语文字、手工设计的 SVG 架构图、网页幻灯片。
 
 - 线上地址：https://pi-analysis-apv.pages.dev/
+- 长文版：https://pi-analysis-apv.pages.dev/blog/ （与交互版同一份 `build/` 数据；仓库里的 Markdown 在 `blog/`）
 - 幻灯片：https://pi-analysis-apv.pages.dev/slides.html
 - 静态站点文件在 `site/`，直接打开 `site/index.html` 即可离线浏览。
 

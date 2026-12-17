@@ -1,0 +1,135 @@
+<svg class="pd" id="pd-tel_pi" viewBox="0 0 1120 600" width="1120" height="600" role="img" aria-label="In pi: request options carry a TelemetrySpan, and pi-ai starts typed spans from it" xmlns="http://www.w3.org/2000/svg"><style>
+svg.pd{
+  --font:"Inter","Pi CJK","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,"Pi CJK",monospace;
+  --bg:#ffffff;--bg-2:#f7f8fa;--surface:#ffffff;--surface-2:#f9fafb;--border:#e7e9ee;--border-2:#d9dde4;
+  --text:#0b0d12;--text-2:#475061;--text-3:#8a93a3;--accent:#6b4cf6;--accent-2:#8b5cf6;--accent-soft:#f1edff;
+  --code-bg:#f3f4f7;--code-text:#3b2a8a;--shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px -12px rgba(16,24,40,.12);
+  --modes:#f59e0b;--coding:#8b5cf6;--ext:#14b8a6;--agent:#3b82f6;--ai:#10b981;--tui:#ec4899;--infra:#a3adbb;--err:#ef4444;
+  --modes-bg:#fff6e5;--coding-bg:#f2edff;--ext-bg:#e5f8f5;--agent-bg:#e8f0ff;--ai-bg:#e6f7ef;--tui-bg:#fdebf4;--infra-bg:#f3f5f8;
+  --modes-fg:#7a3e06;--coding-fg:#3b1a7a;--ext-fg:#0f4c45;--agent-fg:#1e3a8a;--ai-fg:#064e3b;--tui-fg:#831843;--infra-fg:#334155;
+  color-scheme:light;
+--dg-grid:#e3e7ee;--dg-card:#fbfcfe;--dg-card-top:#ffffff;--dg-card-stroke:#dde2ea;--dg-edge:#97a1b2;--dg-edge-2:#c3cad6;
+  --dg-shadow:rgba(15,23,42,.10);--dg-shadow2:rgba(15,23,42,.07);--dg-step-text:#ffffff;--dg-label:#ffffff;--dg-band:#f6f7f9;--dg-fx:rgba(255,255,255,.95);--accent-c:#6b4cf6--font:"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--mono:ui-monospace,"JetBrains Mono",monospace;}
+svg.pd text.en{display:none!important}
+/* Hand-drawn SVG diagram system: one palette (layer tokens from base.css), light + dark via CSS variables */
+
+:root[data-theme=dark]{--dg-grid:#1b1f29;--dg-card:#131720;--dg-card-top:#181d28;--dg-card-stroke:#2a3141;--dg-edge:#5f6a7e;--dg-edge-2:#3a4252;
+  --dg-shadow:rgba(0,0,0,.55);--dg-shadow2:rgba(0,0,0,.35);--dg-step-text:#0b0d12;--dg-label:#0f1218;--dg-band:#10131a;--dg-fx:rgba(255,255,255,.75);--accent-c:#a78bfa}
+.dg{line-height:1}
+.dg svg.pd{display:block;margin:0 auto;height:auto;max-width:100%}
+.pd{font-family:var(--font);user-select:none;-webkit-user-select:none}
+.pd text{fill:var(--text)}
+.pd .mono{font-family:var(--mono);font-feature-settings:normal}
+.pd .c-modes{--c:var(--modes);--cb:var(--modes-bg);--cf:var(--modes-fg)}
+.pd .c-coding{--c:var(--coding);--cb:var(--coding-bg);--cf:var(--coding-fg)}
+.pd .c-ext{--c:var(--ext);--cb:var(--ext-bg);--cf:var(--ext-fg)}
+.pd .c-agent{--c:var(--agent);--cb:var(--agent-bg);--cf:var(--agent-fg)}
+.pd .c-ai{--c:var(--ai);--cb:var(--ai-bg);--cf:var(--ai-fg)}
+.pd .c-tui{--c:var(--tui);--cb:var(--tui-bg);--cf:var(--tui-fg)}
+.pd .c-infra{--c:#8b95a7;--cb:var(--infra-bg);--cf:var(--infra-fg)}
+:root[data-theme=dark] .pd .c-infra{--c:#7d889c}
+.pd .c-err{--c:var(--err);--cb:color-mix(in srgb,var(--err) 10%,var(--surface));--cf:var(--err)}
+.pd .c-accent{--c:var(--accent-c);--cb:var(--accent-soft);--cf:var(--accent)}
+.pd .c-term{--c:var(--text);--cb:var(--text);--cf:var(--bg)}
+/* containers */
+.pd .grp-bg{fill:color-mix(in srgb,var(--c) 5.5%,var(--surface));stroke:color-mix(in srgb,var(--c) 34%,transparent);stroke-width:1}
+.pd .grp.dash .grp-bg{stroke-dasharray:5 4;fill:color-mix(in srgb,var(--c) 3%,var(--surface))}
+.pd .grp .tile{fill:color-mix(in srgb,var(--c) 16%,transparent)}
+.pd .grp-t{fill:var(--cf)}
+.pd .grp-s{fill:var(--text-3)}
+.pd .band{fill:var(--dg-band);stroke:var(--border);stroke-dasharray:3 4}
+.pd .band-s{fill:color-mix(in srgb,var(--c) 6%,transparent);stroke:none}
+/* nodes */
+.pd .card{fill:url(#pd-card);stroke:var(--dg-card-stroke);stroke-width:1}
+.pd .nd.strong .card{stroke:color-mix(in srgb,var(--c) 60%,var(--dg-card-stroke));stroke-width:1.25}
+.pd .nd .topbar{fill:var(--c)}
+.pd .nd .tile{fill:color-mix(in srgb,var(--c) 15%,transparent)}
+.pd .ico{fill:none;stroke:var(--c);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pd .n-t{fill:var(--text)}
+.pd .n-s{fill:var(--text-2)}
+.pd .nd .tag{fill:color-mix(in srgb,var(--c) 14%,transparent)}
+.pd .tag-t{fill:var(--cf)}
+.pd .k-tint .card{fill:color-mix(in srgb,var(--c) 9%,var(--surface));stroke:color-mix(in srgb,var(--c) 45%,transparent)}
+.pd .k-term .card{fill:var(--c);stroke:none}
+.pd .k-term .n-t,.pd .k-term .n-s{fill:var(--bg)}
+.pd .k-term .tile{fill:color-mix(in srgb,var(--bg) 18%,transparent)}
+.pd .k-term .ico{stroke:var(--bg)}
+.pd .k-pill .card{fill:color-mix(in srgb,var(--c) 10%,var(--surface));stroke:color-mix(in srgb,var(--c) 50%,transparent)}
+.pd .k-pill .n-t{fill:var(--cf)}
+.pd .k-dec .card{fill:var(--surface);stroke:color-mix(in srgb,var(--c) 55%,var(--dg-card-stroke));stroke-dasharray:4 3}
+.pd .decg{fill:color-mix(in srgb,var(--c) 22%,transparent);stroke:var(--c);stroke-width:1.3}
+.pd .k-err .card{fill:color-mix(in srgb,var(--err) 7%,var(--surface));stroke:color-mix(in srgb,var(--err) 55%,transparent)}
+.pd .k-err .n-t{fill:color-mix(in srgb,var(--err) 80%,var(--text))}
+.pd .k-ghost .card{fill:transparent;stroke:var(--dg-card-stroke);stroke-dasharray:4 3;filter:none}
+.pd .k-ghost .n-t{fill:var(--text-3)}
+.pd .k-ghost .n-s{fill:var(--text-3)}
+/* chips */
+.pd .chipg rect{fill:color-mix(in srgb,var(--c) 10%,var(--surface));stroke:color-mix(in srgb,var(--c) 32%,transparent)}
+.pd .chipg .chip-t{fill:var(--cf)}
+.pd .chipg .dot{fill:var(--c)}
+.pd .chipg.plain rect{fill:var(--surface);stroke:var(--dg-card-stroke)}
+.pd .chipg.plain .chip-t{fill:var(--text-2)}
+.pd .chipg.solid rect{fill:var(--c);stroke:none}
+.pd .chipg.solid .chip-t{fill:var(--dg-step-text)}
+/* edges */
+.pd .ed .ln{fill:none;stroke:var(--dg-edge);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pd .ed .ah{fill:var(--dg-edge);stroke:var(--dg-edge);stroke-width:.8;stroke-linejoin:round}
+.pd .ed.k-main .ln,.pd .ed[class*=" c-"] .ln{stroke:var(--c)}
+.pd .ed.k-main .ln{stroke-width:2}
+.pd .ed.k-main .ah,.pd .ed[class*=" c-"] .ah{fill:var(--c);stroke:var(--c)}
+.pd .ed.k-event .ln,.pd .ed.k-dev .ln{stroke-dasharray:5 4}
+.pd .ed.k-ref .ln{stroke-dasharray:1.5 4;stroke-width:1.6}
+.pd .ed.k-err .ln{stroke:var(--err);stroke-dasharray:5 4}
+.pd .ed.k-err .ah{fill:var(--err);stroke:var(--err)}
+.pd .ed.k-faint .ln{stroke:var(--dg-edge-2)}
+.pd .ed.k-faint .ah{fill:var(--dg-edge-2);stroke:var(--dg-edge-2)}
+.pd .ed .fx{fill:none;stroke:var(--dg-fx);stroke-width:1.2;stroke-dasharray:2 14;stroke-linecap:round;animation:pd-flow 1.6s linear infinite;opacity:.9}
+@keyframes pd-flow{to{stroke-dashoffset:-32}}
+.pd .el rect{fill:var(--dg-label);stroke:var(--dg-card-stroke)}
+.pd .el .el-t{fill:var(--text-2)}
+.pd .el[class*=" c-"] rect{fill:color-mix(in srgb,var(--c) 8%,var(--dg-label));stroke:color-mix(in srgb,var(--c) 40%,transparent)}
+.pd .el[class*=" c-"] .el-t{fill:var(--cf)}
+.pd .el.err rect{fill:color-mix(in srgb,var(--err) 7%,var(--dg-label));stroke:color-mix(in srgb,var(--err) 45%,transparent)}
+.pd .el.err .el-t{fill:color-mix(in srgb,var(--err) 85%,var(--text))}
+.pd .ed .mk{stroke:var(--dg-edge);stroke-width:1.3;stroke-linejoin:round}
+.pd .ed .mk.diamond{fill:var(--dg-edge)}
+.pd .ed .mk.odiamond,.pd .ed .mk.tri{fill:var(--surface)}
+.pd .ed[class*=" c-"] .mk{stroke:var(--c)}
+.pd .ed[class*=" c-"] .mk.diamond{fill:var(--c)}
+.pd .stp circle{fill:var(--c);stroke:var(--surface);stroke-width:2}
+.pd .stp text{fill:var(--dg-step-text);font-family:var(--font)}
+.pd .faint{fill:var(--text-3)}
+.pd .muted{fill:var(--text-2)}
+.pd .strongt{fill:var(--text)}
+.pd .cf{fill:var(--cf)}
+.pd .lg-t{fill:var(--text-2)}
+.pd .lg-sw{fill:color-mix(in srgb,var(--c) 18%,var(--surface));stroke:var(--c)}
+.pd .rule{stroke:var(--border);stroke-width:1}
+.pd .rule-d{stroke:var(--border-2);stroke-width:1;stroke-dasharray:3 4}
+.pd .life{stroke:var(--dg-edge-2);stroke-width:1.2;stroke-dasharray:3 4}
+.pd .act{fill:color-mix(in srgb,var(--c) 22%,var(--surface));stroke:color-mix(in srgb,var(--c) 70%,transparent);stroke-width:1}
+.pd .fillc{fill:var(--c)}
+.pd .fillcb{fill:color-mix(in srgb,var(--c) 14%,var(--surface));stroke:color-mix(in srgb,var(--c) 45%,transparent)}
+.pd .codebg{fill:var(--code-bg);stroke:var(--border)}
+.pd .hl-row{fill:color-mix(in srgb,var(--accent-c) 9%,transparent)}
+/* hover focus */
+.pd .nd,.pd .ed,.pd .el,.pd .chipg{transition:opacity .18s ease}
+.pd .nd{cursor:default}
+.pd.focus .nd:not(.on),.pd.focus .ed:not(.on){opacity:.18}
+.pd.focus .nd.on .card{stroke:var(--c);stroke-width:1.6}
+.pd.focus .ed.on .ln{stroke-width:2.2}
+@media (prefers-reduced-motion:reduce){.pd .ed .fx{display:none}}
+
+.pd .uml-h{fill:var(--cb)}
+.pd .k-uml .card{fill:var(--dg-card)}
+</style><defs>
+<pattern id="pd-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" style="fill:var(--dg-grid)"/></pattern>
+<linearGradient id="pd-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--dg-card-top)"/><stop offset="1" style="stop-color:var(--dg-card)"/></linearGradient>
+<filter id="pd-sh" x="-8%" y="-12%" width="116%" height="150%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="0.6" result="b1"/><feOffset in="b1" dy="0.6" result="o1"/>
+<feFlood style="flood-color:var(--dg-shadow)" result="c1"/><feComposite in="c1" in2="o1" operator="in" result="s1"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b2"/><feOffset in="b2" dy="4" result="o2"/>
+<feFlood style="flood-color:var(--dg-shadow2)" result="c2"/><feComposite in="c2" in2="o2" operator="in" result="s2"/>
+<feMerge><feMergeNode in="s2"/><feMergeNode in="s1"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs><rect x="0" y="0" width="1120" height="600" fill="var(--bg)"/><title>In pi: request options carry a TelemetrySpan, and pi-ai starts typed spans from it</title><rect class="pd-grid" x="0" y="0" width="1120" height="600" fill="url(#pd-dots)"/><g class="grp c-ai" data-id="ds"><rect class="grp-bg" x="16" y="148" width="1088" height="168" rx="16"/><rect class="tile" x="30" y="160" width="22" height="22" rx="6"/><g class="ico" transform="translate(33.0,163.0) scale(0.6667)"><path d="M5 12.5l4.5 4.5L19 7.5"/></g><text class="zh grp-t" x="60.0" y="175.5" font-size="12.5" font-weight="650">pi-ai 的测试证明它在每条分派路径上都还是同一个对象</text><text class="en grp-t" x="60.0" y="175.5" font-size="12.5" font-weight="650">pi-ai tests prove it is the same object on every dispatch path</text><text class="grp-s" x="434.4" y="175.5" font-size="11.5" font-weight="450">telemetry-options.test.ts</text></g><g class="grp c-infra" data-id="ow"><rect class="grp-bg" x="16" y="332" width="640" height="196" rx="16"/><rect class="tile" x="30" y="344" width="22" height="22" rx="6"/><g class="ico" transform="translate(33.0,347.0) scale(0.6667)"><circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5" r="1.8"/><circle cx="19.5" cy="5" r="1.8"/><circle cx="4.5" cy="19" r="1.8"/><circle cx="19.5" cy="19" r="1.8"/><path d="M6 6.4l3.8 3.6M18 6.4l-3.8 3.6M6 17.6l3.8-3.6M18 17.6l-3.8-3.6"/></g><text class="zh grp-t" x="60.0" y="359.5" font-size="12.5" font-weight="650">按 README 的分工</text><text class="en grp-t" x="60.0" y="359.5" font-size="12.5" font-weight="650">Ownership, per the README</text></g><g class="grp c-err" data-id="se"><rect class="grp-bg" x="672" y="332" width="432" height="196" rx="16"/><rect class="tile" x="686" y="344" width="22" height="22" rx="6"/><g class="ico" transform="translate(689.0,347.0) scale(0.6667)"><path d="M12 2.8l7.5 2.9v5.6c0 4.6-3.2 8.2-7.5 9.9-4.3-1.7-7.5-5.3-7.5-9.9V5.7z"/><path d="M8.8 12l2.3 2.3 4.2-4.6"/></g><text class="zh grp-t" x="716.0" y="359.5" font-size="12.5" font-weight="650">安全与可移植性</text><text class="en grp-t" x="716.0" y="359.5" font-size="12.5" font-weight="650">Security and portability</text></g><g class="ed k-main c-ai " data-a="app" data-b="opt"><path class="ln" d="M246.0 90.0L284.0 90.0"/><path class="ah" d="M290.0 90.0L282.0 94.2Q284.0 90.0 282.0 85.8Z"/></g><g class="ed k-main c-ai " data-a="opt" data-b="bb"><path class="ln" d="M630.0 90.0L668.0 90.0"/><path class="ah" d="M674.0 90.0L666.0 94.2Q668.0 90.0 666.0 85.8Z"/></g><g class="nd c-coding k-card" data-id="app"><rect class="card" x="16" y="64" width="230" height="52" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="26" y="77.0" width="26" height="26" rx="7"/><g class="ico" transform="translate(31.0,82.0) scale(0.6667)"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.6-3.9 3.7-6.5 7.5-6.5s6.9 2.6 7.5 6.5"/></g><text class="zh n-t" x="61.0" y="87.2" font-size="10.6" font-weight="620">应用 / 宿主</text><text class="en n-t" x="61.0" y="87.2" font-size="10.6" font-weight="620">Application / host</text><text class="zh n-s" x="61.0" y="101.2" font-size="8.6" font-weight="450">拥有适配器（OTel、Sentry…）</text><text class="en n-s" x="61.0" y="101.2" font-size="8.6" font-weight="450">owns the adapter (OTel, Sentry …)</text></g><g class="nd c-ai k-card strong" data-id="opt"><rect class="card" x="290" y="64" width="340" height="52" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="302.0" y="87.2" font-size="10.6" font-weight="620">{ telemetry }</text><text class="n-s" x="302.0" y="101.2" font-size="8.6" font-weight="450">TelemetrySpan · types.ts</text></g><g class="nd c-ai k-card" data-id="bb"><rect class="card" x="674" y="64" width="430" height="52" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="686.0" y="87.2" font-size="10.6" font-weight="620">buildBaseOptions()</text><text class="zh n-s" x="686.0" y="101.2" font-size="8.6" font-weight="450">simple-options.ts：SimpleStreamOptions → StreamOptions，原样带上</text><text class="en n-s" x="686.0" y="101.2" font-size="8.6" font-weight="450">simple-options.ts: SimpleStreamOptions → StreamOptions, passed as is</text></g><g class="nd c-ai k-card" data-id="d0"><rect class="card" x="32" y="192" width="198" height="34" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="44.0" y="211.9" font-size="9.6" font-weight="620">provider.stream</text></g><g class="nd c-ai k-card" data-id="m0"><rect class="card" x="32" y="238" width="198" height="34" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="44.0" y="257.9" font-size="9.6" font-weight="620">models.stream</text></g><g class="nd c-ai k-card" data-id="d1"><rect class="card" x="246" y="192" width="198" height="34" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="258.0" y="211.9" font-size="9.6" font-weight="620">provider.streamSimple</text></g><g class="nd c-ai k-card" data-id="m1"><rect class="card" x="246" y="238" width="198" height="34" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="258.0" y="257.9" font-size="9.6" font-weight="620">models.streamSimple</text></g><g class="nd c-ai k-card" data-id="d2"><rect class="card" x="460" y="192" width="198" height="34" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="472.0" y="211.9" font-size="9.6" font-weight="620">provider.fetchDeferred</text></g><g class="nd c-ai k-card" data-id="m2"><rect class="card" x="460" y="238" width="198" height="34" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="472.0" y="257.9" font-size="9.6" font-weight="620">models.fetchDeferred</text></g><g class="nd c-ai k-card" data-id="d3"><rect class="card" x="674" y="192" width="198" height="34" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="686.0" y="211.9" font-size="9.6" font-weight="620">provider.cancelDeferred</text></g><g class="nd c-ai k-card" data-id="m3"><rect class="card" x="674" y="238" width="198" height="34" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="686.0" y="257.9" font-size="9.6" font-weight="620">models.cancelDeferred</text></g><g class="nd c-ai k-card" data-id="d4"><rect class="card" x="888" y="192" width="198" height="34" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="900.0" y="211.9" font-size="9.6" font-weight="620">generateImages</text></g><g class="nd c-ai k-card" data-id="m4"><rect class="card" x="888" y="238" width="198" height="34" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="900.0" y="257.9" font-size="9.6" font-weight="620">models.generateImages</text></g><g class="chipg c-infra "><rect x="580.8" y="376.0" width="42.8" height="18" rx="6"/><text class="chip-t" x="587.8" y="388.2" font-size="9" font-weight="550">v1.10.0</text></g><g class="chipg c-ai "><rect x="580.8" y="422.0" width="42.8" height="18" rx="6"/><text class="chip-t" x="587.8" y="434.2" font-size="9" font-weight="550">v1.10.0</text></g><g class="chipg c-agent "><rect x="580.8" y="468.0" width="42.8" height="18" rx="6"/><text class="chip-t" x="587.8" y="480.2" font-size="9" font-weight="550">v1.10.0</text></g><text class="zh muted" x="32.0" y="298.0" font-size="8.8" font-weight="450">simple-options.ts 把 options.telemetry 原样抄到请求选项。测试文件注明 telemetryContext 已改名、没有兼容别名。</text><text class="en muted" x="32.0" y="298.0" font-size="8.8" font-weight="450">simple-options.ts copies options.telemetry onto the request. The test file notes telemetryContext was renamed, with no compatibility alias.</text><text class="strongt mono" x="32.0" y="388.0" font-size="10" font-weight="650">pi-telemetry</text><text class="zh muted" x="32.0" y="405.0" font-size="8.8" font-weight="450">契约、no-op 与内存上下文、schema 工具、一致性套件</text><text class="en muted" x="32.0" y="405.0" font-size="8.8" font-weight="450">contract, no-op and in-memory contexts, schema utilities, conformance</text><text class="strongt mono" x="32.0" y="434.0" font-size="10" font-weight="650">pi-ai</text><text class="zh muted" x="32.0" y="451.0" font-size="8.8" font-weight="450">选项字段 telemetry?: TelemetrySpan，并开类型化 span</text><text class="en muted" x="32.0" y="451.0" font-size="8.8" font-weight="450">option field telemetry?: TelemetrySpan, and typed spans</text><text class="strongt mono" x="32.0" y="480.0" font-size="10" font-weight="650">pi-agent-core</text><text class="zh muted" x="32.0" y="497.0" font-size="8.8" font-weight="450">不 import pi-telemetry；span 在 pi-ai 与 durable</text><text class="en muted" x="32.0" y="497.0" font-size="8.8" font-weight="450">does not import pi-telemetry; spans live in pi-ai and durable</text><text class="zh strongt" x="688.0" y="388.0" font-size="9.6" font-weight="650">不要持久化 context 或 span</text><text class="en strongt" x="688.0" y="388.0" font-size="9.6" font-weight="650">Never persist a context or span</text><text class="zh muted" x="688.0" y="405.0" font-size="8.8" font-weight="450">（记录、消息、快照、deferred handle）</text><text class="en muted" x="688.0" y="405.0" font-size="8.8" font-weight="450">(records, messages, snapshots, deferred handles)</text><text class="zh strongt" x="688.0" y="434.0" font-size="9.6" font-weight="650">属性只有标量与数组</text><text class="en strongt" x="688.0" y="434.0" font-size="9.6" font-weight="650">Attributes are scalars and arrays only</text><text class="zh muted" x="688.0" y="451.0" font-size="8.8" font-weight="450">避开提示词、输出、文件内容、凭据</text><text class="en muted" x="688.0" y="451.0" font-size="8.8" font-weight="450">avoid prompts, outputs, file contents, credentials</text><text class="zh strongt" x="688.0" y="480.0" font-size="9.6" font-weight="650">没有 AsyncLocalStorage</text><text class="en strongt" x="688.0" y="480.0" font-size="9.6" font-weight="650">No AsyncLocalStorage</text><text class="zh muted" x="688.0" y="497.0" font-size="8.8" font-weight="450">Node.js、Bun、浏览器、worker 都能用</text><text class="en muted" x="688.0" y="497.0" font-size="8.8" font-weight="450">works in Node.js, Bun, browsers and workers</text><text class="zh muted" x="16.0" y="556.0" font-size="9.0" font-weight="450">字段已从 telemetryContext 改名为 telemetry?: TelemetrySpan。pi-ai/src/telemetry.ts 用 createTypedSpanStarter 开 span。</text><text class="en muted" x="16.0" y="556.0" font-size="9.0" font-weight="450">The field was renamed from telemetryContext to telemetry?: TelemetrySpan. pi-ai/src/telemetry.ts starts spans with createTypedSpanStarter.</text><g class="lg"><g class="ed k-main c-accent"><path class="ln" d="M24.0 584h22"/><path class="ah" d="M52.0 584l-8 -4.2q2 4.2 0 8.4z"/></g><text class="zh lg-t" x="60.0" y="588.0" font-size="11" font-weight="500">传递</text><text class="en lg-t" x="60.0" y="588.0" font-size="11" font-weight="500">passed along</text><rect class="lg-sw c-ai" x="152.3" y="578" width="14" height="12" rx="3.5"/><text class="lg-t" x="172.3" y="588.0" font-size="11" font-weight="500">pi-ai</text><rect class="lg-sw c-infra" x="218.0" y="578" width="14" height="12" rx="3.5"/><text class="lg-t" x="238.0" y="588.0" font-size="11" font-weight="500">pi-telemetry</text><rect class="lg-sw c-err" x="324.7" y="578" width="14" height="12" rx="3.5"/><text class="zh lg-t" x="344.7" y="588.0" font-size="11" font-weight="500">缺口 / 规则</text><text class="en lg-t" x="344.7" y="588.0" font-size="11" font-weight="500">gap / rules</text></g></svg>

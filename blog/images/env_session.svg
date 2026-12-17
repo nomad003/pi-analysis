@@ -1,0 +1,135 @@
+<svg class="pd" id="pd-env_session" viewBox="0 0 1120 600" width="1120" height="600" role="img" aria-label="The life of a connection: lazy start, heartbeats, restart after loss" xmlns="http://www.w3.org/2000/svg"><style>
+svg.pd{
+  --font:"Inter","Pi CJK","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,"Pi CJK",monospace;
+  --bg:#ffffff;--bg-2:#f7f8fa;--surface:#ffffff;--surface-2:#f9fafb;--border:#e7e9ee;--border-2:#d9dde4;
+  --text:#0b0d12;--text-2:#475061;--text-3:#8a93a3;--accent:#6b4cf6;--accent-2:#8b5cf6;--accent-soft:#f1edff;
+  --code-bg:#f3f4f7;--code-text:#3b2a8a;--shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px -12px rgba(16,24,40,.12);
+  --modes:#f59e0b;--coding:#8b5cf6;--ext:#14b8a6;--agent:#3b82f6;--ai:#10b981;--tui:#ec4899;--infra:#a3adbb;--err:#ef4444;
+  --modes-bg:#fff6e5;--coding-bg:#f2edff;--ext-bg:#e5f8f5;--agent-bg:#e8f0ff;--ai-bg:#e6f7ef;--tui-bg:#fdebf4;--infra-bg:#f3f5f8;
+  --modes-fg:#7a3e06;--coding-fg:#3b1a7a;--ext-fg:#0f4c45;--agent-fg:#1e3a8a;--ai-fg:#064e3b;--tui-fg:#831843;--infra-fg:#334155;
+  color-scheme:light;
+--dg-grid:#e3e7ee;--dg-card:#fbfcfe;--dg-card-top:#ffffff;--dg-card-stroke:#dde2ea;--dg-edge:#97a1b2;--dg-edge-2:#c3cad6;
+  --dg-shadow:rgba(15,23,42,.10);--dg-shadow2:rgba(15,23,42,.07);--dg-step-text:#ffffff;--dg-label:#ffffff;--dg-band:#f6f7f9;--dg-fx:rgba(255,255,255,.95);--accent-c:#6b4cf6--font:"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--mono:ui-monospace,"JetBrains Mono",monospace;}
+svg.pd text.en{display:none!important}
+/* Hand-drawn SVG diagram system: one palette (layer tokens from base.css), light + dark via CSS variables */
+
+:root[data-theme=dark]{--dg-grid:#1b1f29;--dg-card:#131720;--dg-card-top:#181d28;--dg-card-stroke:#2a3141;--dg-edge:#5f6a7e;--dg-edge-2:#3a4252;
+  --dg-shadow:rgba(0,0,0,.55);--dg-shadow2:rgba(0,0,0,.35);--dg-step-text:#0b0d12;--dg-label:#0f1218;--dg-band:#10131a;--dg-fx:rgba(255,255,255,.75);--accent-c:#a78bfa}
+.dg{line-height:1}
+.dg svg.pd{display:block;margin:0 auto;height:auto;max-width:100%}
+.pd{font-family:var(--font);user-select:none;-webkit-user-select:none}
+.pd text{fill:var(--text)}
+.pd .mono{font-family:var(--mono);font-feature-settings:normal}
+.pd .c-modes{--c:var(--modes);--cb:var(--modes-bg);--cf:var(--modes-fg)}
+.pd .c-coding{--c:var(--coding);--cb:var(--coding-bg);--cf:var(--coding-fg)}
+.pd .c-ext{--c:var(--ext);--cb:var(--ext-bg);--cf:var(--ext-fg)}
+.pd .c-agent{--c:var(--agent);--cb:var(--agent-bg);--cf:var(--agent-fg)}
+.pd .c-ai{--c:var(--ai);--cb:var(--ai-bg);--cf:var(--ai-fg)}
+.pd .c-tui{--c:var(--tui);--cb:var(--tui-bg);--cf:var(--tui-fg)}
+.pd .c-infra{--c:#8b95a7;--cb:var(--infra-bg);--cf:var(--infra-fg)}
+:root[data-theme=dark] .pd .c-infra{--c:#7d889c}
+.pd .c-err{--c:var(--err);--cb:color-mix(in srgb,var(--err) 10%,var(--surface));--cf:var(--err)}
+.pd .c-accent{--c:var(--accent-c);--cb:var(--accent-soft);--cf:var(--accent)}
+.pd .c-term{--c:var(--text);--cb:var(--text);--cf:var(--bg)}
+/* containers */
+.pd .grp-bg{fill:color-mix(in srgb,var(--c) 5.5%,var(--surface));stroke:color-mix(in srgb,var(--c) 34%,transparent);stroke-width:1}
+.pd .grp.dash .grp-bg{stroke-dasharray:5 4;fill:color-mix(in srgb,var(--c) 3%,var(--surface))}
+.pd .grp .tile{fill:color-mix(in srgb,var(--c) 16%,transparent)}
+.pd .grp-t{fill:var(--cf)}
+.pd .grp-s{fill:var(--text-3)}
+.pd .band{fill:var(--dg-band);stroke:var(--border);stroke-dasharray:3 4}
+.pd .band-s{fill:color-mix(in srgb,var(--c) 6%,transparent);stroke:none}
+/* nodes */
+.pd .card{fill:url(#pd-card);stroke:var(--dg-card-stroke);stroke-width:1}
+.pd .nd.strong .card{stroke:color-mix(in srgb,var(--c) 60%,var(--dg-card-stroke));stroke-width:1.25}
+.pd .nd .topbar{fill:var(--c)}
+.pd .nd .tile{fill:color-mix(in srgb,var(--c) 15%,transparent)}
+.pd .ico{fill:none;stroke:var(--c);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pd .n-t{fill:var(--text)}
+.pd .n-s{fill:var(--text-2)}
+.pd .nd .tag{fill:color-mix(in srgb,var(--c) 14%,transparent)}
+.pd .tag-t{fill:var(--cf)}
+.pd .k-tint .card{fill:color-mix(in srgb,var(--c) 9%,var(--surface));stroke:color-mix(in srgb,var(--c) 45%,transparent)}
+.pd .k-term .card{fill:var(--c);stroke:none}
+.pd .k-term .n-t,.pd .k-term .n-s{fill:var(--bg)}
+.pd .k-term .tile{fill:color-mix(in srgb,var(--bg) 18%,transparent)}
+.pd .k-term .ico{stroke:var(--bg)}
+.pd .k-pill .card{fill:color-mix(in srgb,var(--c) 10%,var(--surface));stroke:color-mix(in srgb,var(--c) 50%,transparent)}
+.pd .k-pill .n-t{fill:var(--cf)}
+.pd .k-dec .card{fill:var(--surface);stroke:color-mix(in srgb,var(--c) 55%,var(--dg-card-stroke));stroke-dasharray:4 3}
+.pd .decg{fill:color-mix(in srgb,var(--c) 22%,transparent);stroke:var(--c);stroke-width:1.3}
+.pd .k-err .card{fill:color-mix(in srgb,var(--err) 7%,var(--surface));stroke:color-mix(in srgb,var(--err) 55%,transparent)}
+.pd .k-err .n-t{fill:color-mix(in srgb,var(--err) 80%,var(--text))}
+.pd .k-ghost .card{fill:transparent;stroke:var(--dg-card-stroke);stroke-dasharray:4 3;filter:none}
+.pd .k-ghost .n-t{fill:var(--text-3)}
+.pd .k-ghost .n-s{fill:var(--text-3)}
+/* chips */
+.pd .chipg rect{fill:color-mix(in srgb,var(--c) 10%,var(--surface));stroke:color-mix(in srgb,var(--c) 32%,transparent)}
+.pd .chipg .chip-t{fill:var(--cf)}
+.pd .chipg .dot{fill:var(--c)}
+.pd .chipg.plain rect{fill:var(--surface);stroke:var(--dg-card-stroke)}
+.pd .chipg.plain .chip-t{fill:var(--text-2)}
+.pd .chipg.solid rect{fill:var(--c);stroke:none}
+.pd .chipg.solid .chip-t{fill:var(--dg-step-text)}
+/* edges */
+.pd .ed .ln{fill:none;stroke:var(--dg-edge);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pd .ed .ah{fill:var(--dg-edge);stroke:var(--dg-edge);stroke-width:.8;stroke-linejoin:round}
+.pd .ed.k-main .ln,.pd .ed[class*=" c-"] .ln{stroke:var(--c)}
+.pd .ed.k-main .ln{stroke-width:2}
+.pd .ed.k-main .ah,.pd .ed[class*=" c-"] .ah{fill:var(--c);stroke:var(--c)}
+.pd .ed.k-event .ln,.pd .ed.k-dev .ln{stroke-dasharray:5 4}
+.pd .ed.k-ref .ln{stroke-dasharray:1.5 4;stroke-width:1.6}
+.pd .ed.k-err .ln{stroke:var(--err);stroke-dasharray:5 4}
+.pd .ed.k-err .ah{fill:var(--err);stroke:var(--err)}
+.pd .ed.k-faint .ln{stroke:var(--dg-edge-2)}
+.pd .ed.k-faint .ah{fill:var(--dg-edge-2);stroke:var(--dg-edge-2)}
+.pd .ed .fx{fill:none;stroke:var(--dg-fx);stroke-width:1.2;stroke-dasharray:2 14;stroke-linecap:round;animation:pd-flow 1.6s linear infinite;opacity:.9}
+@keyframes pd-flow{to{stroke-dashoffset:-32}}
+.pd .el rect{fill:var(--dg-label);stroke:var(--dg-card-stroke)}
+.pd .el .el-t{fill:var(--text-2)}
+.pd .el[class*=" c-"] rect{fill:color-mix(in srgb,var(--c) 8%,var(--dg-label));stroke:color-mix(in srgb,var(--c) 40%,transparent)}
+.pd .el[class*=" c-"] .el-t{fill:var(--cf)}
+.pd .el.err rect{fill:color-mix(in srgb,var(--err) 7%,var(--dg-label));stroke:color-mix(in srgb,var(--err) 45%,transparent)}
+.pd .el.err .el-t{fill:color-mix(in srgb,var(--err) 85%,var(--text))}
+.pd .ed .mk{stroke:var(--dg-edge);stroke-width:1.3;stroke-linejoin:round}
+.pd .ed .mk.diamond{fill:var(--dg-edge)}
+.pd .ed .mk.odiamond,.pd .ed .mk.tri{fill:var(--surface)}
+.pd .ed[class*=" c-"] .mk{stroke:var(--c)}
+.pd .ed[class*=" c-"] .mk.diamond{fill:var(--c)}
+.pd .stp circle{fill:var(--c);stroke:var(--surface);stroke-width:2}
+.pd .stp text{fill:var(--dg-step-text);font-family:var(--font)}
+.pd .faint{fill:var(--text-3)}
+.pd .muted{fill:var(--text-2)}
+.pd .strongt{fill:var(--text)}
+.pd .cf{fill:var(--cf)}
+.pd .lg-t{fill:var(--text-2)}
+.pd .lg-sw{fill:color-mix(in srgb,var(--c) 18%,var(--surface));stroke:var(--c)}
+.pd .rule{stroke:var(--border);stroke-width:1}
+.pd .rule-d{stroke:var(--border-2);stroke-width:1;stroke-dasharray:3 4}
+.pd .life{stroke:var(--dg-edge-2);stroke-width:1.2;stroke-dasharray:3 4}
+.pd .act{fill:color-mix(in srgb,var(--c) 22%,var(--surface));stroke:color-mix(in srgb,var(--c) 70%,transparent);stroke-width:1}
+.pd .fillc{fill:var(--c)}
+.pd .fillcb{fill:color-mix(in srgb,var(--c) 14%,var(--surface));stroke:color-mix(in srgb,var(--c) 45%,transparent)}
+.pd .codebg{fill:var(--code-bg);stroke:var(--border)}
+.pd .hl-row{fill:color-mix(in srgb,var(--accent-c) 9%,transparent)}
+/* hover focus */
+.pd .nd,.pd .ed,.pd .el,.pd .chipg{transition:opacity .18s ease}
+.pd .nd{cursor:default}
+.pd.focus .nd:not(.on),.pd.focus .ed:not(.on){opacity:.18}
+.pd.focus .nd.on .card{stroke:var(--c);stroke-width:1.6}
+.pd.focus .ed.on .ln{stroke-width:2.2}
+@media (prefers-reduced-motion:reduce){.pd .ed .fx{display:none}}
+
+.pd .uml-h{fill:var(--cb)}
+.pd .k-uml .card{fill:var(--dg-card)}
+</style><defs>
+<pattern id="pd-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" style="fill:var(--dg-grid)"/></pattern>
+<linearGradient id="pd-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--dg-card-top)"/><stop offset="1" style="stop-color:var(--dg-card)"/></linearGradient>
+<filter id="pd-sh" x="-8%" y="-12%" width="116%" height="150%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="0.6" result="b1"/><feOffset in="b1" dy="0.6" result="o1"/>
+<feFlood style="flood-color:var(--dg-shadow)" result="c1"/><feComposite in="c1" in2="o1" operator="in" result="s1"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b2"/><feOffset in="b2" dy="4" result="o2"/>
+<feFlood style="flood-color:var(--dg-shadow2)" result="c2"/><feComposite in="c2" in2="o2" operator="in" result="s2"/>
+<feMerge><feMergeNode in="s2"/><feMergeNode in="s1"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs><rect x="0" y="0" width="1120" height="600" fill="var(--bg)"/><title>The life of a connection: lazy start, heartbeats, restart after loss</title><rect class="pd-grid" x="0" y="0" width="1120" height="600" fill="url(#pd-dots)"/><g class="grp c-err" data-id="lo"><rect class="grp-bg" x="16" y="320" width="540" height="236" rx="16"/><rect class="tile" x="30" y="332" width="22" height="22" rx="6"/><g class="ico" transform="translate(33.0,335.0) scale(0.6667)"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></g><text class="zh grp-t" x="60.0" y="347.5" font-size="12.5" font-weight="650">连接丢失时（客户端）</text><text class="en grp-t" x="60.0" y="347.5" font-size="12.5" font-weight="650">When the connection is lost (client)</text><text class="grp-s" x="284.5" y="347.5" font-size="11.5" font-weight="450">connection.ts</text></g><g class="grp c-ext" data-id="up"><rect class="grp-bg" x="572" y="320" width="532" height="236" rx="16"/><rect class="tile" x="586" y="332" width="22" height="22" rx="6"/><g class="ico" transform="translate(589.0,335.0) scale(0.6667)"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></g><text class="zh grp-t" x="616.0" y="347.5" font-size="12.5" font-weight="650">上层如何感知</text><text class="en grp-t" x="616.0" y="347.5" font-size="12.5" font-weight="650">What the layers above see</text></g><line class="rule-d" x1="140" y1="70" x2="140" y2="300"/><g class="ed k-main c-modes " data-a="e0" data-b="e1"><path class="ln" d="M280.0 100.0L294.0 100.0"/><path class="ah" d="M300.0 100.0L292.0 104.2Q294.0 100.0 292.0 95.8Z"/></g><g class="ed k-main c-modes " data-a="e1" data-b="e2"><path class="ln" d="M340.0 124.0L340.0 210.0"/><path class="ah" d="M340.0 216.0L335.8 208.0Q340.0 210.0 344.2 208.0Z"/></g><g class="ed k-event c-infra " data-a="e2" data-b="e1"><path class="ln" d="M420.0 216.0L420.0 130.0"/><path class="ah" d="M420.0 124.0L424.2 132.0Q420.0 130.0 415.8 132.0Z"/></g><g class="ed k-main c-modes " data-a="e3" data-b="e4"><path class="ln" d="M530.0 124.0L530.0 210.0"/><path class="ah" d="M530.0 216.0L525.8 208.0Q530.0 210.0 534.2 208.0Z"/></g><g class="ed k-event c-infra " data-a="e4" data-b="e3"><path class="ln" d="M600.0 216.0L600.0 130.0"/><path class="ah" d="M600.0 124.0L604.2 132.0Q600.0 130.0 595.8 132.0Z"/></g><g class="ed k-main c-modes " data-a="e5" data-b="e6"><path class="ln" d="M730.0 124.0L730.0 210.0"/><path class="ah" d="M730.0 216.0L725.8 208.0Q730.0 210.0 734.2 208.0Z"/></g><g class="ed k-event c-infra " data-a="e6" data-b="e5"><path class="ln" d="M800.0 216.0L800.0 130.0"/><path class="ah" d="M800.0 124.0L804.2 132.0Q800.0 130.0 795.8 132.0Z"/></g><g class="nd c-modes k-card" data-id="e0"><rect class="card" x="150" y="76" width="130" height="48" rx="10" filter="url(#pd-sh)"/><text class="zh n-t" x="162.0" y="96.9" font-size="10.2" font-weight="620">第一个请求</text><text class="en n-t" x="162.0" y="96.9" font-size="10.2" font-weight="620">first request</text><text class="zh n-s" x="162.0" y="110.4" font-size="9" font-weight="450">懒启动</text><text class="en n-s" x="162.0" y="110.4" font-size="9" font-weight="450">lazy start</text></g><g class="nd c-modes k-card" data-id="e1"><rect class="card" x="300" y="76" width="150" height="48" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="312.0" y="96.9" font-size="10.2" font-weight="620">ssh … serve</text><text class="n-s" x="312.0" y="110.4" font-size="9" font-weight="450">--token &lt;hex&gt;</text></g><g class="nd c-infra k-card" data-id="e2"><rect class="card" x="300" y="216" width="150" height="48" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="312.0" y="236.9" font-size="10.2" font-weight="620">PI-ENV &lt;token&gt;</text><text class="zh n-s" x="312.0" y="250.4" font-size="9" font-weight="450">同步行</text><text class="en n-s" x="312.0" y="250.4" font-size="9" font-weight="450">sync line</text></g><g class="nd c-modes k-card" data-id="e3"><rect class="card" x="470" y="76" width="170" height="48" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="482.0" y="96.9" font-size="10.2" font-weight="620">hello { protocol: 1 }</text><text class="zh n-s" x="482.0" y="110.4" font-size="9" font-weight="450">60 s 内必须完成</text><text class="en n-s" x="482.0" y="110.4" font-size="9" font-weight="450">within 60 s</text></g><g class="nd c-infra k-card" data-id="e4"><rect class="card" x="470" y="216" width="170" height="48" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="482.0" y="243.1" font-size="10.2" font-weight="620">{ os, arch, home, … }</text></g><g class="nd c-modes k-card" data-id="e5"><rect class="card" x="660" y="76" width="200" height="48" rx="10" filter="url(#pd-sh)"/><text class="zh n-t" x="672.0" y="103.1" font-size="10.2" font-weight="620">请求 / 结果 / 事件</text><text class="en n-t" x="672.0" y="103.1" font-size="10.2" font-weight="620">requests / results / events</text></g><g class="nd c-infra k-card" data-id="e6"><rect class="card" x="660" y="216" width="200" height="48" rx="10" filter="url(#pd-sh)"/><text class="zh n-t" x="672.0" y="243.1" font-size="10.2" font-weight="620">工作线程 · exec · watch</text><text class="en n-t" x="672.0" y="243.1" font-size="10.2" font-weight="620">workers · exec · watch</text></g><g class="nd c-ext k-card" data-id="png"><rect class="card" x="880" y="76" width="224" height="48" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="890" y="87.0" width="26" height="26" rx="7"/><g class="ico" transform="translate(895.0,92.0) scale(0.6667)"><circle cx="12" cy="12" r="8.8"/><path d="M12 7v5.2l3.3 2"/></g><text class="zh n-t" x="925.0" y="103.2" font-size="10.5" font-weight="620">双向 ping，每 5 s</text><text class="en n-t" x="925.0" y="103.2" font-size="10.5" font-weight="620">ping both ways, every 5 s</text></g><g class="nd c-err k-card" data-id="sil"><rect class="card" x="880" y="216" width="224" height="48" rx="10" filter="url(#pd-sh)"/><text class="zh n-t" x="892.0" y="237.0" font-size="10.5" font-weight="620">30 s 没收到任何字节</text><text class="en n-t" x="892.0" y="237.0" font-size="10.5" font-weight="620">30 s without any bytes</text><text class="zh n-s" x="892.0" y="250.8" font-size="9" font-weight="450">杀掉所有进程组并退出</text><text class="en n-s" x="892.0" y="250.8" font-size="9" font-weight="450">kill every process group, exit</text></g><text class="zh strongt" x="16.0" y="100.0" font-size="10.5" font-weight="650">客户端 Connection</text><text class="en strongt" x="16.0" y="100.0" font-size="10.5" font-weight="650">client Connection</text><text class="zh strongt" x="16.0" y="240.0" font-size="10.5" font-weight="650">守护进程</text><text class="en strongt" x="16.0" y="240.0" font-size="10.5" font-weight="650">daemon</text><g class="el c-modes "><rect x="343.1" y="160.0" width="33.8" height="20.0" rx="10.0"/><text class="el-t mono" x="360.0" y="174.0" font-size="11" font-weight="500" text-anchor="middle">ssh</text></g><text class="zh muted" x="880.0" y="160.0" font-size="9.2" font-weight="450">stdin 结束时守护进程也退出：</text><text class="en muted" x="880.0" y="160.0" font-size="9.2" font-weight="450">The daemon also exits when stdin</text><text class="zh muted" x="880.0" y="176.0" font-size="9.2" font-weight="450">断线 = 远端命令停止。</text><text class="en muted" x="880.0" y="176.0" font-size="9.2" font-weight="450">ends: a dropped link stops commands.</text><text class="zh strongt" x="32.0" y="366.0" font-size="10" font-weight="600">进行中的请求失败</text><text class="en strongt" x="32.0" y="366.0" font-size="10" font-weight="600">Requests in flight fail</text><text class="err mono" x="32.0" y="384.0" font-size="9.3" font-weight="500">{ code: &quot;unknown&quot;, lost: true }</text><text class="zh strongt" x="32.0" y="408.0" font-size="10" font-weight="600">变更类请求的结果因此未知</text><text class="en strongt" x="32.0" y="408.0" font-size="10" font-weight="600">A mutation&#x27;s outcome is then unknown</text><text class="zh muted" x="32.0" y="426.0" font-size="9.3" font-weight="500">写入可能已发生，也可能没有</text><text class="en muted" x="32.0" y="426.0" font-size="9.3" font-weight="500">the write may or may not have happened</text><text class="zh strongt" x="32.0" y="450.0" font-size="10" font-weight="600">下一个请求启动新的守护进程</text><text class="en strongt" x="32.0" y="450.0" font-size="10" font-weight="600">The next request starts a new daemon</text><text class="zh muted" x="32.0" y="468.0" font-size="9.3" font-weight="500">再次同步 + hello</text><text class="en muted" x="32.0" y="468.0" font-size="9.3" font-weight="500">sync line + hello again</text><text class="zh strongt" x="32.0" y="492.0" font-size="10" font-weight="600">旧会话的句柄不会落到新进程上</text><text class="en strongt" x="32.0" y="492.0" font-size="10" font-weight="600">Old handles never reach the new daemon</text><text class="zh muted" x="32.0" y="510.0" font-size="9.3" font-weight="500">它们的请求直接失败</text><text class="en muted" x="32.0" y="510.0" font-size="9.3" font-weight="500">their requests fail instead</text><text class="zh faint" x="32.0" y="540.0" font-size="9.0" font-weight="450">原因：进程退出、帧损坏（&quot;Corrupt frame from pi-env&quot;）、30 s 静默、hello 协议不符。</text><text class="en faint" x="32.0" y="540.0" font-size="9.0" font-weight="450">Causes: process exit, a corrupt frame, 30 s of silence, a hello protocol mismatch.</text><text class="strongt mono" x="588.0" y="364.0" font-size="10" font-weight="650">isConnectionLost(err)</text><text class="zh muted" x="588.0" y="382.0" font-size="9.2" font-weight="450">区分&quot;断线&quot;和&quot;守护进程拒绝了请求&quot;</text><text class="en muted" x="588.0" y="382.0" font-size="9.2" font-weight="450">tells &quot;lost&quot; apart from &quot;the daemon refused&quot;</text><text class="strongt mono" x="588.0" y="408.0" font-size="10" font-weight="650">RemoteExecutionEnv</text><text class="zh muted" x="588.0" y="426.0" font-size="9.2" font-weight="450">把丢失映射成 FileError / ExecutionError 的 unknown</text><text class="en muted" x="588.0" y="426.0" font-size="9.2" font-weight="450">maps a loss to FileError / ExecutionError unknown</text><text class="strongt mono" x="588.0" y="452.0" font-size="10" font-weight="650">RemoteWatcher</text><text class="zh muted" x="588.0" y="470.0" font-size="9.2" font-weight="450">新守护进程启动后重新打开监视并报告 overflow</text><text class="en muted" x="588.0" y="470.0" font-size="9.2" font-weight="450">reopens the watch on the new daemon, reports overflow</text><text class="strongt mono" x="588.0" y="496.0" font-size="10" font-weight="650">sshConnection()</text><text class="zh muted" x="588.0" y="514.0" font-size="9.2" font-weight="450">懒连接：网络或密钥错误只是那一次操作的错误</text><text class="en muted" x="588.0" y="514.0" font-size="9.2" font-weight="450">lazy: a network or key failure fails that operation only</text><g class="lg"><g class="ed k-main c-accent"><path class="ln" d="M24.0 580h22"/><path class="ah" d="M52.0 580l-8 -4.2q2 4.2 0 8.4z"/></g><text class="zh lg-t" x="60.0" y="584.0" font-size="11" font-weight="500">请求</text><text class="en lg-t" x="60.0" y="584.0" font-size="11" font-weight="500">request</text><g class="ed k-event"><path class="ln" d="M122.1 580h22"/><path class="ah" d="M150.1 580l-8 -4.2q2 4.2 0 8.4z"/></g><text class="zh lg-t" x="158.1" y="584.0" font-size="11" font-weight="500">回应</text><text class="en lg-t" x="158.1" y="584.0" font-size="11" font-weight="500">reply</text><rect class="lg-sw c-err" x="206.5" y="574" width="14" height="12" rx="3.5"/><text class="zh lg-t" x="226.5" y="584.0" font-size="11" font-weight="500">丢失</text><text class="en lg-t" x="226.5" y="584.0" font-size="11" font-weight="500">loss</text></g></svg>

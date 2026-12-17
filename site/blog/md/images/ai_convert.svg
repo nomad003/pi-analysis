@@ -1,0 +1,135 @@
+<svg class="pd" id="pd-ai_convert" viewBox="0 0 1120 560" width="1120" height="560" role="img" aria-label="transformMessages: cross-model handoff" xmlns="http://www.w3.org/2000/svg"><style>
+svg.pd{
+  --font:"Inter","Pi CJK","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,"Pi CJK",monospace;
+  --bg:#ffffff;--bg-2:#f7f8fa;--surface:#ffffff;--surface-2:#f9fafb;--border:#e7e9ee;--border-2:#d9dde4;
+  --text:#0b0d12;--text-2:#475061;--text-3:#8a93a3;--accent:#6b4cf6;--accent-2:#8b5cf6;--accent-soft:#f1edff;
+  --code-bg:#f3f4f7;--code-text:#3b2a8a;--shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px -12px rgba(16,24,40,.12);
+  --modes:#f59e0b;--coding:#8b5cf6;--ext:#14b8a6;--agent:#3b82f6;--ai:#10b981;--tui:#ec4899;--infra:#a3adbb;--err:#ef4444;
+  --modes-bg:#fff6e5;--coding-bg:#f2edff;--ext-bg:#e5f8f5;--agent-bg:#e8f0ff;--ai-bg:#e6f7ef;--tui-bg:#fdebf4;--infra-bg:#f3f5f8;
+  --modes-fg:#7a3e06;--coding-fg:#3b1a7a;--ext-fg:#0f4c45;--agent-fg:#1e3a8a;--ai-fg:#064e3b;--tui-fg:#831843;--infra-fg:#334155;
+  color-scheme:light;
+--dg-grid:#e3e7ee;--dg-card:#fbfcfe;--dg-card-top:#ffffff;--dg-card-stroke:#dde2ea;--dg-edge:#97a1b2;--dg-edge-2:#c3cad6;
+  --dg-shadow:rgba(15,23,42,.10);--dg-shadow2:rgba(15,23,42,.07);--dg-step-text:#ffffff;--dg-label:#ffffff;--dg-band:#f6f7f9;--dg-fx:rgba(255,255,255,.95);--accent-c:#6b4cf6--font:"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--mono:ui-monospace,"JetBrains Mono",monospace;}
+svg.pd text.en{display:none!important}
+/* Hand-drawn SVG diagram system: one palette (layer tokens from base.css), light + dark via CSS variables */
+
+:root[data-theme=dark]{--dg-grid:#1b1f29;--dg-card:#131720;--dg-card-top:#181d28;--dg-card-stroke:#2a3141;--dg-edge:#5f6a7e;--dg-edge-2:#3a4252;
+  --dg-shadow:rgba(0,0,0,.55);--dg-shadow2:rgba(0,0,0,.35);--dg-step-text:#0b0d12;--dg-label:#0f1218;--dg-band:#10131a;--dg-fx:rgba(255,255,255,.75);--accent-c:#a78bfa}
+.dg{line-height:1}
+.dg svg.pd{display:block;margin:0 auto;height:auto;max-width:100%}
+.pd{font-family:var(--font);user-select:none;-webkit-user-select:none}
+.pd text{fill:var(--text)}
+.pd .mono{font-family:var(--mono);font-feature-settings:normal}
+.pd .c-modes{--c:var(--modes);--cb:var(--modes-bg);--cf:var(--modes-fg)}
+.pd .c-coding{--c:var(--coding);--cb:var(--coding-bg);--cf:var(--coding-fg)}
+.pd .c-ext{--c:var(--ext);--cb:var(--ext-bg);--cf:var(--ext-fg)}
+.pd .c-agent{--c:var(--agent);--cb:var(--agent-bg);--cf:var(--agent-fg)}
+.pd .c-ai{--c:var(--ai);--cb:var(--ai-bg);--cf:var(--ai-fg)}
+.pd .c-tui{--c:var(--tui);--cb:var(--tui-bg);--cf:var(--tui-fg)}
+.pd .c-infra{--c:#8b95a7;--cb:var(--infra-bg);--cf:var(--infra-fg)}
+:root[data-theme=dark] .pd .c-infra{--c:#7d889c}
+.pd .c-err{--c:var(--err);--cb:color-mix(in srgb,var(--err) 10%,var(--surface));--cf:var(--err)}
+.pd .c-accent{--c:var(--accent-c);--cb:var(--accent-soft);--cf:var(--accent)}
+.pd .c-term{--c:var(--text);--cb:var(--text);--cf:var(--bg)}
+/* containers */
+.pd .grp-bg{fill:color-mix(in srgb,var(--c) 5.5%,var(--surface));stroke:color-mix(in srgb,var(--c) 34%,transparent);stroke-width:1}
+.pd .grp.dash .grp-bg{stroke-dasharray:5 4;fill:color-mix(in srgb,var(--c) 3%,var(--surface))}
+.pd .grp .tile{fill:color-mix(in srgb,var(--c) 16%,transparent)}
+.pd .grp-t{fill:var(--cf)}
+.pd .grp-s{fill:var(--text-3)}
+.pd .band{fill:var(--dg-band);stroke:var(--border);stroke-dasharray:3 4}
+.pd .band-s{fill:color-mix(in srgb,var(--c) 6%,transparent);stroke:none}
+/* nodes */
+.pd .card{fill:url(#pd-card);stroke:var(--dg-card-stroke);stroke-width:1}
+.pd .nd.strong .card{stroke:color-mix(in srgb,var(--c) 60%,var(--dg-card-stroke));stroke-width:1.25}
+.pd .nd .topbar{fill:var(--c)}
+.pd .nd .tile{fill:color-mix(in srgb,var(--c) 15%,transparent)}
+.pd .ico{fill:none;stroke:var(--c);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pd .n-t{fill:var(--text)}
+.pd .n-s{fill:var(--text-2)}
+.pd .nd .tag{fill:color-mix(in srgb,var(--c) 14%,transparent)}
+.pd .tag-t{fill:var(--cf)}
+.pd .k-tint .card{fill:color-mix(in srgb,var(--c) 9%,var(--surface));stroke:color-mix(in srgb,var(--c) 45%,transparent)}
+.pd .k-term .card{fill:var(--c);stroke:none}
+.pd .k-term .n-t,.pd .k-term .n-s{fill:var(--bg)}
+.pd .k-term .tile{fill:color-mix(in srgb,var(--bg) 18%,transparent)}
+.pd .k-term .ico{stroke:var(--bg)}
+.pd .k-pill .card{fill:color-mix(in srgb,var(--c) 10%,var(--surface));stroke:color-mix(in srgb,var(--c) 50%,transparent)}
+.pd .k-pill .n-t{fill:var(--cf)}
+.pd .k-dec .card{fill:var(--surface);stroke:color-mix(in srgb,var(--c) 55%,var(--dg-card-stroke));stroke-dasharray:4 3}
+.pd .decg{fill:color-mix(in srgb,var(--c) 22%,transparent);stroke:var(--c);stroke-width:1.3}
+.pd .k-err .card{fill:color-mix(in srgb,var(--err) 7%,var(--surface));stroke:color-mix(in srgb,var(--err) 55%,transparent)}
+.pd .k-err .n-t{fill:color-mix(in srgb,var(--err) 80%,var(--text))}
+.pd .k-ghost .card{fill:transparent;stroke:var(--dg-card-stroke);stroke-dasharray:4 3;filter:none}
+.pd .k-ghost .n-t{fill:var(--text-3)}
+.pd .k-ghost .n-s{fill:var(--text-3)}
+/* chips */
+.pd .chipg rect{fill:color-mix(in srgb,var(--c) 10%,var(--surface));stroke:color-mix(in srgb,var(--c) 32%,transparent)}
+.pd .chipg .chip-t{fill:var(--cf)}
+.pd .chipg .dot{fill:var(--c)}
+.pd .chipg.plain rect{fill:var(--surface);stroke:var(--dg-card-stroke)}
+.pd .chipg.plain .chip-t{fill:var(--text-2)}
+.pd .chipg.solid rect{fill:var(--c);stroke:none}
+.pd .chipg.solid .chip-t{fill:var(--dg-step-text)}
+/* edges */
+.pd .ed .ln{fill:none;stroke:var(--dg-edge);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pd .ed .ah{fill:var(--dg-edge);stroke:var(--dg-edge);stroke-width:.8;stroke-linejoin:round}
+.pd .ed.k-main .ln,.pd .ed[class*=" c-"] .ln{stroke:var(--c)}
+.pd .ed.k-main .ln{stroke-width:2}
+.pd .ed.k-main .ah,.pd .ed[class*=" c-"] .ah{fill:var(--c);stroke:var(--c)}
+.pd .ed.k-event .ln,.pd .ed.k-dev .ln{stroke-dasharray:5 4}
+.pd .ed.k-ref .ln{stroke-dasharray:1.5 4;stroke-width:1.6}
+.pd .ed.k-err .ln{stroke:var(--err);stroke-dasharray:5 4}
+.pd .ed.k-err .ah{fill:var(--err);stroke:var(--err)}
+.pd .ed.k-faint .ln{stroke:var(--dg-edge-2)}
+.pd .ed.k-faint .ah{fill:var(--dg-edge-2);stroke:var(--dg-edge-2)}
+.pd .ed .fx{fill:none;stroke:var(--dg-fx);stroke-width:1.2;stroke-dasharray:2 14;stroke-linecap:round;animation:pd-flow 1.6s linear infinite;opacity:.9}
+@keyframes pd-flow{to{stroke-dashoffset:-32}}
+.pd .el rect{fill:var(--dg-label);stroke:var(--dg-card-stroke)}
+.pd .el .el-t{fill:var(--text-2)}
+.pd .el[class*=" c-"] rect{fill:color-mix(in srgb,var(--c) 8%,var(--dg-label));stroke:color-mix(in srgb,var(--c) 40%,transparent)}
+.pd .el[class*=" c-"] .el-t{fill:var(--cf)}
+.pd .el.err rect{fill:color-mix(in srgb,var(--err) 7%,var(--dg-label));stroke:color-mix(in srgb,var(--err) 45%,transparent)}
+.pd .el.err .el-t{fill:color-mix(in srgb,var(--err) 85%,var(--text))}
+.pd .ed .mk{stroke:var(--dg-edge);stroke-width:1.3;stroke-linejoin:round}
+.pd .ed .mk.diamond{fill:var(--dg-edge)}
+.pd .ed .mk.odiamond,.pd .ed .mk.tri{fill:var(--surface)}
+.pd .ed[class*=" c-"] .mk{stroke:var(--c)}
+.pd .ed[class*=" c-"] .mk.diamond{fill:var(--c)}
+.pd .stp circle{fill:var(--c);stroke:var(--surface);stroke-width:2}
+.pd .stp text{fill:var(--dg-step-text);font-family:var(--font)}
+.pd .faint{fill:var(--text-3)}
+.pd .muted{fill:var(--text-2)}
+.pd .strongt{fill:var(--text)}
+.pd .cf{fill:var(--cf)}
+.pd .lg-t{fill:var(--text-2)}
+.pd .lg-sw{fill:color-mix(in srgb,var(--c) 18%,var(--surface));stroke:var(--c)}
+.pd .rule{stroke:var(--border);stroke-width:1}
+.pd .rule-d{stroke:var(--border-2);stroke-width:1;stroke-dasharray:3 4}
+.pd .life{stroke:var(--dg-edge-2);stroke-width:1.2;stroke-dasharray:3 4}
+.pd .act{fill:color-mix(in srgb,var(--c) 22%,var(--surface));stroke:color-mix(in srgb,var(--c) 70%,transparent);stroke-width:1}
+.pd .fillc{fill:var(--c)}
+.pd .fillcb{fill:color-mix(in srgb,var(--c) 14%,var(--surface));stroke:color-mix(in srgb,var(--c) 45%,transparent)}
+.pd .codebg{fill:var(--code-bg);stroke:var(--border)}
+.pd .hl-row{fill:color-mix(in srgb,var(--accent-c) 9%,transparent)}
+/* hover focus */
+.pd .nd,.pd .ed,.pd .el,.pd .chipg{transition:opacity .18s ease}
+.pd .nd{cursor:default}
+.pd.focus .nd:not(.on),.pd.focus .ed:not(.on){opacity:.18}
+.pd.focus .nd.on .card{stroke:var(--c);stroke-width:1.6}
+.pd.focus .ed.on .ln{stroke-width:2.2}
+@media (prefers-reduced-motion:reduce){.pd .ed .fx{display:none}}
+
+.pd .uml-h{fill:var(--cb)}
+.pd .k-uml .card{fill:var(--dg-card)}
+</style><defs>
+<pattern id="pd-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" style="fill:var(--dg-grid)"/></pattern>
+<linearGradient id="pd-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--dg-card-top)"/><stop offset="1" style="stop-color:var(--dg-card)"/></linearGradient>
+<filter id="pd-sh" x="-8%" y="-12%" width="116%" height="150%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="0.6" result="b1"/><feOffset in="b1" dy="0.6" result="o1"/>
+<feFlood style="flood-color:var(--dg-shadow)" result="c1"/><feComposite in="c1" in2="o1" operator="in" result="s1"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b2"/><feOffset in="b2" dy="4" result="o2"/>
+<feFlood style="flood-color:var(--dg-shadow2)" result="c2"/><feComposite in="c2" in2="o2" operator="in" result="s2"/>
+<feMerge><feMergeNode in="s2"/><feMergeNode in="s1"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs><rect x="0" y="0" width="1120" height="560" fill="var(--bg)"/><title>transformMessages: cross-model handoff</title><rect class="pd-grid" x="0" y="0" width="1120" height="560" fill="url(#pd-dots)"/><line class="rule" x1="384" y1="104" x2="384" y2="140"/><g class="ed k-main c-ai flow " data-a="in" data-b="tm"><path class="ln" d="M254.0 72.0L294.0 72.0"/><path class="fx" d="M254.0 72.0L294.0 72.0"/><path class="ah" d="M300.0 72.0L292.0 76.2Q294.0 72.0 292.0 67.8Z"/></g><g class="ed k-main c-agent flow " data-a="tm" data-b="out"><path class="ln" d="M820.0 72.0L860.0 72.0"/><path class="fx" d="M820.0 72.0L860.0 72.0"/><path class="ah" d="M866.0 72.0L858.0 76.2Q860.0 72.0 858.0 67.8Z"/></g><g class="nd c-coding k-card strong" data-id="in"><rect class="card" x="24" y="40" width="230" height="64" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="34" y="59.0" width="26" height="26" rx="7"/><g class="ico" transform="translate(39.0,64.0) scale(0.6667)"><path d="M4 4.5h16a1.5 1.5 0 0 1 1.5 1.5v9.5a1.5 1.5 0 0 1-1.5 1.5H10l-5.5 4v-4H4a1.5 1.5 0 0 1-1.5-1.5V6A1.5 1.5 0 0 1 4 4.5z"/></g><text class="n-t mono" x="69.0" y="67.9" font-size="12" font-weight="620">Message[]</text><text class="zh n-s" x="69.0" y="83.8" font-size="11.5" font-weight="450">来自任意 provider 的历史</text><text class="en n-s" x="69.0" y="83.8" font-size="11.5" font-weight="450">history from any provider</text></g><g class="nd c-ai k-card strong" data-id="tm"><rect class="card" x="300" y="40" width="520" height="64" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="312.0" y="68.4" font-size="11.5" font-weight="620">transformMessages(messages, model, normalizeToolCallId?)</text><text class="n-s" x="312.0" y="83.5" font-size="10.5" font-weight="450">api/transform-messages.ts</text></g><g class="nd c-agent k-card" data-id="out"><rect class="card" x="866" y="40" width="230" height="64" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="876" y="59.0" width="26" height="26" rx="7"/><g class="ico" transform="translate(881.0,64.0) scale(0.6667)"><circle cx="12" cy="12" r="8.8"/><path d="M3.2 12h17.6M12 3.2c2.4 2.4 3.5 5.3 3.5 8.8s-1.1 6.4-3.5 8.8c-2.4-2.4-3.5-5.3-3.5-8.8s1.1-6.4 3.5-8.8z"/></g><text class="zh n-t" x="911.0" y="67.9" font-size="12" font-weight="620">目标 API 的请求</text><text class="en n-t" x="911.0" y="67.9" font-size="12" font-weight="620">target API request</text><text class="n-s" x="911.0" y="83.8" font-size="11.5" font-weight="450">convertMessages(…)</text></g><g class="nd c-coding k-card" data-id="user"><rect class="card" x="300" y="140" width="170" height="44" rx="10" filter="url(#pd-sh)"/><text class="zh n-t" x="312.0" y="165.4" font-size="11.5" font-weight="620">用户消息</text><text class="en n-t" x="312.0" y="165.4" font-size="11.5" font-weight="620">user message</text></g><g class="nd c-coding k-card" data-id="think"><rect class="card" x="300" y="198" width="170" height="44" rx="10" filter="url(#pd-sh)"/><text class="zh n-t" x="312.0" y="223.4" font-size="11.5" font-weight="620">thinking 块</text><text class="en n-t" x="312.0" y="223.4" font-size="11.5" font-weight="620">thinking blocks</text></g><g class="nd c-agent k-card" data-id="ids"><rect class="card" x="300" y="256" width="170" height="44" rx="10" filter="url(#pd-sh)"/><text class="zh n-t" x="312.0" y="281.4" font-size="11.5" font-weight="620">工具调用 id</text><text class="en n-t" x="312.0" y="281.4" font-size="11.5" font-weight="620">tool-call ids</text></g><g class="nd c-err k-tint" data-id="err"><rect class="card" x="300" y="314" width="170" height="44" rx="10" filter="url(#pd-sh)"/><text class="zh n-t" x="312.0" y="339.4" font-size="11.5" font-weight="620">失败的 assistant</text><text class="en n-t" x="312.0" y="339.4" font-size="11.5" font-weight="620">failed assistant</text></g><g class="nd c-agent k-card" data-id="orph"><rect class="card" x="300" y="372" width="170" height="44" rx="10" filter="url(#pd-sh)"/><text class="zh n-t" x="312.0" y="397.4" font-size="11.5" font-weight="620">孤立工具调用</text><text class="en n-t" x="312.0" y="397.4" font-size="11.5" font-weight="620">orphaned tool calls</text></g><g class="nd c-ai k-card" data-id="sys"><rect class="card" x="300" y="430" width="170" height="44" rx="10" filter="url(#pd-sh)"/><text class="zh n-t" x="312.0" y="455.4" font-size="11.5" font-weight="620">system 消息</text><text class="en n-t" x="312.0" y="455.4" font-size="11.5" font-weight="620">system messages</text></g><text class="zh strongt" x="490.0" y="167.0" font-size="10.5" font-weight="500">模型不支持图像 → 图像换成文字占位</text><text class="en strongt" x="490.0" y="167.0" font-size="10.5" font-weight="500">model lacks image input → images become a text placeholder</text><text class="zh strongt" x="490.0" y="225.0" font-size="10.5" font-weight="500">同一模型：保留签名；换模型：转成文本，空的丢弃；redacted 跨模型直接丢弃</text><text class="en strongt" x="490.0" y="225.0" font-size="10.5" font-weight="500">same model: keep signature; other model: become text, empty ones dropped; redacted dropped cross-model</text><text class="zh strongt" x="490.0" y="283.0" font-size="10.5" font-weight="500">normalizeToolCallId：如 OpenAI 450+ 字符 id → Anthropic ^[a-zA-Z0-9_-]+$ ≤ 64；toolResult 同步改写</text><text class="en strongt" x="490.0" y="283.0" font-size="10.5" font-weight="500">normalizeToolCallId: e.g. 450+ char OpenAI ids → Anthropic ^[a-zA-Z0-9_-]+$ ≤ 64; toolResults remapped too</text><text class="zh strongt" x="490.0" y="341.0" font-size="10.5" font-weight="500">stopReason 为 error / aborted 的消息整条跳过（不可回放）</text><text class="en strongt" x="490.0" y="341.0" font-size="10.5" font-weight="500">messages with stopReason error / aborted are skipped (not replayable)</text><text class="zh strongt" x="490.0" y="399.0" font-size="10.5" font-weight="500">没有结果的调用 → 合成 isError 的 toolResult（&quot;No result provided&quot;）</text><text class="en strongt" x="490.0" y="399.0" font-size="10.5" font-weight="500">calls without a result → synthesize an isError toolResult (&quot;No result provided&quot;)</text><text class="zh strongt" x="490.0" y="457.0" font-size="10.5" font-weight="500">在工具调用与其结果之间出现时延后，保证结果紧跟调用</text><text class="en strongt" x="490.0" y="457.0" font-size="10.5" font-weight="500">held back while tool results are pending, so results stay adjacent to their calls</text><text class="zh faint" x="24.0" y="156.0" font-size="10.5" font-weight="450">按顺序应用于整个</text><text class="en faint" x="24.0" y="156.0" font-size="10.5" font-weight="450">applied in order to the</text><text class="zh faint" x="24.0" y="174.0" font-size="10.5" font-weight="450">历史；每次请求都会执行</text><text class="en faint" x="24.0" y="174.0" font-size="10.5" font-weight="450">whole history, every request</text><text class="zh faint" x="24.0" y="528.0" font-size="10.5" font-weight="450">结果：在 Claude 中途切到 GPT（或反之）时，同一份会话仍能被新 provider 接受</text><text class="en faint" x="24.0" y="528.0" font-size="10.5" font-weight="450">result: switch from Claude to GPT (or back) mid-session and the same history is still accepted by the new provider</text><g class="stp c-coding"><circle cx="280.0" cy="162.0" r="8"/><text x="280.0" y="165.6" text-anchor="middle" font-size="10.5" font-weight="700">1</text></g><g class="stp c-coding"><circle cx="280.0" cy="220.0" r="8"/><text x="280.0" y="223.6" text-anchor="middle" font-size="10.5" font-weight="700">2</text></g><g class="stp c-agent"><circle cx="280.0" cy="278.0" r="8"/><text x="280.0" y="281.6" text-anchor="middle" font-size="10.5" font-weight="700">3</text></g><g class="stp c-err"><circle cx="280.0" cy="336.0" r="8"/><text x="280.0" y="339.6" text-anchor="middle" font-size="10.5" font-weight="700">4</text></g><g class="stp c-agent"><circle cx="280.0" cy="394.0" r="8"/><text x="280.0" y="397.6" text-anchor="middle" font-size="10.5" font-weight="700">5</text></g><g class="stp c-ai"><circle cx="280.0" cy="452.0" r="8"/><text x="280.0" y="455.6" text-anchor="middle" font-size="10.5" font-weight="700">6</text></g></svg>

@@ -1,0 +1,135 @@
+<svg class="pd" id="pd-session" viewBox="0 0 1120 560" width="1120" height="560" role="img" aria-label="Session persistence &amp; branching" xmlns="http://www.w3.org/2000/svg"><style>
+svg.pd{
+  --font:"Inter","Pi CJK","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,"Pi CJK",monospace;
+  --bg:#ffffff;--bg-2:#f7f8fa;--surface:#ffffff;--surface-2:#f9fafb;--border:#e7e9ee;--border-2:#d9dde4;
+  --text:#0b0d12;--text-2:#475061;--text-3:#8a93a3;--accent:#6b4cf6;--accent-2:#8b5cf6;--accent-soft:#f1edff;
+  --code-bg:#f3f4f7;--code-text:#3b2a8a;--shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px -12px rgba(16,24,40,.12);
+  --modes:#f59e0b;--coding:#8b5cf6;--ext:#14b8a6;--agent:#3b82f6;--ai:#10b981;--tui:#ec4899;--infra:#a3adbb;--err:#ef4444;
+  --modes-bg:#fff6e5;--coding-bg:#f2edff;--ext-bg:#e5f8f5;--agent-bg:#e8f0ff;--ai-bg:#e6f7ef;--tui-bg:#fdebf4;--infra-bg:#f3f5f8;
+  --modes-fg:#7a3e06;--coding-fg:#3b1a7a;--ext-fg:#0f4c45;--agent-fg:#1e3a8a;--ai-fg:#064e3b;--tui-fg:#831843;--infra-fg:#334155;
+  color-scheme:light;
+--dg-grid:#e3e7ee;--dg-card:#fbfcfe;--dg-card-top:#ffffff;--dg-card-stroke:#dde2ea;--dg-edge:#97a1b2;--dg-edge-2:#c3cad6;
+  --dg-shadow:rgba(15,23,42,.10);--dg-shadow2:rgba(15,23,42,.07);--dg-step-text:#ffffff;--dg-label:#ffffff;--dg-band:#f6f7f9;--dg-fx:rgba(255,255,255,.95);--accent-c:#6b4cf6--font:"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--mono:ui-monospace,"JetBrains Mono",monospace;}
+svg.pd text.en{display:none!important}
+/* Hand-drawn SVG diagram system: one palette (layer tokens from base.css), light + dark via CSS variables */
+
+:root[data-theme=dark]{--dg-grid:#1b1f29;--dg-card:#131720;--dg-card-top:#181d28;--dg-card-stroke:#2a3141;--dg-edge:#5f6a7e;--dg-edge-2:#3a4252;
+  --dg-shadow:rgba(0,0,0,.55);--dg-shadow2:rgba(0,0,0,.35);--dg-step-text:#0b0d12;--dg-label:#0f1218;--dg-band:#10131a;--dg-fx:rgba(255,255,255,.75);--accent-c:#a78bfa}
+.dg{line-height:1}
+.dg svg.pd{display:block;margin:0 auto;height:auto;max-width:100%}
+.pd{font-family:var(--font);user-select:none;-webkit-user-select:none}
+.pd text{fill:var(--text)}
+.pd .mono{font-family:var(--mono);font-feature-settings:normal}
+.pd .c-modes{--c:var(--modes);--cb:var(--modes-bg);--cf:var(--modes-fg)}
+.pd .c-coding{--c:var(--coding);--cb:var(--coding-bg);--cf:var(--coding-fg)}
+.pd .c-ext{--c:var(--ext);--cb:var(--ext-bg);--cf:var(--ext-fg)}
+.pd .c-agent{--c:var(--agent);--cb:var(--agent-bg);--cf:var(--agent-fg)}
+.pd .c-ai{--c:var(--ai);--cb:var(--ai-bg);--cf:var(--ai-fg)}
+.pd .c-tui{--c:var(--tui);--cb:var(--tui-bg);--cf:var(--tui-fg)}
+.pd .c-infra{--c:#8b95a7;--cb:var(--infra-bg);--cf:var(--infra-fg)}
+:root[data-theme=dark] .pd .c-infra{--c:#7d889c}
+.pd .c-err{--c:var(--err);--cb:color-mix(in srgb,var(--err) 10%,var(--surface));--cf:var(--err)}
+.pd .c-accent{--c:var(--accent-c);--cb:var(--accent-soft);--cf:var(--accent)}
+.pd .c-term{--c:var(--text);--cb:var(--text);--cf:var(--bg)}
+/* containers */
+.pd .grp-bg{fill:color-mix(in srgb,var(--c) 5.5%,var(--surface));stroke:color-mix(in srgb,var(--c) 34%,transparent);stroke-width:1}
+.pd .grp.dash .grp-bg{stroke-dasharray:5 4;fill:color-mix(in srgb,var(--c) 3%,var(--surface))}
+.pd .grp .tile{fill:color-mix(in srgb,var(--c) 16%,transparent)}
+.pd .grp-t{fill:var(--cf)}
+.pd .grp-s{fill:var(--text-3)}
+.pd .band{fill:var(--dg-band);stroke:var(--border);stroke-dasharray:3 4}
+.pd .band-s{fill:color-mix(in srgb,var(--c) 6%,transparent);stroke:none}
+/* nodes */
+.pd .card{fill:url(#pd-card);stroke:var(--dg-card-stroke);stroke-width:1}
+.pd .nd.strong .card{stroke:color-mix(in srgb,var(--c) 60%,var(--dg-card-stroke));stroke-width:1.25}
+.pd .nd .topbar{fill:var(--c)}
+.pd .nd .tile{fill:color-mix(in srgb,var(--c) 15%,transparent)}
+.pd .ico{fill:none;stroke:var(--c);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pd .n-t{fill:var(--text)}
+.pd .n-s{fill:var(--text-2)}
+.pd .nd .tag{fill:color-mix(in srgb,var(--c) 14%,transparent)}
+.pd .tag-t{fill:var(--cf)}
+.pd .k-tint .card{fill:color-mix(in srgb,var(--c) 9%,var(--surface));stroke:color-mix(in srgb,var(--c) 45%,transparent)}
+.pd .k-term .card{fill:var(--c);stroke:none}
+.pd .k-term .n-t,.pd .k-term .n-s{fill:var(--bg)}
+.pd .k-term .tile{fill:color-mix(in srgb,var(--bg) 18%,transparent)}
+.pd .k-term .ico{stroke:var(--bg)}
+.pd .k-pill .card{fill:color-mix(in srgb,var(--c) 10%,var(--surface));stroke:color-mix(in srgb,var(--c) 50%,transparent)}
+.pd .k-pill .n-t{fill:var(--cf)}
+.pd .k-dec .card{fill:var(--surface);stroke:color-mix(in srgb,var(--c) 55%,var(--dg-card-stroke));stroke-dasharray:4 3}
+.pd .decg{fill:color-mix(in srgb,var(--c) 22%,transparent);stroke:var(--c);stroke-width:1.3}
+.pd .k-err .card{fill:color-mix(in srgb,var(--err) 7%,var(--surface));stroke:color-mix(in srgb,var(--err) 55%,transparent)}
+.pd .k-err .n-t{fill:color-mix(in srgb,var(--err) 80%,var(--text))}
+.pd .k-ghost .card{fill:transparent;stroke:var(--dg-card-stroke);stroke-dasharray:4 3;filter:none}
+.pd .k-ghost .n-t{fill:var(--text-3)}
+.pd .k-ghost .n-s{fill:var(--text-3)}
+/* chips */
+.pd .chipg rect{fill:color-mix(in srgb,var(--c) 10%,var(--surface));stroke:color-mix(in srgb,var(--c) 32%,transparent)}
+.pd .chipg .chip-t{fill:var(--cf)}
+.pd .chipg .dot{fill:var(--c)}
+.pd .chipg.plain rect{fill:var(--surface);stroke:var(--dg-card-stroke)}
+.pd .chipg.plain .chip-t{fill:var(--text-2)}
+.pd .chipg.solid rect{fill:var(--c);stroke:none}
+.pd .chipg.solid .chip-t{fill:var(--dg-step-text)}
+/* edges */
+.pd .ed .ln{fill:none;stroke:var(--dg-edge);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pd .ed .ah{fill:var(--dg-edge);stroke:var(--dg-edge);stroke-width:.8;stroke-linejoin:round}
+.pd .ed.k-main .ln,.pd .ed[class*=" c-"] .ln{stroke:var(--c)}
+.pd .ed.k-main .ln{stroke-width:2}
+.pd .ed.k-main .ah,.pd .ed[class*=" c-"] .ah{fill:var(--c);stroke:var(--c)}
+.pd .ed.k-event .ln,.pd .ed.k-dev .ln{stroke-dasharray:5 4}
+.pd .ed.k-ref .ln{stroke-dasharray:1.5 4;stroke-width:1.6}
+.pd .ed.k-err .ln{stroke:var(--err);stroke-dasharray:5 4}
+.pd .ed.k-err .ah{fill:var(--err);stroke:var(--err)}
+.pd .ed.k-faint .ln{stroke:var(--dg-edge-2)}
+.pd .ed.k-faint .ah{fill:var(--dg-edge-2);stroke:var(--dg-edge-2)}
+.pd .ed .fx{fill:none;stroke:var(--dg-fx);stroke-width:1.2;stroke-dasharray:2 14;stroke-linecap:round;animation:pd-flow 1.6s linear infinite;opacity:.9}
+@keyframes pd-flow{to{stroke-dashoffset:-32}}
+.pd .el rect{fill:var(--dg-label);stroke:var(--dg-card-stroke)}
+.pd .el .el-t{fill:var(--text-2)}
+.pd .el[class*=" c-"] rect{fill:color-mix(in srgb,var(--c) 8%,var(--dg-label));stroke:color-mix(in srgb,var(--c) 40%,transparent)}
+.pd .el[class*=" c-"] .el-t{fill:var(--cf)}
+.pd .el.err rect{fill:color-mix(in srgb,var(--err) 7%,var(--dg-label));stroke:color-mix(in srgb,var(--err) 45%,transparent)}
+.pd .el.err .el-t{fill:color-mix(in srgb,var(--err) 85%,var(--text))}
+.pd .ed .mk{stroke:var(--dg-edge);stroke-width:1.3;stroke-linejoin:round}
+.pd .ed .mk.diamond{fill:var(--dg-edge)}
+.pd .ed .mk.odiamond,.pd .ed .mk.tri{fill:var(--surface)}
+.pd .ed[class*=" c-"] .mk{stroke:var(--c)}
+.pd .ed[class*=" c-"] .mk.diamond{fill:var(--c)}
+.pd .stp circle{fill:var(--c);stroke:var(--surface);stroke-width:2}
+.pd .stp text{fill:var(--dg-step-text);font-family:var(--font)}
+.pd .faint{fill:var(--text-3)}
+.pd .muted{fill:var(--text-2)}
+.pd .strongt{fill:var(--text)}
+.pd .cf{fill:var(--cf)}
+.pd .lg-t{fill:var(--text-2)}
+.pd .lg-sw{fill:color-mix(in srgb,var(--c) 18%,var(--surface));stroke:var(--c)}
+.pd .rule{stroke:var(--border);stroke-width:1}
+.pd .rule-d{stroke:var(--border-2);stroke-width:1;stroke-dasharray:3 4}
+.pd .life{stroke:var(--dg-edge-2);stroke-width:1.2;stroke-dasharray:3 4}
+.pd .act{fill:color-mix(in srgb,var(--c) 22%,var(--surface));stroke:color-mix(in srgb,var(--c) 70%,transparent);stroke-width:1}
+.pd .fillc{fill:var(--c)}
+.pd .fillcb{fill:color-mix(in srgb,var(--c) 14%,var(--surface));stroke:color-mix(in srgb,var(--c) 45%,transparent)}
+.pd .codebg{fill:var(--code-bg);stroke:var(--border)}
+.pd .hl-row{fill:color-mix(in srgb,var(--accent-c) 9%,transparent)}
+/* hover focus */
+.pd .nd,.pd .ed,.pd .el,.pd .chipg{transition:opacity .18s ease}
+.pd .nd{cursor:default}
+.pd.focus .nd:not(.on),.pd.focus .ed:not(.on){opacity:.18}
+.pd.focus .nd.on .card{stroke:var(--c);stroke-width:1.6}
+.pd.focus .ed.on .ln{stroke-width:2.2}
+@media (prefers-reduced-motion:reduce){.pd .ed .fx{display:none}}
+
+.pd .uml-h{fill:var(--cb)}
+.pd .k-uml .card{fill:var(--dg-card)}
+</style><defs>
+<pattern id="pd-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" style="fill:var(--dg-grid)"/></pattern>
+<linearGradient id="pd-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--dg-card-top)"/><stop offset="1" style="stop-color:var(--dg-card)"/></linearGradient>
+<filter id="pd-sh" x="-8%" y="-12%" width="116%" height="150%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="0.6" result="b1"/><feOffset in="b1" dy="0.6" result="o1"/>
+<feFlood style="flood-color:var(--dg-shadow)" result="c1"/><feComposite in="c1" in2="o1" operator="in" result="s1"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b2"/><feOffset in="b2" dy="4" result="o2"/>
+<feFlood style="flood-color:var(--dg-shadow2)" result="c2"/><feComposite in="c2" in2="o2" operator="in" result="s2"/>
+<feMerge><feMergeNode in="s2"/><feMergeNode in="s1"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs><rect x="0" y="0" width="1120" height="560" fill="var(--bg)"/><title>Session persistence &amp; branching</title><rect class="pd-grid" x="0" y="0" width="1120" height="560" fill="url(#pd-dots)"/><rect class="codebg" x="24" y="24" width="520" height="388" rx="12"/><g class="ico c-coding" transform="translate(38.0,35.0) scale(0.6667)"><path d="M14 2.8H7a2.2 2.2 0 0 0-2.2 2.2v14a2.2 2.2 0 0 0 2.2 2.2h10a2.2 2.2 0 0 0 2.2-2.2V8z"/><path d="M14 2.8V8h5.2M8.5 13h7M8.5 17h5"/></g><text class="strongt mono" x="62.0" y="48.0" font-size="11.5" font-weight="600">~/.pi/agent/sessions/&lt;cwd&gt;/&lt;id&gt;.jsonl</text><text class="zh faint" x="530.0" y="48.0" font-size="10.5" font-weight="550" text-anchor="end">只追加</text><text class="en faint" x="530.0" y="48.0" font-size="10.5" font-weight="550" text-anchor="end">append-only</text><line class="rule" x1="24" y1="62" x2="544" y2="62"/><rect class="hl-row" x="25" y="344" width="518" height="30"/><rect class="hl-row" x="25" y="378" width="518" height="30"/><g class="ed k-main c-accent " data-a="a1f0" data-b="b2c4"><path class="ln" d="M790.0 80.0L790.0 100.0"/></g><g class="ed k-main c-accent " data-a="b2c4" data-b="c3d9"><path class="ln" d="M790.0 140.0L790.0 160.0"/></g><g class="ed k-main c-accent " data-a="c3d9" data-b="d4e1"><path class="ln" d="M790.0 200.0L790.0 220.0"/></g><g class="ed k-faint " data-a="d4e1" data-b="e5a2"><path class="ln" d="M790.0 260.0L790.0 270.0Q790.0 280.0 780.0 280.0L664.0 280.0Q654.0 280.0 654.0 290.0L654.0 300.0"/></g><g class="ed k-faint " data-a="e5a2" data-b="f6b3"><path class="ln" d="M654.0 340.0L654.0 360.0"/></g><g class="ed k-faint " data-a="f6b3" data-b="g7c8"><path class="ln" d="M654.0 400.0L654.0 420.0"/></g><g class="ed k-main c-accent " data-a="d4e1" data-b="h8d5"><path class="ln" d="M790.0 260.0L790.0 270.0Q790.0 280.0 800.0 280.0L952.0 280.0Q962.0 280.0 962.0 290.0L962.0 300.0"/></g><g class="ed k-main c-accent " data-a="h8d5" data-b="i9e6"><path class="ln" d="M962.0 340.0L962.0 360.0"/></g><g class="ed k-main c-accent " data-a="" data-b="i9e6"><path class="ln" d="M892.9 418.0L892.9 406.0"/><path class="ah" d="M892.9 400.0L897.1 408.0Q892.9 406.0 888.7 408.0Z"/></g><g class="ed k-ref c-coding " data-a="h8d5" data-b="g7c8"><path class="ln" d="M867.0 320.0L820.0 320.0Q812.0 320.0 812.0 328.0L812.0 432.0Q812.0 440.0 804.0 440.0L755.0 440.0"/><path class="ah" d="M749.0 440.0L757.0 435.8Q755.0 440.0 757.0 444.2Z"/></g><g class="ed k-event c-accent " data-a="i9e6" data-b="a1f0"><path class="ln" d="M1057.0 380.0L1082.0 380.0Q1092.0 380.0 1092.0 370.0L1092.0 70.0Q1092.0 60.0 1082.0 60.0L891.0 60.0"/><path class="ah" d="M885.0 60.0L893.0 55.8Q891.0 60.0 893.0 64.2Z"/></g><g class="chipg c-infra "><rect x="58.0" y="76.0" width="53.9" height="19" rx="6"/><text class="chip-t mono" x="65.0" y="88.9" font-size="9.5" font-weight="600">session</text></g><g class="chipg c-agent "><rect x="58.0" y="110.0" width="53.9" height="19" rx="6"/><text class="chip-t mono" x="65.0" y="122.9" font-size="9.5" font-weight="600">message</text></g><g class="chipg c-agent "><rect x="58.0" y="144.0" width="53.9" height="19" rx="6"/><text class="chip-t mono" x="65.0" y="156.9" font-size="9.5" font-weight="600">message</text></g><g class="chipg c-agent "><rect x="58.0" y="178.0" width="53.9" height="19" rx="6"/><text class="chip-t mono" x="65.0" y="190.9" font-size="9.5" font-weight="600">message</text></g><g class="chipg c-agent "><rect x="58.0" y="212.0" width="53.9" height="19" rx="6"/><text class="chip-t mono" x="65.0" y="224.9" font-size="9.5" font-weight="600">message</text></g><g class="chipg c-modes "><rect x="58.0" y="246.0" width="82.4" height="19" rx="6"/><text class="chip-t mono" x="65.0" y="258.9" font-size="9.5" font-weight="600">model_change</text></g><g class="chipg c-agent "><rect x="58.0" y="280.0" width="53.9" height="19" rx="6"/><text class="chip-t mono" x="65.0" y="292.9" font-size="9.5" font-weight="600">message</text></g><g class="chipg c-agent "><rect x="58.0" y="314.0" width="53.9" height="19" rx="6"/><text class="chip-t mono" x="65.0" y="326.9" font-size="9.5" font-weight="600">message</text></g><g class="chipg c-coding "><rect x="58.0" y="348.0" width="93.8" height="19" rx="6"/><text class="chip-t mono" x="65.0" y="360.9" font-size="9.5" font-weight="600">branch_summary</text></g><g class="chipg c-agent "><rect x="58.0" y="382.0" width="53.9" height="19" rx="6"/><text class="chip-t mono" x="65.0" y="394.9" font-size="9.5" font-weight="600">message</text></g><g class="nd c-agent k-card strong" data-id="a1f0"><rect class="card" x="695.0" y="40" width="190" height="40" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="707.0" y="56.5" font-size="11" font-weight="620">a1f0 · message</text><text class="zh n-s" x="707.0" y="71.1" font-size="10" font-weight="450">user · 修复失败的测试</text><text class="en n-s" x="707.0" y="71.1" font-size="10" font-weight="450">user · fix the failing test</text></g><g class="nd c-agent k-card strong" data-id="b2c4"><rect class="card" x="695.0" y="100" width="190" height="40" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="707.0" y="116.5" font-size="11" font-weight="620">b2c4 · message</text><text class="n-s" x="707.0" y="131.1" font-size="10" font-weight="450">assistant · toolCall(bash)</text></g><g class="nd c-agent k-card strong" data-id="c3d9"><rect class="card" x="695.0" y="160" width="190" height="40" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="707.0" y="176.5" font-size="11" font-weight="620">c3d9 · message</text><text class="n-s" x="707.0" y="191.1" font-size="10" font-weight="450">toolResult · exit 0</text></g><g class="nd c-agent k-card strong" data-id="d4e1"><rect class="card" x="695.0" y="220" width="190" height="40" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="707.0" y="236.5" font-size="11" font-weight="620">d4e1 · message</text><text class="zh n-s" x="707.0" y="251.1" font-size="10" font-weight="450">assistant · “已修复”</text><text class="en n-s" x="707.0" y="251.1" font-size="10" font-weight="450">assistant · “fixed”</text></g><g class="nd c-infra k-ghost" data-id="e5a2"><rect class="card" x="559.0" y="300" width="190" height="40" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="571.0" y="316.5" font-size="11" font-weight="620">e5a2 · model_change</text><text class="n-s" x="571.0" y="331.1" font-size="10" font-weight="450">provider · modelId</text></g><g class="nd c-infra k-ghost" data-id="f6b3"><rect class="card" x="559.0" y="360" width="190" height="40" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="571.0" y="376.5" font-size="11" font-weight="620">f6b3 · message</text><text class="zh n-s" x="571.0" y="391.1" font-size="10" font-weight="450">user · 顺便加测试</text><text class="en n-s" x="571.0" y="391.1" font-size="10" font-weight="450">user · also add tests</text></g><g class="nd c-infra k-ghost" data-id="g7c8"><rect class="card" x="559.0" y="420" width="190" height="40" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="571.0" y="436.5" font-size="11" font-weight="620">g7c8 · message</text><text class="n-s" x="571.0" y="451.1" font-size="10" font-weight="450">assistant · …</text></g><g class="nd c-coding k-card strong" data-id="h8d5"><rect class="card" x="867.0" y="300" width="190" height="40" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="879.0" y="316.5" font-size="11" font-weight="620">h8d5 · branch_summary</text><text class="n-s" x="879.0" y="331.1" font-size="10" font-weight="450">fromId: g7c8 · summary</text></g><g class="nd c-agent k-card strong" data-id="i9e6"><rect class="card" x="867.0" y="360" width="190" height="40" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="879.0" y="376.5" font-size="11" font-weight="620">i9e6 · message</text><text class="zh n-s" x="879.0" y="391.1" font-size="10" font-weight="450">user · 换个思路</text><text class="en n-s" x="879.0" y="391.1" font-size="10" font-weight="450">user · try another approach</text></g><g class="chipg c-accent solid"><rect x="867.0" y="418.0" width="51.8" height="22" rx="6"/><text class="chip-t mono" x="874.0" y="432.8" font-size="10.5" font-weight="550">leafId</text></g><g class="chipg c-agent "><rect x="112.0" y="506.0" width="53.9" height="20" rx="6"/><text class="chip-t mono" x="119.0" y="519.4" font-size="9.5" font-weight="550">message</text></g><g class="chipg c-infra plain"><rect x="171.9" y="506.0" width="133.7" height="20" rx="6"/><text class="chip-t mono" x="178.9" y="519.4" font-size="9.5" font-weight="550">thinking_level_change</text></g><g class="chipg c-modes "><rect x="311.6" y="506.0" width="82.4" height="20" rx="6"/><text class="chip-t mono" x="318.6" y="519.4" font-size="9.5" font-weight="550">model_change</text></g><g class="chipg c-infra plain"><rect x="400.0" y="506.0" width="42.5" height="20" rx="6"/><text class="chip-t mono" x="407.0" y="519.4" font-size="9.5" font-weight="550">usage</text></g><g class="chipg c-infra plain"><rect x="448.5" y="506.0" width="71.0" height="20" rx="6"/><text class="chip-t mono" x="455.5" y="519.4" font-size="9.5" font-weight="550">compaction</text></g><g class="chipg c-coding "><rect x="525.5" y="506.0" width="93.8" height="20" rx="6"/><text class="chip-t mono" x="532.5" y="519.4" font-size="9.5" font-weight="550">branch_summary</text></g><g class="chipg c-infra plain"><rect x="625.2" y="506.0" width="48.2" height="20" rx="6"/><text class="chip-t mono" x="632.2" y="519.4" font-size="9.5" font-weight="550">custom</text></g><g class="chipg c-infra plain"><rect x="679.4" y="506.0" width="93.8" height="20" rx="6"/><text class="chip-t mono" x="686.4" y="519.4" font-size="9.5" font-weight="550">custom_message</text></g><g class="chipg c-infra plain"><rect x="779.2" y="506.0" width="42.5" height="20" rx="6"/><text class="chip-t mono" x="786.2" y="519.4" font-size="9.5" font-weight="550">label</text></g><g class="chipg c-infra plain"><rect x="827.7" y="506.0" width="82.4" height="20" rx="6"/><text class="chip-t mono" x="834.7" y="519.4" font-size="9.5" font-weight="550">session_info</text></g><g class="chipg c-infra plain"><rect x="916.1" y="506.0" width="82.4" height="20" rx="6"/><text class="chip-t mono" x="923.1" y="519.4" font-size="9.5" font-weight="550">context_edit</text></g><text class="faint mono" x="46.0" y="90.0" font-size="10" font-weight="500" text-anchor="end">1</text><text class="zh muted" x="184.0" y="90.0" font-size="10.5" font-weight="450">文件头 · version 3 · id · cwd · parentSession?</text><text class="en muted" x="184.0" y="90.0" font-size="10.5" font-weight="450">header · version 3 · id · cwd · parentSession?</text><text class="faint mono" x="46.0" y="124.0" font-size="10" font-weight="500" text-anchor="end">2</text><text class="strongt mono" x="184.0" y="124.0" font-size="10.5" font-weight="650">a1f0</text><text class="faint mono" x="230.0" y="124.0" font-size="10.5" font-weight="500">← null</text><text class="zh muted" x="302.0" y="124.0" font-size="10.5" font-weight="450">user · 修复失败的测试</text><text class="en muted" x="302.0" y="124.0" font-size="10.5" font-weight="450">user · fix the failing test</text><text class="faint mono" x="46.0" y="158.0" font-size="10" font-weight="500" text-anchor="end">3</text><text class="strongt mono" x="184.0" y="158.0" font-size="10.5" font-weight="650">b2c4</text><text class="faint mono" x="230.0" y="158.0" font-size="10.5" font-weight="500">← a1f0</text><text class="muted" x="302.0" y="158.0" font-size="10.5" font-weight="450">assistant · toolCall(bash)</text><text class="faint mono" x="46.0" y="192.0" font-size="10" font-weight="500" text-anchor="end">4</text><text class="strongt mono" x="184.0" y="192.0" font-size="10.5" font-weight="650">c3d9</text><text class="faint mono" x="230.0" y="192.0" font-size="10.5" font-weight="500">← b2c4</text><text class="muted" x="302.0" y="192.0" font-size="10.5" font-weight="450">toolResult · exit 0</text><text class="faint mono" x="46.0" y="226.0" font-size="10" font-weight="500" text-anchor="end">5</text><text class="strongt mono" x="184.0" y="226.0" font-size="10.5" font-weight="650">d4e1</text><text class="faint mono" x="230.0" y="226.0" font-size="10.5" font-weight="500">← c3d9</text><text class="zh muted" x="302.0" y="226.0" font-size="10.5" font-weight="450">assistant · “已修复”</text><text class="en muted" x="302.0" y="226.0" font-size="10.5" font-weight="450">assistant · “fixed”</text><text class="faint mono" x="46.0" y="260.0" font-size="10" font-weight="500" text-anchor="end">6</text><text class="muted mono" x="184.0" y="260.0" font-size="10.5" font-weight="650">e5a2</text><text class="faint mono" x="230.0" y="260.0" font-size="10.5" font-weight="500">← d4e1</text><text class="muted" x="302.0" y="260.0" font-size="10.5" font-weight="450">provider · modelId</text><text class="faint mono" x="46.0" y="294.0" font-size="10" font-weight="500" text-anchor="end">7</text><text class="muted mono" x="184.0" y="294.0" font-size="10.5" font-weight="650">f6b3</text><text class="faint mono" x="230.0" y="294.0" font-size="10.5" font-weight="500">← e5a2</text><text class="zh muted" x="302.0" y="294.0" font-size="10.5" font-weight="450">user · 顺便加测试</text><text class="en muted" x="302.0" y="294.0" font-size="10.5" font-weight="450">user · also add tests</text><text class="faint mono" x="46.0" y="328.0" font-size="10" font-weight="500" text-anchor="end">8</text><text class="muted mono" x="184.0" y="328.0" font-size="10.5" font-weight="650">g7c8</text><text class="faint mono" x="230.0" y="328.0" font-size="10.5" font-weight="500">← f6b3</text><text class="muted" x="302.0" y="328.0" font-size="10.5" font-weight="450">assistant · …</text><text class="faint mono" x="46.0" y="362.0" font-size="10" font-weight="500" text-anchor="end">9</text><text class="strongt mono" x="184.0" y="362.0" font-size="10.5" font-weight="650">h8d5</text><text class="faint mono" x="230.0" y="362.0" font-size="10.5" font-weight="500">← d4e1</text><text class="muted" x="302.0" y="362.0" font-size="10.5" font-weight="450">fromId: g7c8 · summary</text><text class="faint mono" x="46.0" y="396.0" font-size="10" font-weight="500" text-anchor="end">10</text><text class="strongt mono" x="184.0" y="396.0" font-size="10.5" font-weight="650">i9e6</text><text class="faint mono" x="230.0" y="396.0" font-size="10.5" font-weight="500">← h8d5</text><text class="zh muted" x="302.0" y="396.0" font-size="10.5" font-weight="450">user · 换个思路</text><text class="en muted" x="302.0" y="396.0" font-size="10.5" font-weight="450">user · try another approach</text><text class="zh faint" x="24.0" y="438.0" font-size="10.5" font-weight="450">每行一个 JSON 对象；id 为 8 位 hex，← 是 parentId</text><text class="en faint" x="24.0" y="438.0" font-size="10.5" font-weight="450">one JSON object per line · 8-hex ids · ← is parentId</text><circle cx="790" cy="280" r="3.2" style="fill:var(--accent-c)"/><text class="zh muted" x="685.0" y="236.0" font-size="10.5" font-weight="650" text-anchor="end">分支点</text><text class="en muted" x="685.0" y="236.0" font-size="10.5" font-weight="650" text-anchor="end">branch point</text><text class="zh faint" x="685.0" y="251.0" font-size="10.5" font-weight="450" text-anchor="end">leaf 移回 d4e1 后追加</text><text class="en faint" x="685.0" y="251.0" font-size="10.5" font-weight="450" text-anchor="end">leaf → d4e1, then append</text><g class="el c-coding "><rect x="785.2" y="374.0" width="53.6" height="20.0" rx="10.0"/><text class="el-t mono" x="812.0" y="388.0" font-size="11" font-weight="500" text-anchor="middle">fromId</text></g><text class="zh faint" x="654.0" y="482.0" font-size="10.5" font-weight="450" text-anchor="middle">被放弃的路径仍留在文件里</text><text class="en faint" x="654.0" y="482.0" font-size="10.5" font-weight="450" text-anchor="middle">abandoned path stays in the file</text><g class="el c-accent "><rect x="913.7" y="50.0" width="152.6" height="20.0" rx="10.0"/><text class="el-t mono" x="990.0" y="64.0" font-size="11" font-weight="500" text-anchor="middle">buildSessionContext()</text></g><text class="muted" x="1080.0" y="230.0" font-size="10.5" font-weight="450" text-anchor="end">leaf → root</text><text class="zh strongt" x="24.0" y="520.0" font-size="11" font-weight="700">11 种条目</text><text class="en strongt" x="24.0" y="520.0" font-size="11" font-weight="700">11 entry types</text><g class="lg"><g class="ed k-main c-accent"><path class="ln" d="M24.0 546h22"/><path class="ah" d="M52.0 546l-8 -4.2q2 4.2 0 8.4z"/></g><text class="zh lg-t" x="60.0" y="550.0" font-size="11" font-weight="500">当前分支（进入上下文）</text><text class="en lg-t" x="60.0" y="550.0" font-size="11" font-weight="500">active branch (in context)</text><g class="ed k-ref"><path class="ln" d="M216.3 546h22"/><path class="ah" d="M244.3 546l-8 -4.2q2 4.2 0 8.4z"/></g><text class="zh lg-t" x="252.3" y="550.0" font-size="11" font-weight="500">引用字段</text><text class="en lg-t" x="252.3" y="550.0" font-size="11" font-weight="500">reference field</text><g class="ed k-event"><path class="ln" d="M351.1 546h22"/><path class="ah" d="M379.1 546l-8 -4.2q2 4.2 0 8.4z"/></g><text class="zh lg-t" x="387.1" y="550.0" font-size="11" font-weight="500">上下文重建方向</text><text class="en lg-t" x="387.1" y="550.0" font-size="11" font-weight="500">context rebuild direction</text></g></svg>

@@ -1,0 +1,135 @@
+<svg class="pd" id="pd-mcp_requests" viewBox="0 0 1120 660" width="1120" height="660" role="img" aria-label="Request bookkeeping: timeouts, progress, cancellation and paging" xmlns="http://www.w3.org/2000/svg"><style>
+svg.pd{
+  --font:"Inter","Pi CJK","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,"Pi CJK",monospace;
+  --bg:#ffffff;--bg-2:#f7f8fa;--surface:#ffffff;--surface-2:#f9fafb;--border:#e7e9ee;--border-2:#d9dde4;
+  --text:#0b0d12;--text-2:#475061;--text-3:#8a93a3;--accent:#6b4cf6;--accent-2:#8b5cf6;--accent-soft:#f1edff;
+  --code-bg:#f3f4f7;--code-text:#3b2a8a;--shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px -12px rgba(16,24,40,.12);
+  --modes:#f59e0b;--coding:#8b5cf6;--ext:#14b8a6;--agent:#3b82f6;--ai:#10b981;--tui:#ec4899;--infra:#a3adbb;--err:#ef4444;
+  --modes-bg:#fff6e5;--coding-bg:#f2edff;--ext-bg:#e5f8f5;--agent-bg:#e8f0ff;--ai-bg:#e6f7ef;--tui-bg:#fdebf4;--infra-bg:#f3f5f8;
+  --modes-fg:#7a3e06;--coding-fg:#3b1a7a;--ext-fg:#0f4c45;--agent-fg:#1e3a8a;--ai-fg:#064e3b;--tui-fg:#831843;--infra-fg:#334155;
+  color-scheme:light;
+--dg-grid:#e3e7ee;--dg-card:#fbfcfe;--dg-card-top:#ffffff;--dg-card-stroke:#dde2ea;--dg-edge:#97a1b2;--dg-edge-2:#c3cad6;
+  --dg-shadow:rgba(15,23,42,.10);--dg-shadow2:rgba(15,23,42,.07);--dg-step-text:#ffffff;--dg-label:#ffffff;--dg-band:#f6f7f9;--dg-fx:rgba(255,255,255,.95);--accent-c:#6b4cf6--font:"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--mono:ui-monospace,"JetBrains Mono",monospace;}
+svg.pd text.en{display:none!important}
+/* Hand-drawn SVG diagram system: one palette (layer tokens from base.css), light + dark via CSS variables */
+
+:root[data-theme=dark]{--dg-grid:#1b1f29;--dg-card:#131720;--dg-card-top:#181d28;--dg-card-stroke:#2a3141;--dg-edge:#5f6a7e;--dg-edge-2:#3a4252;
+  --dg-shadow:rgba(0,0,0,.55);--dg-shadow2:rgba(0,0,0,.35);--dg-step-text:#0b0d12;--dg-label:#0f1218;--dg-band:#10131a;--dg-fx:rgba(255,255,255,.75);--accent-c:#a78bfa}
+.dg{line-height:1}
+.dg svg.pd{display:block;margin:0 auto;height:auto;max-width:100%}
+.pd{font-family:var(--font);user-select:none;-webkit-user-select:none}
+.pd text{fill:var(--text)}
+.pd .mono{font-family:var(--mono);font-feature-settings:normal}
+.pd .c-modes{--c:var(--modes);--cb:var(--modes-bg);--cf:var(--modes-fg)}
+.pd .c-coding{--c:var(--coding);--cb:var(--coding-bg);--cf:var(--coding-fg)}
+.pd .c-ext{--c:var(--ext);--cb:var(--ext-bg);--cf:var(--ext-fg)}
+.pd .c-agent{--c:var(--agent);--cb:var(--agent-bg);--cf:var(--agent-fg)}
+.pd .c-ai{--c:var(--ai);--cb:var(--ai-bg);--cf:var(--ai-fg)}
+.pd .c-tui{--c:var(--tui);--cb:var(--tui-bg);--cf:var(--tui-fg)}
+.pd .c-infra{--c:#8b95a7;--cb:var(--infra-bg);--cf:var(--infra-fg)}
+:root[data-theme=dark] .pd .c-infra{--c:#7d889c}
+.pd .c-err{--c:var(--err);--cb:color-mix(in srgb,var(--err) 10%,var(--surface));--cf:var(--err)}
+.pd .c-accent{--c:var(--accent-c);--cb:var(--accent-soft);--cf:var(--accent)}
+.pd .c-term{--c:var(--text);--cb:var(--text);--cf:var(--bg)}
+/* containers */
+.pd .grp-bg{fill:color-mix(in srgb,var(--c) 5.5%,var(--surface));stroke:color-mix(in srgb,var(--c) 34%,transparent);stroke-width:1}
+.pd .grp.dash .grp-bg{stroke-dasharray:5 4;fill:color-mix(in srgb,var(--c) 3%,var(--surface))}
+.pd .grp .tile{fill:color-mix(in srgb,var(--c) 16%,transparent)}
+.pd .grp-t{fill:var(--cf)}
+.pd .grp-s{fill:var(--text-3)}
+.pd .band{fill:var(--dg-band);stroke:var(--border);stroke-dasharray:3 4}
+.pd .band-s{fill:color-mix(in srgb,var(--c) 6%,transparent);stroke:none}
+/* nodes */
+.pd .card{fill:url(#pd-card);stroke:var(--dg-card-stroke);stroke-width:1}
+.pd .nd.strong .card{stroke:color-mix(in srgb,var(--c) 60%,var(--dg-card-stroke));stroke-width:1.25}
+.pd .nd .topbar{fill:var(--c)}
+.pd .nd .tile{fill:color-mix(in srgb,var(--c) 15%,transparent)}
+.pd .ico{fill:none;stroke:var(--c);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pd .n-t{fill:var(--text)}
+.pd .n-s{fill:var(--text-2)}
+.pd .nd .tag{fill:color-mix(in srgb,var(--c) 14%,transparent)}
+.pd .tag-t{fill:var(--cf)}
+.pd .k-tint .card{fill:color-mix(in srgb,var(--c) 9%,var(--surface));stroke:color-mix(in srgb,var(--c) 45%,transparent)}
+.pd .k-term .card{fill:var(--c);stroke:none}
+.pd .k-term .n-t,.pd .k-term .n-s{fill:var(--bg)}
+.pd .k-term .tile{fill:color-mix(in srgb,var(--bg) 18%,transparent)}
+.pd .k-term .ico{stroke:var(--bg)}
+.pd .k-pill .card{fill:color-mix(in srgb,var(--c) 10%,var(--surface));stroke:color-mix(in srgb,var(--c) 50%,transparent)}
+.pd .k-pill .n-t{fill:var(--cf)}
+.pd .k-dec .card{fill:var(--surface);stroke:color-mix(in srgb,var(--c) 55%,var(--dg-card-stroke));stroke-dasharray:4 3}
+.pd .decg{fill:color-mix(in srgb,var(--c) 22%,transparent);stroke:var(--c);stroke-width:1.3}
+.pd .k-err .card{fill:color-mix(in srgb,var(--err) 7%,var(--surface));stroke:color-mix(in srgb,var(--err) 55%,transparent)}
+.pd .k-err .n-t{fill:color-mix(in srgb,var(--err) 80%,var(--text))}
+.pd .k-ghost .card{fill:transparent;stroke:var(--dg-card-stroke);stroke-dasharray:4 3;filter:none}
+.pd .k-ghost .n-t{fill:var(--text-3)}
+.pd .k-ghost .n-s{fill:var(--text-3)}
+/* chips */
+.pd .chipg rect{fill:color-mix(in srgb,var(--c) 10%,var(--surface));stroke:color-mix(in srgb,var(--c) 32%,transparent)}
+.pd .chipg .chip-t{fill:var(--cf)}
+.pd .chipg .dot{fill:var(--c)}
+.pd .chipg.plain rect{fill:var(--surface);stroke:var(--dg-card-stroke)}
+.pd .chipg.plain .chip-t{fill:var(--text-2)}
+.pd .chipg.solid rect{fill:var(--c);stroke:none}
+.pd .chipg.solid .chip-t{fill:var(--dg-step-text)}
+/* edges */
+.pd .ed .ln{fill:none;stroke:var(--dg-edge);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pd .ed .ah{fill:var(--dg-edge);stroke:var(--dg-edge);stroke-width:.8;stroke-linejoin:round}
+.pd .ed.k-main .ln,.pd .ed[class*=" c-"] .ln{stroke:var(--c)}
+.pd .ed.k-main .ln{stroke-width:2}
+.pd .ed.k-main .ah,.pd .ed[class*=" c-"] .ah{fill:var(--c);stroke:var(--c)}
+.pd .ed.k-event .ln,.pd .ed.k-dev .ln{stroke-dasharray:5 4}
+.pd .ed.k-ref .ln{stroke-dasharray:1.5 4;stroke-width:1.6}
+.pd .ed.k-err .ln{stroke:var(--err);stroke-dasharray:5 4}
+.pd .ed.k-err .ah{fill:var(--err);stroke:var(--err)}
+.pd .ed.k-faint .ln{stroke:var(--dg-edge-2)}
+.pd .ed.k-faint .ah{fill:var(--dg-edge-2);stroke:var(--dg-edge-2)}
+.pd .ed .fx{fill:none;stroke:var(--dg-fx);stroke-width:1.2;stroke-dasharray:2 14;stroke-linecap:round;animation:pd-flow 1.6s linear infinite;opacity:.9}
+@keyframes pd-flow{to{stroke-dashoffset:-32}}
+.pd .el rect{fill:var(--dg-label);stroke:var(--dg-card-stroke)}
+.pd .el .el-t{fill:var(--text-2)}
+.pd .el[class*=" c-"] rect{fill:color-mix(in srgb,var(--c) 8%,var(--dg-label));stroke:color-mix(in srgb,var(--c) 40%,transparent)}
+.pd .el[class*=" c-"] .el-t{fill:var(--cf)}
+.pd .el.err rect{fill:color-mix(in srgb,var(--err) 7%,var(--dg-label));stroke:color-mix(in srgb,var(--err) 45%,transparent)}
+.pd .el.err .el-t{fill:color-mix(in srgb,var(--err) 85%,var(--text))}
+.pd .ed .mk{stroke:var(--dg-edge);stroke-width:1.3;stroke-linejoin:round}
+.pd .ed .mk.diamond{fill:var(--dg-edge)}
+.pd .ed .mk.odiamond,.pd .ed .mk.tri{fill:var(--surface)}
+.pd .ed[class*=" c-"] .mk{stroke:var(--c)}
+.pd .ed[class*=" c-"] .mk.diamond{fill:var(--c)}
+.pd .stp circle{fill:var(--c);stroke:var(--surface);stroke-width:2}
+.pd .stp text{fill:var(--dg-step-text);font-family:var(--font)}
+.pd .faint{fill:var(--text-3)}
+.pd .muted{fill:var(--text-2)}
+.pd .strongt{fill:var(--text)}
+.pd .cf{fill:var(--cf)}
+.pd .lg-t{fill:var(--text-2)}
+.pd .lg-sw{fill:color-mix(in srgb,var(--c) 18%,var(--surface));stroke:var(--c)}
+.pd .rule{stroke:var(--border);stroke-width:1}
+.pd .rule-d{stroke:var(--border-2);stroke-width:1;stroke-dasharray:3 4}
+.pd .life{stroke:var(--dg-edge-2);stroke-width:1.2;stroke-dasharray:3 4}
+.pd .act{fill:color-mix(in srgb,var(--c) 22%,var(--surface));stroke:color-mix(in srgb,var(--c) 70%,transparent);stroke-width:1}
+.pd .fillc{fill:var(--c)}
+.pd .fillcb{fill:color-mix(in srgb,var(--c) 14%,var(--surface));stroke:color-mix(in srgb,var(--c) 45%,transparent)}
+.pd .codebg{fill:var(--code-bg);stroke:var(--border)}
+.pd .hl-row{fill:color-mix(in srgb,var(--accent-c) 9%,transparent)}
+/* hover focus */
+.pd .nd,.pd .ed,.pd .el,.pd .chipg{transition:opacity .18s ease}
+.pd .nd{cursor:default}
+.pd.focus .nd:not(.on),.pd.focus .ed:not(.on){opacity:.18}
+.pd.focus .nd.on .card{stroke:var(--c);stroke-width:1.6}
+.pd.focus .ed.on .ln{stroke-width:2.2}
+@media (prefers-reduced-motion:reduce){.pd .ed .fx{display:none}}
+
+.pd .uml-h{fill:var(--cb)}
+.pd .k-uml .card{fill:var(--dg-card)}
+</style><defs>
+<pattern id="pd-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" style="fill:var(--dg-grid)"/></pattern>
+<linearGradient id="pd-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--dg-card-top)"/><stop offset="1" style="stop-color:var(--dg-card)"/></linearGradient>
+<filter id="pd-sh" x="-8%" y="-12%" width="116%" height="150%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="0.6" result="b1"/><feOffset in="b1" dy="0.6" result="o1"/>
+<feFlood style="flood-color:var(--dg-shadow)" result="c1"/><feComposite in="c1" in2="o1" operator="in" result="s1"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b2"/><feOffset in="b2" dy="4" result="o2"/>
+<feFlood style="flood-color:var(--dg-shadow2)" result="c2"/><feComposite in="c2" in2="o2" operator="in" result="s2"/>
+<feMerge><feMergeNode in="s2"/><feMergeNode in="s1"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs><rect x="0" y="0" width="1120" height="660" fill="var(--bg)"/><title>Request bookkeeping: timeouts, progress, cancellation and paging</title><rect class="pd-grid" x="0" y="0" width="1120" height="660" fill="url(#pd-dots)"/><g class="grp c-ext" data-id="out"><rect class="grp-bg" x="16" y="52" width="680" height="414" rx="16"/><rect class="tile" x="30" y="64" width="22" height="22" rx="6"/><g class="ico" transform="translate(33.0,67.0) scale(0.6667)"><path d="M4 4.5h16a1.5 1.5 0 0 1 1.5 1.5v9.5a1.5 1.5 0 0 1-1.5 1.5H10l-5.5 4v-4H4a1.5 1.5 0 0 1-1.5-1.5V6A1.5 1.5 0 0 1 4 4.5z"/></g><text class="zh grp-t" x="60.0" y="79.5" font-size="12.5" font-weight="650">客户端发出的请求</text><text class="en grp-t" x="60.0" y="79.5" font-size="12.5" font-weight="650">Requests the client sends</text><text class="grp-s" x="226.0" y="79.5" font-size="11.5" font-weight="450">client.request(method, params, opts)</text></g><g class="grp c-coding" data-id="in"><rect class="grp-bg" x="716" y="52" width="388" height="414" rx="16"/><rect class="tile" x="730" y="64" width="22" height="22" rx="6"/><g class="ico" transform="translate(733.0,67.0) scale(0.6667)"><path d="M3 13.5h5l1.5 3h5l1.5-3h5"/><path d="M5.5 5h13l2.5 8.5v5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5v-5z"/></g><text class="zh grp-t" x="760.0" y="79.5" font-size="12.5" font-weight="650">服务器发来的请求</text><text class="en grp-t" x="760.0" y="79.5" font-size="12.5" font-weight="650">Requests from the server</text></g><g class="grp c-infra" data-id="pg"><rect class="grp-bg" x="16" y="486" width="1088" height="128" rx="16"/><rect class="tile" x="30" y="498" width="22" height="22" rx="6"/><g class="ico" transform="translate(33.0,501.0) scale(0.6667)"><path d="M12 3.5l8.5 4.5-8.5 4.5L3.5 8z"/><path d="M3.5 12.5l8.5 4.5 8.5-4.5"/><path d="M3.5 16.5l8.5 4.5 8.5-4.5"/></g><text class="zh grp-t" x="60.0" y="513.5" font-size="12.5" font-weight="650">分页：listAll()</text><text class="en grp-t" x="60.0" y="513.5" font-size="12.5" font-weight="650">Paging: listAll()</text><text class="grp-s" x="162.4" y="513.5" font-size="11.5" font-weight="450">listTools · listResources · listResourceTemplates</text></g><g class="ed k-main c-ext " data-a="r0" data-b="r1"><path class="ln" d="M177.0 144.0L177.0 150.0"/><path class="ah" d="M177.0 156.0L172.8 148.0Q177.0 150.0 181.2 148.0Z"/></g><g class="ed k-main c-ext " data-a="r1" data-b="r2"><path class="ln" d="M177.0 202.0L177.0 208.0"/><path class="ah" d="M177.0 214.0L172.8 206.0Q177.0 208.0 181.2 206.0Z"/></g><g class="ed k-main c-ext " data-a="r2" data-b="r3"><path class="ln" d="M177.0 260.0L177.0 266.0"/><path class="ah" d="M177.0 272.0L172.8 264.0Q177.0 266.0 181.2 264.0Z"/></g><g class="ed k-main c-ext " data-a="r3" data-b="r4"><path class="ln" d="M177.0 318.0L177.0 324.0"/><path class="ah" d="M177.0 330.0L172.8 322.0Q177.0 324.0 181.2 322.0Z"/></g><g class="ed k-event c-coding " data-a="r2" data-b="ok"><path class="ln" d="M322.0 237.0L340.0 237.0Q346.0 237.0 346.0 231.0L346.0 127.0Q346.0 121.0 352.0 121.0L372.0 121.0"/><path class="ah" d="M378.0 121.0L370.0 125.2Q372.0 121.0 370.0 116.8Z"/></g><g class="ed k-event c-ext " data-a="r2" data-b="pr"><path class="ln" d="M346.0 237.0L346.0 185.0Q346.0 179.0 352.0 179.0L372.0 179.0"/><path class="ah" d="M378.0 179.0L370.0 183.2Q372.0 179.0 370.0 174.8Z"/></g><g class="ed k-err " data-a="r2" data-b="tm"><path class="ln" d="M346.0 237.0L372.0 237.0"/><path class="ah" d="M378.0 237.0L370.0 241.2Q372.0 237.0 370.0 232.8Z"/></g><g class="ed k-err " data-a="r2" data-b="ab"><path class="ln" d="M346.0 237.0L346.0 289.0Q346.0 295.0 352.0 295.0L372.0 295.0"/><path class="ah" d="M378.0 295.0L370.0 299.2Q372.0 295.0 370.0 290.8Z"/></g><g class="ed k-err " data-a="r2" data-b="cl"><path class="ln" d="M346.0 237.0L346.0 347.0Q346.0 353.0 352.0 353.0L372.0 353.0"/><path class="ah" d="M378.0 353.0L370.0 357.2Q372.0 353.0 370.0 348.8Z"/></g><g class="ed k-err " data-a="hm" data-b="nf"><path class="ln" d="M996.0 144.0L996.0 162.0"/><path class="ah" d="M996.0 168.0L991.8 160.0Q996.0 162.0 1000.2 160.0Z"/></g><g class="ed k-main c-coding " data-a="hm" data-b="hx"><path class="ln" d="M800.0 144.0L800.0 230.0"/><path class="ah" d="M800.0 236.0L795.8 228.0Q800.0 230.0 804.2 228.0Z"/></g><g class="ed k-main c-coding " data-a="hx" data-b="hr"><path class="ln" d="M800.0 282.0L800.0 300.0"/><path class="ah" d="M800.0 306.0L795.8 298.0Q800.0 300.0 804.2 298.0Z"/></g><g class="ed k-err " data-a="hc" data-b="hx"><path class="ln" d="M1088.0 399.0L1092.0 399.0Q1096.0 399.0 1096.0 395.0L1096.0 260.0Q1096.0 259.0 1095.0 259.0L1094.0 259.0"/><path class="ah" d="M1088.0 259.0L1096.0 254.8Q1094.0 259.0 1096.0 263.2Z"/></g><g class="ed k-main c-infra " data-a="p0" data-b="p1"><path class="ln" d="M280.0 557.0L296.0 557.0"/><path class="ah" d="M302.0 557.0L294.0 561.2Q296.0 557.0 294.0 552.8Z"/></g><g class="ed k-main c-infra " data-a="p1" data-b="p2"><path class="ln" d="M550.0 557.0L566.0 557.0"/><path class="ah" d="M572.0 557.0L564.0 561.2Q566.0 557.0 564.0 552.8Z"/></g><g class="ed k-main c-infra " data-a="p2" data-b="p3"><path class="ln" d="M820.0 557.0L836.0 557.0"/><path class="ah" d="M842.0 557.0L834.0 561.2Q836.0 557.0 834.0 552.8Z"/></g><g class="nd c-ext k-card" data-id="r0"><rect class="card" x="32" y="98" width="290" height="46" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="44.0" y="117.8" font-size="11" font-weight="620">id = nextRequestId++</text><text class="zh n-s" x="44.0" y="132.3" font-size="9.5" font-weight="450">递增整数</text><text class="en n-s" x="44.0" y="132.3" font-size="9.5" font-weight="450">an increasing integer</text></g><g class="nd c-ext k-card" data-id="r1"><rect class="card" x="32" y="156" width="290" height="46" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="44.0" y="175.8" font-size="11" font-weight="620">_meta.progressToken = id</text><text class="zh n-s" x="44.0" y="190.3" font-size="9.5" font-weight="450">仅当传了 onProgress</text><text class="en n-s" x="44.0" y="190.3" font-size="9.5" font-weight="450">only with onProgress</text></g><g class="nd c-ext k-card strong" data-id="r2"><rect class="card" x="32" y="214" width="290" height="46" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="44.0" y="233.8" font-size="11" font-weight="620">pending.set(id, entry)</text><text class="n-s" x="44.0" y="248.3" font-size="9.5" font-weight="450">resolve · reject · timer · signal</text></g><g class="nd c-ext k-card" data-id="r3"><rect class="card" x="32" y="272" width="290" height="46" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="44.0" y="291.8" font-size="11" font-weight="620">armTimeout(30,000 ms)</text><text class="zh n-s" x="44.0" y="306.3" font-size="9.5" font-weight="450">默认值，可按请求覆盖</text><text class="en n-s" x="44.0" y="306.3" font-size="9.5" font-weight="450">default; per-request override</text></g><g class="nd c-ext k-card" data-id="r4"><rect class="card" x="32" y="330" width="290" height="46" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="44.0" y="349.8" font-size="11" font-weight="620">transport.send(message)</text><text class="zh n-s" x="44.0" y="364.3" font-size="9.5" font-weight="450">发送失败 → 直接 reject</text><text class="en n-s" x="44.0" y="364.3" font-size="9.5" font-weight="450">send fails → reject at once</text></g><g class="nd c-coding k-card" data-id="ok"><rect class="card" x="378" y="98" width="302" height="46" rx="10" filter="url(#pd-sh)"/><text class="zh n-t" x="390.0" y="117.8" font-size="11" font-weight="620">响应到达</text><text class="en n-t" x="390.0" y="117.8" font-size="11" font-weight="620">response arrives</text><text class="n-s" x="390.0" y="132.3" font-size="9.5" font-weight="450">result → resolve · error → McpError(code)</text></g><g class="nd c-ext k-card" data-id="pr"><rect class="card" x="378" y="156" width="302" height="46" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="390.0" y="175.8" font-size="11" font-weight="620">notifications/progress</text><text class="zh n-s" x="390.0" y="190.3" font-size="9.5" font-weight="450">重新计时 + onProgress(…)</text><text class="en n-s" x="390.0" y="190.3" font-size="9.5" font-weight="450">re-arm the timeout + onProgress(…)</text></g><g class="nd c-err k-card" data-id="tm"><rect class="card" x="378" y="214" width="302" height="46" rx="10" filter="url(#pd-sh)"/><text class="zh n-t" x="390.0" y="233.8" font-size="11" font-weight="620">超时</text><text class="en n-t" x="390.0" y="233.8" font-size="11" font-weight="620">timeout</text><text class="n-s" x="390.0" y="248.3" font-size="9.5" font-weight="450">McpTimeoutError + notifications/cancelled</text></g><g class="nd c-err k-card" data-id="ab"><rect class="card" x="378" y="272" width="302" height="46" rx="10" filter="url(#pd-sh)"/><text class="zh n-t" x="390.0" y="291.8" font-size="11" font-weight="620">signal 中止</text><text class="en n-t" x="390.0" y="291.8" font-size="11" font-weight="620">signal aborted</text><text class="n-s" x="390.0" y="306.3" font-size="9.5" font-weight="450">McpAbortError + notifications/cancelled</text></g><g class="nd c-err k-card" data-id="cl"><rect class="card" x="378" y="330" width="302" height="46" rx="10" filter="url(#pd-sh)"/><text class="zh n-t" x="390.0" y="349.8" font-size="11" font-weight="620">传输关闭 / close()</text><text class="en n-t" x="390.0" y="349.8" font-size="11" font-weight="620">transport closed / close()</text><text class="zh n-s" x="390.0" y="364.3" font-size="9.5" font-weight="450">所有 pending → McpConnectionClosedError</text><text class="en n-s" x="390.0" y="364.3" font-size="9.5" font-weight="450">all pending → McpConnectionClosedError</text></g><g class="nd c-coding k-card" data-id="hm"><rect class="card" x="732" y="98" width="356" height="46" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="744.0" y="117.8" font-size="11" font-weight="620">requestHandlers.get(method)</text><text class="zh n-s" x="744.0" y="132.3" font-size="9.5" font-weight="450">内置：ping → {} · roots/list（配置了 roots 时）</text><text class="en n-s" x="744.0" y="132.3" font-size="9.5" font-weight="450">built in: ping → {} · roots/list (when roots are set)</text></g><g class="nd c-err k-card" data-id="nf"><rect class="card" x="904" y="168" width="184" height="44" rx="10" filter="url(#pd-sh)"/><text class="zh n-t" x="916.0" y="186.7" font-size="10.5" font-weight="620">没有处理器</text><text class="en n-t" x="916.0" y="186.7" font-size="10.5" font-weight="620">no handler</text><text class="n-s mono" x="916.0" y="200.6" font-size="9.5" font-weight="450">-32601 Method not found</text></g><g class="nd c-coding k-card" data-id="hx"><rect class="card" x="732" y="236" width="356" height="46" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="744.0" y="255.8" font-size="11" font-weight="620">handler(params, { signal })</text><text class="n-s" x="744.0" y="270.3" font-size="9.5" font-weight="450">incoming.set(id, AbortController)</text></g><g class="nd c-coding k-card" data-id="hr"><rect class="card" x="732" y="306" width="356" height="46" rx="10" filter="url(#pd-sh)"/><text class="zh n-t" x="744.0" y="325.8" font-size="11" font-weight="620">回复</text><text class="en n-t" x="744.0" y="325.8" font-size="11" font-weight="620">reply</text><text class="zh n-s" x="744.0" y="340.3" font-size="9.5" font-weight="450">result ?? {} · McpError 原样 · 其他 → -32603</text><text class="en n-s" x="744.0" y="340.3" font-size="9.5" font-weight="450">result ?? {} · McpError as is · other → -32603</text></g><g class="nd c-err k-card" data-id="hc"><rect class="card" x="732" y="376" width="356" height="46" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="744.0" y="395.8" font-size="11" font-weight="620">notifications/cancelled</text><text class="zh n-s" x="744.0" y="410.3" font-size="9.5" font-weight="450">{ requestId } → 中止该处理器的 signal</text><text class="en n-s" x="744.0" y="410.3" font-size="9.5" font-weight="450">{ requestId } → abort that handler&#x27;s signal</text></g><g class="nd c-infra k-card" data-id="p0"><rect class="card" x="32" y="534" width="248" height="46" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="44.0" y="553.8" font-size="11" font-weight="620">request(method, { cursor })</text><text class="zh n-s" x="44.0" y="568.3" font-size="9.5" font-weight="450">第一页不带 cursor</text><text class="en n-s" x="44.0" y="568.3" font-size="9.5" font-weight="450">first page without cursor</text></g><g class="nd c-infra k-card" data-id="p1"><rect class="card" x="302" y="534" width="248" height="46" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="314.0" y="553.8" font-size="11" font-weight="620">items.push(...page)</text><text class="n-s" x="314.0" y="568.3" font-size="9.5" font-weight="450">tools / resources / resourceTemplates</text></g><g class="nd c-infra k-card" data-id="p2"><rect class="card" x="572" y="534" width="248" height="46" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="584.0" y="553.8" font-size="11" font-weight="620">nextCursor?</text><text class="zh n-s" x="584.0" y="568.3" font-size="9.5" font-weight="450">缺失、null 或 &quot;&quot; → 结束</text><text class="en n-s" x="584.0" y="568.3" font-size="9.5" font-weight="450">missing, null or &quot;&quot; → done</text></g><g class="nd c-err k-card" data-id="p3"><rect class="card" x="842" y="534" width="248" height="46" rx="10" filter="url(#pd-sh)"/><text class="zh n-t" x="854.0" y="553.8" font-size="11" font-weight="620">重复 cursor → 抛错</text><text class="en n-t" x="854.0" y="553.8" font-size="11" font-weight="620">duplicate cursor → throw</text><text class="zh n-s" x="854.0" y="568.3" font-size="9.5" font-weight="450">最多 1,000 页</text><text class="en n-s" x="854.0" y="568.3" font-size="9.5" font-weight="450">at most 1,000 pages</text></g><text class="zh muted" x="32.0" y="400.0" font-size="9.8" font-weight="450">initialize 例外：中止或超时只 reject，不发 notifications/cancelled（规范禁止取消 initialize）。</text><text class="en muted" x="32.0" y="400.0" font-size="9.8" font-weight="450">Exception: initialize is rejected on abort/timeout but never cancelled — the spec forbids it.</text><text class="zh muted" x="32.0" y="420.0" font-size="9.8" font-weight="450">每条进度通知都把超时重新计时，长任务只要持续报进度就不会超时。</text><text class="en muted" x="32.0" y="420.0" font-size="9.8" font-weight="450">Every progress notification re-arms the timeout, so long tasks that keep reporting never time out.</text><text class="zh muted" x="32.0" y="440.0" font-size="9.8" font-weight="450">未知 id 的响应只报 onError，不影响其他请求。</text><text class="en muted" x="32.0" y="440.0" font-size="9.8" font-weight="450">A response with an unknown id only goes to onError; other requests are unaffected.</text><text class="zh muted" x="732.0" y="446.0" font-size="9.8" font-weight="450">setRequestHandler(method, fn) 可增加或替换处理器。</text><text class="en muted" x="732.0" y="446.0" font-size="9.8" font-weight="450">setRequestHandler(method, fn) adds or replaces a handler.</text><text class="zh faint" x="32.0" y="600.0" font-size="9.5" font-weight="450">listResourcesPage(cursor) 等单页方法留给需要自己控制分页的调用方。</text><text class="en faint" x="32.0" y="600.0" font-size="9.5" font-weight="450">Single-page methods such as listResourcesPage(cursor) are there for callers that page themselves.</text><g class="lg"><g class="ed k-main c-accent"><path class="ln" d="M24.0 640h22"/><path class="ah" d="M52.0 640l-8 -4.2q2 4.2 0 8.4z"/></g><text class="zh lg-t" x="60.0" y="644.0" font-size="11" font-weight="500">流程</text><text class="en lg-t" x="60.0" y="644.0" font-size="11" font-weight="500">flow</text><g class="ed k-event"><path class="ln" d="M104.5 640h22"/><path class="ah" d="M132.5 640l-8 -4.2q2 4.2 0 8.4z"/></g><text class="zh lg-t" x="140.5" y="644.0" font-size="11" font-weight="500">收到消息</text><text class="en lg-t" x="140.5" y="644.0" font-size="11" font-weight="500">message received</text><g class="ed k-err"><path class="ln" d="M258.5 640h22"/><path class="ah" d="M286.5 640l-8 -4.2q2 4.2 0 8.4z"/></g><text class="zh lg-t" x="294.5" y="644.0" font-size="11" font-weight="500">失败 / 取消</text><text class="en lg-t" x="294.5" y="644.0" font-size="11" font-weight="500">failure / cancel</text></g></svg>

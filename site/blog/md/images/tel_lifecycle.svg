@@ -1,0 +1,135 @@
+<svg class="pd" id="pd-tel_lifecycle" viewBox="0 0 1120 600" width="1120" height="600" role="img" aria-label="One startSpan(): the callback runs once, synchronously; the span ends when it settles" xmlns="http://www.w3.org/2000/svg"><style>
+svg.pd{
+  --font:"Inter","Pi CJK","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,"Pi CJK",monospace;
+  --bg:#ffffff;--bg-2:#f7f8fa;--surface:#ffffff;--surface-2:#f9fafb;--border:#e7e9ee;--border-2:#d9dde4;
+  --text:#0b0d12;--text-2:#475061;--text-3:#8a93a3;--accent:#6b4cf6;--accent-2:#8b5cf6;--accent-soft:#f1edff;
+  --code-bg:#f3f4f7;--code-text:#3b2a8a;--shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px -12px rgba(16,24,40,.12);
+  --modes:#f59e0b;--coding:#8b5cf6;--ext:#14b8a6;--agent:#3b82f6;--ai:#10b981;--tui:#ec4899;--infra:#a3adbb;--err:#ef4444;
+  --modes-bg:#fff6e5;--coding-bg:#f2edff;--ext-bg:#e5f8f5;--agent-bg:#e8f0ff;--ai-bg:#e6f7ef;--tui-bg:#fdebf4;--infra-bg:#f3f5f8;
+  --modes-fg:#7a3e06;--coding-fg:#3b1a7a;--ext-fg:#0f4c45;--agent-fg:#1e3a8a;--ai-fg:#064e3b;--tui-fg:#831843;--infra-fg:#334155;
+  color-scheme:light;
+--dg-grid:#e3e7ee;--dg-card:#fbfcfe;--dg-card-top:#ffffff;--dg-card-stroke:#dde2ea;--dg-edge:#97a1b2;--dg-edge-2:#c3cad6;
+  --dg-shadow:rgba(15,23,42,.10);--dg-shadow2:rgba(15,23,42,.07);--dg-step-text:#ffffff;--dg-label:#ffffff;--dg-band:#f6f7f9;--dg-fx:rgba(255,255,255,.95);--accent-c:#6b4cf6--font:"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--mono:ui-monospace,"JetBrains Mono",monospace;}
+svg.pd text.en{display:none!important}
+/* Hand-drawn SVG diagram system: one palette (layer tokens from base.css), light + dark via CSS variables */
+
+:root[data-theme=dark]{--dg-grid:#1b1f29;--dg-card:#131720;--dg-card-top:#181d28;--dg-card-stroke:#2a3141;--dg-edge:#5f6a7e;--dg-edge-2:#3a4252;
+  --dg-shadow:rgba(0,0,0,.55);--dg-shadow2:rgba(0,0,0,.35);--dg-step-text:#0b0d12;--dg-label:#0f1218;--dg-band:#10131a;--dg-fx:rgba(255,255,255,.75);--accent-c:#a78bfa}
+.dg{line-height:1}
+.dg svg.pd{display:block;margin:0 auto;height:auto;max-width:100%}
+.pd{font-family:var(--font);user-select:none;-webkit-user-select:none}
+.pd text{fill:var(--text)}
+.pd .mono{font-family:var(--mono);font-feature-settings:normal}
+.pd .c-modes{--c:var(--modes);--cb:var(--modes-bg);--cf:var(--modes-fg)}
+.pd .c-coding{--c:var(--coding);--cb:var(--coding-bg);--cf:var(--coding-fg)}
+.pd .c-ext{--c:var(--ext);--cb:var(--ext-bg);--cf:var(--ext-fg)}
+.pd .c-agent{--c:var(--agent);--cb:var(--agent-bg);--cf:var(--agent-fg)}
+.pd .c-ai{--c:var(--ai);--cb:var(--ai-bg);--cf:var(--ai-fg)}
+.pd .c-tui{--c:var(--tui);--cb:var(--tui-bg);--cf:var(--tui-fg)}
+.pd .c-infra{--c:#8b95a7;--cb:var(--infra-bg);--cf:var(--infra-fg)}
+:root[data-theme=dark] .pd .c-infra{--c:#7d889c}
+.pd .c-err{--c:var(--err);--cb:color-mix(in srgb,var(--err) 10%,var(--surface));--cf:var(--err)}
+.pd .c-accent{--c:var(--accent-c);--cb:var(--accent-soft);--cf:var(--accent)}
+.pd .c-term{--c:var(--text);--cb:var(--text);--cf:var(--bg)}
+/* containers */
+.pd .grp-bg{fill:color-mix(in srgb,var(--c) 5.5%,var(--surface));stroke:color-mix(in srgb,var(--c) 34%,transparent);stroke-width:1}
+.pd .grp.dash .grp-bg{stroke-dasharray:5 4;fill:color-mix(in srgb,var(--c) 3%,var(--surface))}
+.pd .grp .tile{fill:color-mix(in srgb,var(--c) 16%,transparent)}
+.pd .grp-t{fill:var(--cf)}
+.pd .grp-s{fill:var(--text-3)}
+.pd .band{fill:var(--dg-band);stroke:var(--border);stroke-dasharray:3 4}
+.pd .band-s{fill:color-mix(in srgb,var(--c) 6%,transparent);stroke:none}
+/* nodes */
+.pd .card{fill:url(#pd-card);stroke:var(--dg-card-stroke);stroke-width:1}
+.pd .nd.strong .card{stroke:color-mix(in srgb,var(--c) 60%,var(--dg-card-stroke));stroke-width:1.25}
+.pd .nd .topbar{fill:var(--c)}
+.pd .nd .tile{fill:color-mix(in srgb,var(--c) 15%,transparent)}
+.pd .ico{fill:none;stroke:var(--c);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pd .n-t{fill:var(--text)}
+.pd .n-s{fill:var(--text-2)}
+.pd .nd .tag{fill:color-mix(in srgb,var(--c) 14%,transparent)}
+.pd .tag-t{fill:var(--cf)}
+.pd .k-tint .card{fill:color-mix(in srgb,var(--c) 9%,var(--surface));stroke:color-mix(in srgb,var(--c) 45%,transparent)}
+.pd .k-term .card{fill:var(--c);stroke:none}
+.pd .k-term .n-t,.pd .k-term .n-s{fill:var(--bg)}
+.pd .k-term .tile{fill:color-mix(in srgb,var(--bg) 18%,transparent)}
+.pd .k-term .ico{stroke:var(--bg)}
+.pd .k-pill .card{fill:color-mix(in srgb,var(--c) 10%,var(--surface));stroke:color-mix(in srgb,var(--c) 50%,transparent)}
+.pd .k-pill .n-t{fill:var(--cf)}
+.pd .k-dec .card{fill:var(--surface);stroke:color-mix(in srgb,var(--c) 55%,var(--dg-card-stroke));stroke-dasharray:4 3}
+.pd .decg{fill:color-mix(in srgb,var(--c) 22%,transparent);stroke:var(--c);stroke-width:1.3}
+.pd .k-err .card{fill:color-mix(in srgb,var(--err) 7%,var(--surface));stroke:color-mix(in srgb,var(--err) 55%,transparent)}
+.pd .k-err .n-t{fill:color-mix(in srgb,var(--err) 80%,var(--text))}
+.pd .k-ghost .card{fill:transparent;stroke:var(--dg-card-stroke);stroke-dasharray:4 3;filter:none}
+.pd .k-ghost .n-t{fill:var(--text-3)}
+.pd .k-ghost .n-s{fill:var(--text-3)}
+/* chips */
+.pd .chipg rect{fill:color-mix(in srgb,var(--c) 10%,var(--surface));stroke:color-mix(in srgb,var(--c) 32%,transparent)}
+.pd .chipg .chip-t{fill:var(--cf)}
+.pd .chipg .dot{fill:var(--c)}
+.pd .chipg.plain rect{fill:var(--surface);stroke:var(--dg-card-stroke)}
+.pd .chipg.plain .chip-t{fill:var(--text-2)}
+.pd .chipg.solid rect{fill:var(--c);stroke:none}
+.pd .chipg.solid .chip-t{fill:var(--dg-step-text)}
+/* edges */
+.pd .ed .ln{fill:none;stroke:var(--dg-edge);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pd .ed .ah{fill:var(--dg-edge);stroke:var(--dg-edge);stroke-width:.8;stroke-linejoin:round}
+.pd .ed.k-main .ln,.pd .ed[class*=" c-"] .ln{stroke:var(--c)}
+.pd .ed.k-main .ln{stroke-width:2}
+.pd .ed.k-main .ah,.pd .ed[class*=" c-"] .ah{fill:var(--c);stroke:var(--c)}
+.pd .ed.k-event .ln,.pd .ed.k-dev .ln{stroke-dasharray:5 4}
+.pd .ed.k-ref .ln{stroke-dasharray:1.5 4;stroke-width:1.6}
+.pd .ed.k-err .ln{stroke:var(--err);stroke-dasharray:5 4}
+.pd .ed.k-err .ah{fill:var(--err);stroke:var(--err)}
+.pd .ed.k-faint .ln{stroke:var(--dg-edge-2)}
+.pd .ed.k-faint .ah{fill:var(--dg-edge-2);stroke:var(--dg-edge-2)}
+.pd .ed .fx{fill:none;stroke:var(--dg-fx);stroke-width:1.2;stroke-dasharray:2 14;stroke-linecap:round;animation:pd-flow 1.6s linear infinite;opacity:.9}
+@keyframes pd-flow{to{stroke-dashoffset:-32}}
+.pd .el rect{fill:var(--dg-label);stroke:var(--dg-card-stroke)}
+.pd .el .el-t{fill:var(--text-2)}
+.pd .el[class*=" c-"] rect{fill:color-mix(in srgb,var(--c) 8%,var(--dg-label));stroke:color-mix(in srgb,var(--c) 40%,transparent)}
+.pd .el[class*=" c-"] .el-t{fill:var(--cf)}
+.pd .el.err rect{fill:color-mix(in srgb,var(--err) 7%,var(--dg-label));stroke:color-mix(in srgb,var(--err) 45%,transparent)}
+.pd .el.err .el-t{fill:color-mix(in srgb,var(--err) 85%,var(--text))}
+.pd .ed .mk{stroke:var(--dg-edge);stroke-width:1.3;stroke-linejoin:round}
+.pd .ed .mk.diamond{fill:var(--dg-edge)}
+.pd .ed .mk.odiamond,.pd .ed .mk.tri{fill:var(--surface)}
+.pd .ed[class*=" c-"] .mk{stroke:var(--c)}
+.pd .ed[class*=" c-"] .mk.diamond{fill:var(--c)}
+.pd .stp circle{fill:var(--c);stroke:var(--surface);stroke-width:2}
+.pd .stp text{fill:var(--dg-step-text);font-family:var(--font)}
+.pd .faint{fill:var(--text-3)}
+.pd .muted{fill:var(--text-2)}
+.pd .strongt{fill:var(--text)}
+.pd .cf{fill:var(--cf)}
+.pd .lg-t{fill:var(--text-2)}
+.pd .lg-sw{fill:color-mix(in srgb,var(--c) 18%,var(--surface));stroke:var(--c)}
+.pd .rule{stroke:var(--border);stroke-width:1}
+.pd .rule-d{stroke:var(--border-2);stroke-width:1;stroke-dasharray:3 4}
+.pd .life{stroke:var(--dg-edge-2);stroke-width:1.2;stroke-dasharray:3 4}
+.pd .act{fill:color-mix(in srgb,var(--c) 22%,var(--surface));stroke:color-mix(in srgb,var(--c) 70%,transparent);stroke-width:1}
+.pd .fillc{fill:var(--c)}
+.pd .fillcb{fill:color-mix(in srgb,var(--c) 14%,var(--surface));stroke:color-mix(in srgb,var(--c) 45%,transparent)}
+.pd .codebg{fill:var(--code-bg);stroke:var(--border)}
+.pd .hl-row{fill:color-mix(in srgb,var(--accent-c) 9%,transparent)}
+/* hover focus */
+.pd .nd,.pd .ed,.pd .el,.pd .chipg{transition:opacity .18s ease}
+.pd .nd{cursor:default}
+.pd.focus .nd:not(.on),.pd.focus .ed:not(.on){opacity:.18}
+.pd.focus .nd.on .card{stroke:var(--c);stroke-width:1.6}
+.pd.focus .ed.on .ln{stroke-width:2.2}
+@media (prefers-reduced-motion:reduce){.pd .ed .fx{display:none}}
+
+.pd .uml-h{fill:var(--cb)}
+.pd .k-uml .card{fill:var(--dg-card)}
+</style><defs>
+<pattern id="pd-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" style="fill:var(--dg-grid)"/></pattern>
+<linearGradient id="pd-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--dg-card-top)"/><stop offset="1" style="stop-color:var(--dg-card)"/></linearGradient>
+<filter id="pd-sh" x="-8%" y="-12%" width="116%" height="150%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="0.6" result="b1"/><feOffset in="b1" dy="0.6" result="o1"/>
+<feFlood style="flood-color:var(--dg-shadow)" result="c1"/><feComposite in="c1" in2="o1" operator="in" result="s1"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b2"/><feOffset in="b2" dy="4" result="o2"/>
+<feFlood style="flood-color:var(--dg-shadow2)" result="c2"/><feComposite in="c2" in2="o2" operator="in" result="s2"/>
+<feMerge><feMergeNode in="s2"/><feMergeNode in="s1"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs><rect x="0" y="0" width="1120" height="600" fill="var(--bg)"/><title>One startSpan(): the callback runs once, synchronously; the span ends when it settles</title><rect class="pd-grid" x="0" y="0" width="1120" height="600" fill="url(#pd-dots)"/><g class="grp c-infra" data-id="mt"><rect class="grp-bg" x="16" y="280" width="560" height="212" rx="16"/><rect class="tile" x="30" y="292" width="22" height="22" rx="6"/><g class="ico" transform="translate(33.0,295.0) scale(0.6667)"><path d="M14.7 6.3a4.2 4.2 0 0 0 5.2 5.2l-1.6-1.6-1.4-3.6-3.6-1.4z"/><path d="M14.7 6.3L4.8 16.2a2.1 2.1 0 0 0 3 3l9.9-9.9"/></g><text class="zh grp-t" x="60.0" y="307.5" font-size="12.5" font-weight="650">span 的方法</text><text class="en grp-t" x="60.0" y="307.5" font-size="12.5" font-weight="650">Span methods</text></g><g class="ed k-main c-infra " data-a="call" data-b="chk"><path class="ln" d="M196.0 118.0L230.0 118.0"/><path class="ah" d="M236.0 118.0L228.0 122.2Q230.0 118.0 228.0 113.8Z"/></g><g class="ed k-main c-infra " data-a="chk" data-b="rec"><path class="ln" d="M432.0 118.0L466.0 118.0"/><path class="ah" d="M472.0 118.0L464.0 122.2Q466.0 118.0 464.0 113.8Z"/></g><g class="ed k-main c-infra " data-a="rec" data-b="run"><path class="ln" d="M692.0 118.0L726.0 118.0"/><path class="ah" d="M732.0 118.0L724.0 122.2Q726.0 118.0 724.0 113.8Z"/></g><g class="ed k-dep c-infra " data-a="chk" data-b="noop"><path class="ln" d="M334.0 144.0L334.0 190.0"/><path class="ah" d="M334.0 196.0L329.8 188.0Q334.0 190.0 338.2 188.0Z"/></g><g class="ed k-main c-coding " data-a="run" data-b="ok"><path class="ln" d="M800.0 144.0L800.0 181.0Q800.0 190.0 791.0 190.0L729.0 190.0Q720.0 190.0 720.0 199.0L720.0 230.0"/><path class="ah" d="M720.0 236.0L715.8 228.0Q720.0 230.0 724.2 228.0Z"/></g><g class="ed k-err c-err " data-a="run" data-b="er"><path class="ln" d="M1000.0 144.0L1000.0 182.0Q1000.0 190.0 992.0 190.0L992.0 190.0Q984.0 190.0 984.0 198.0L984.0 230.0"/><path class="ah" d="M984.0 236.0L979.8 228.0Q984.0 230.0 988.2 228.0Z"/></g><g class="ed k-main c-modes " data-a="ok" data-b="set"><path class="ln" d="M720.0 292.0L720.0 334.0"/><path class="ah" d="M720.0 340.0L715.8 332.0Q720.0 334.0 724.2 332.0Z"/></g><g class="ed k-err c-modes " data-a="er" data-b="set"><path class="ln" d="M984.0 292.0L984.0 334.0"/><path class="ah" d="M984.0 340.0L979.8 332.0Q984.0 334.0 988.2 332.0Z"/></g><g class="ed k-main c-ai " data-a="set" data-b="res"><path class="ln" d="M852.0 392.0L852.0 434.0"/><path class="ah" d="M852.0 440.0L847.8 432.0Q852.0 434.0 856.2 432.0Z"/></g><g class="nd c-ai k-pill" data-id="call"><rect class="card" x="16" y="96" width="180" height="44" rx="22.0" filter="url(#pd-sh)"/><text class="n-t mono" x="106.0" y="121.2" font-size="10.6" font-weight="620" text-anchor="middle">startSpan(opts, cb)</text></g><g class="nd c-infra k-dec" data-id="chk"><rect class="card" x="236" y="92" width="196" height="52" rx="10" filter="url(#pd-sh)"/><path class="decg" d="M253 112.0l6 6-6 6-6-6z"/><text class="zh n-t" x="265.0" y="115.2" font-size="10.4" font-weight="620">父 span 已结束？</text><text class="en n-t" x="265.0" y="115.2" font-size="10.4" font-weight="620">Parent settled?</text><text class="zh n-s" x="265.0" y="128.9" font-size="8.6" font-weight="450">或 createSpan 抛错</text><text class="en n-s" x="265.0" y="128.9" font-size="8.6" font-weight="450">or createSpan throws</text></g><g class="nd c-infra k-card" data-id="rec"><rect class="card" x="472" y="92" width="220" height="52" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="484.0" y="115.2" font-size="10.6" font-weight="620">createSpan()</text><text class="zh n-s" x="484.0" y="129.2" font-size="8.6" font-weight="450">复制属性 · id = nextSpanId++</text><text class="en n-s" x="484.0" y="129.2" font-size="8.6" font-weight="450">copy attributes · id = nextSpanId++</text></g><g class="nd c-infra k-card strong" data-id="run"><rect class="card" x="732" y="92" width="372" height="52" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="742" y="105.0" width="26" height="26" rx="7"/><g class="ico" transform="translate(747.0,110.0) scale(0.6667)"><path d="M7.5 4.8v14.4a.8.8 0 0 0 1.2.7l11.4-7.2a.8.8 0 0 0 0-1.4L8.7 4.1a.8.8 0 0 0-1.2.7z"/></g><text class="n-t mono" x="777.0" y="115.1" font-size="10.8" font-weight="620">callback(span)</text><text class="zh n-s" x="777.0" y="129.4" font-size="8.8" font-weight="450">同步调用，恰好一次；span 打开</text><text class="en n-s" x="777.0" y="129.4" font-size="8.8" font-weight="450">called synchronously, exactly once; span open</text></g><g class="nd c-term k-card" data-id="noop"><rect class="card" x="236" y="196" width="196" height="48" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="248.0" y="217.1" font-size="9.6" font-weight="620">NOOP_TELEMETRY_CONTEXT</text><text class="zh n-s" x="248.0" y="229.8" font-size="8.4" font-weight="450">回调照常执行，不记录</text><text class="en n-s" x="248.0" y="229.8" font-size="8.4" font-weight="450">callback still runs, nothing recorded</text></g><g class="nd c-coding k-card" data-id="ok"><rect class="card" x="600" y="236" width="240" height="56" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="610" y="251.0" width="26" height="26" rx="7"/><g class="ico" transform="translate(615.0,256.0) scale(0.6667)"><path d="M5 12.5l4.5 4.5L19 7.5"/></g><text class="zh n-t" x="645.0" y="261.2" font-size="10.4" font-weight="620">返回值 / promise 兑现</text><text class="en n-t" x="645.0" y="261.2" font-size="10.4" font-weight="620">Returns / promise resolves</text><text class="zh n-s" x="645.0" y="274.9" font-size="8.6" font-weight="450">status 保持 ok（除非显式设置）</text><text class="en n-s" x="645.0" y="274.9" font-size="8.6" font-weight="450">status stays ok (unless set explicitly)</text></g><g class="nd c-err k-card" data-id="er"><rect class="card" x="864" y="236" width="240" height="56" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="874" y="251.0" width="26" height="26" rx="7"/><g class="ico" transform="translate(879.0,256.0) scale(0.6667)"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></g><text class="zh n-t" x="909.0" y="261.2" font-size="10.4" font-weight="620">同步抛错 / promise 拒绝</text><text class="en n-t" x="909.0" y="261.2" font-size="10.4" font-weight="620">Throws / promise rejects</text><text class="zh n-s" x="909.0" y="274.9" font-size="8.6" font-weight="450">自动 error { name, message }</text><text class="en n-s" x="909.0" y="274.9" font-size="8.6" font-weight="450">automatic error { name, message }</text></g><g class="nd c-modes k-card" data-id="set"><rect class="card" x="600" y="340" width="504" height="52" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="610" y="353.0" width="26" height="26" rx="7"/><g class="ico" transform="translate(615.0,358.0) scale(0.6667)"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></g><text class="n-t mono" x="645.0" y="363.1" font-size="10.8" font-weight="620">settleSpan()</text><text class="zh n-s" x="645.0" y="377.4" font-size="8.8" font-weight="450">settled = true · endSequence = nextEndSequence++ · 只执行一次</text><text class="en n-s" x="645.0" y="377.4" font-size="8.8" font-weight="450">settled = true · endSequence = nextEndSequence++ · runs once</text></g><g class="nd c-ai k-card" data-id="res"><rect class="card" x="600" y="440" width="504" height="52" rx="10" filter="url(#pd-sh)"/><text class="zh n-t" x="612.0" y="463.2" font-size="10.4" font-weight="620">返回的 promise</text><text class="en n-t" x="612.0" y="463.2" font-size="10.4" font-weight="620">The returned promise</text><text class="zh n-s" x="612.0" y="476.9" font-size="8.6" font-weight="450">以同一个值兑现，或以同一个值拒绝（同步抛错也变成拒绝）</text><text class="en n-s" x="612.0" y="476.9" font-size="8.6" font-weight="450">resolves with the same value or rejects with the same value (a sync throw becomes a rejection)</text></g><g class="el c-infra "><rect x="439.6" y="95.0" width="24.9" height="18.0" rx="9.0"/><text class="zh el-t" x="452.0" y="107.2" font-size="9" font-weight="500" text-anchor="middle">否</text><text class="en el-t" x="452.0" y="107.2" font-size="9" font-weight="500" text-anchor="middle">no</text></g><g class="el c-infra "><rect x="319.4" y="161.0" width="29.1" height="18.0" rx="9.0"/><text class="zh el-t" x="334.0" y="173.2" font-size="9" font-weight="500" text-anchor="middle">是</text><text class="en el-t" x="334.0" y="173.2" font-size="9" font-weight="500" text-anchor="middle">yes</text></g><text class="strongt mono" x="32.0" y="328.0" font-size="9.6" font-weight="600">setAttributes(a)</text><text class="zh muted" x="196.0" y="328.0" font-size="9.0" font-weight="450">合并；后写的定义值覆盖，undefined 被忽略</text><text class="en muted" x="196.0" y="328.0" font-size="9.0" font-weight="450">merge; later defined values win, undefined ignored</text><text class="strongt mono" x="32.0" y="358.0" font-size="9.6" font-weight="600">addEvent(name, a?)</text><text class="zh muted" x="196.0" y="358.0" font-size="9.0" font-weight="450">按顺序追加事件</text><text class="en muted" x="196.0" y="358.0" font-size="9.0" font-weight="450">append an event, in order</text><text class="strongt mono" x="32.0" y="388.0" font-size="9.6" font-weight="600">setStatus(s)</text><text class="zh muted" x="196.0" y="388.0" font-size="9.0" font-weight="450">最后一次生效；标记 explicitStatus</text><text class="en muted" x="196.0" y="388.0" font-size="9.0" font-weight="450">last write wins; marks explicitStatus</text><text class="strongt mono" x="32.0" y="418.0" font-size="9.6" font-weight="600">startSpan(opts, cb)</text><text class="zh muted" x="196.0" y="418.0" font-size="9.0" font-weight="450">子 span，parentId = 这个 span</text><text class="en muted" x="196.0" y="418.0" font-size="9.0" font-weight="450">a child span, parentId = this span</text><text class="zh strongt" x="32.0" y="456.0" font-size="9.0" font-weight="600">结束之后：前三个方法静默无效；startSpan 走 NOOP（回调仍执行）。</text><text class="en strongt" x="32.0" y="456.0" font-size="9.0" font-weight="600">After settlement: the first three are silent no-ops; startSpan goes to NOOP (callback still runs).</text><text class="zh muted" x="32.0" y="474.0" font-size="8.8" font-weight="450">任何记录调用都同步、被动、不抛错；坏数据被整体忽略。</text><text class="en muted" x="32.0" y="474.0" font-size="8.8" font-weight="450">Every recording call is synchronous, passive, never throws; bad payloads are ignored whole.</text><text class="zh muted" x="16.0" y="530.0" font-size="9.0" font-weight="450">显式状态优先：回调先 setStatus({ status: &quot;ok&quot; }) 再抛错，span 仍是 ok；返回 { ok: false } 这类“预期失败”要自己 setStatus(error)。</text><text class="en muted" x="16.0" y="530.0" font-size="9.0" font-weight="450">Explicit status wins: setStatus({ status: &quot;ok&quot; }) and then throw, and the span is still ok; an expected failure returned as { ok: false } must setStatus(error) itself.</text><text class="zh muted" x="16.0" y="550.0" font-size="9.0" font-weight="450">NOOP 上下文走同样的路径，只是不记录：一个共享的冻结 span，嵌套 span 也用它。</text><text class="en muted" x="16.0" y="550.0" font-size="9.0" font-weight="450">The NOOP context follows the same path without recording: one shared frozen span, nested spans included.</text><g class="lg"><g class="ed k-main c-accent"><path class="ln" d="M24.0 582h22"/><path class="ah" d="M52.0 582l-8 -4.2q2 4.2 0 8.4z"/></g><text class="zh lg-t" x="60.0" y="586.0" font-size="11" font-weight="500">正常</text><text class="en lg-t" x="60.0" y="586.0" font-size="11" font-weight="500">normal</text><g class="ed k-err"><path class="ln" d="M118.4 582h22"/><path class="ah" d="M146.4 582l-8 -4.2q2 4.2 0 8.4z"/></g><text class="zh lg-t" x="154.4" y="586.0" font-size="11" font-weight="500">抛错 / 拒绝</text><text class="en lg-t" x="154.4" y="586.0" font-size="11" font-weight="500">throw / reject</text><rect class="lg-sw c-infra" x="246.2" y="576" width="14" height="12" rx="3.5"/><text class="lg-t" x="266.2" y="586.0" font-size="11" font-weight="500">memory.ts</text><rect class="lg-sw c-modes" x="344.0" y="576" width="14" height="12" rx="3.5"/><text class="zh lg-t" x="364.0" y="586.0" font-size="11" font-weight="500">结束</text><text class="en lg-t" x="364.0" y="586.0" font-size="11" font-weight="500">settlement</text></g></svg>

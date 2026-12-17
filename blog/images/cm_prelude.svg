@@ -1,0 +1,135 @@
+<svg class="pd" id="pd-cm_prelude" viewBox="0 0 1120 640" width="1120" height="640" role="img" aria-label="What a script can use: the whole API the prelude builds, and its limits" xmlns="http://www.w3.org/2000/svg"><style>
+svg.pd{
+  --font:"Inter","Pi CJK","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,"Pi CJK",monospace;
+  --bg:#ffffff;--bg-2:#f7f8fa;--surface:#ffffff;--surface-2:#f9fafb;--border:#e7e9ee;--border-2:#d9dde4;
+  --text:#0b0d12;--text-2:#475061;--text-3:#8a93a3;--accent:#6b4cf6;--accent-2:#8b5cf6;--accent-soft:#f1edff;
+  --code-bg:#f3f4f7;--code-text:#3b2a8a;--shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px -12px rgba(16,24,40,.12);
+  --modes:#f59e0b;--coding:#8b5cf6;--ext:#14b8a6;--agent:#3b82f6;--ai:#10b981;--tui:#ec4899;--infra:#a3adbb;--err:#ef4444;
+  --modes-bg:#fff6e5;--coding-bg:#f2edff;--ext-bg:#e5f8f5;--agent-bg:#e8f0ff;--ai-bg:#e6f7ef;--tui-bg:#fdebf4;--infra-bg:#f3f5f8;
+  --modes-fg:#7a3e06;--coding-fg:#3b1a7a;--ext-fg:#0f4c45;--agent-fg:#1e3a8a;--ai-fg:#064e3b;--tui-fg:#831843;--infra-fg:#334155;
+  color-scheme:light;
+--dg-grid:#e3e7ee;--dg-card:#fbfcfe;--dg-card-top:#ffffff;--dg-card-stroke:#dde2ea;--dg-edge:#97a1b2;--dg-edge-2:#c3cad6;
+  --dg-shadow:rgba(15,23,42,.10);--dg-shadow2:rgba(15,23,42,.07);--dg-step-text:#ffffff;--dg-label:#ffffff;--dg-band:#f6f7f9;--dg-fx:rgba(255,255,255,.95);--accent-c:#6b4cf6--font:"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--mono:ui-monospace,"JetBrains Mono",monospace;}
+svg.pd text.en{display:none!important}
+/* Hand-drawn SVG diagram system: one palette (layer tokens from base.css), light + dark via CSS variables */
+
+:root[data-theme=dark]{--dg-grid:#1b1f29;--dg-card:#131720;--dg-card-top:#181d28;--dg-card-stroke:#2a3141;--dg-edge:#5f6a7e;--dg-edge-2:#3a4252;
+  --dg-shadow:rgba(0,0,0,.55);--dg-shadow2:rgba(0,0,0,.35);--dg-step-text:#0b0d12;--dg-label:#0f1218;--dg-band:#10131a;--dg-fx:rgba(255,255,255,.75);--accent-c:#a78bfa}
+.dg{line-height:1}
+.dg svg.pd{display:block;margin:0 auto;height:auto;max-width:100%}
+.pd{font-family:var(--font);user-select:none;-webkit-user-select:none}
+.pd text{fill:var(--text)}
+.pd .mono{font-family:var(--mono);font-feature-settings:normal}
+.pd .c-modes{--c:var(--modes);--cb:var(--modes-bg);--cf:var(--modes-fg)}
+.pd .c-coding{--c:var(--coding);--cb:var(--coding-bg);--cf:var(--coding-fg)}
+.pd .c-ext{--c:var(--ext);--cb:var(--ext-bg);--cf:var(--ext-fg)}
+.pd .c-agent{--c:var(--agent);--cb:var(--agent-bg);--cf:var(--agent-fg)}
+.pd .c-ai{--c:var(--ai);--cb:var(--ai-bg);--cf:var(--ai-fg)}
+.pd .c-tui{--c:var(--tui);--cb:var(--tui-bg);--cf:var(--tui-fg)}
+.pd .c-infra{--c:#8b95a7;--cb:var(--infra-bg);--cf:var(--infra-fg)}
+:root[data-theme=dark] .pd .c-infra{--c:#7d889c}
+.pd .c-err{--c:var(--err);--cb:color-mix(in srgb,var(--err) 10%,var(--surface));--cf:var(--err)}
+.pd .c-accent{--c:var(--accent-c);--cb:var(--accent-soft);--cf:var(--accent)}
+.pd .c-term{--c:var(--text);--cb:var(--text);--cf:var(--bg)}
+/* containers */
+.pd .grp-bg{fill:color-mix(in srgb,var(--c) 5.5%,var(--surface));stroke:color-mix(in srgb,var(--c) 34%,transparent);stroke-width:1}
+.pd .grp.dash .grp-bg{stroke-dasharray:5 4;fill:color-mix(in srgb,var(--c) 3%,var(--surface))}
+.pd .grp .tile{fill:color-mix(in srgb,var(--c) 16%,transparent)}
+.pd .grp-t{fill:var(--cf)}
+.pd .grp-s{fill:var(--text-3)}
+.pd .band{fill:var(--dg-band);stroke:var(--border);stroke-dasharray:3 4}
+.pd .band-s{fill:color-mix(in srgb,var(--c) 6%,transparent);stroke:none}
+/* nodes */
+.pd .card{fill:url(#pd-card);stroke:var(--dg-card-stroke);stroke-width:1}
+.pd .nd.strong .card{stroke:color-mix(in srgb,var(--c) 60%,var(--dg-card-stroke));stroke-width:1.25}
+.pd .nd .topbar{fill:var(--c)}
+.pd .nd .tile{fill:color-mix(in srgb,var(--c) 15%,transparent)}
+.pd .ico{fill:none;stroke:var(--c);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pd .n-t{fill:var(--text)}
+.pd .n-s{fill:var(--text-2)}
+.pd .nd .tag{fill:color-mix(in srgb,var(--c) 14%,transparent)}
+.pd .tag-t{fill:var(--cf)}
+.pd .k-tint .card{fill:color-mix(in srgb,var(--c) 9%,var(--surface));stroke:color-mix(in srgb,var(--c) 45%,transparent)}
+.pd .k-term .card{fill:var(--c);stroke:none}
+.pd .k-term .n-t,.pd .k-term .n-s{fill:var(--bg)}
+.pd .k-term .tile{fill:color-mix(in srgb,var(--bg) 18%,transparent)}
+.pd .k-term .ico{stroke:var(--bg)}
+.pd .k-pill .card{fill:color-mix(in srgb,var(--c) 10%,var(--surface));stroke:color-mix(in srgb,var(--c) 50%,transparent)}
+.pd .k-pill .n-t{fill:var(--cf)}
+.pd .k-dec .card{fill:var(--surface);stroke:color-mix(in srgb,var(--c) 55%,var(--dg-card-stroke));stroke-dasharray:4 3}
+.pd .decg{fill:color-mix(in srgb,var(--c) 22%,transparent);stroke:var(--c);stroke-width:1.3}
+.pd .k-err .card{fill:color-mix(in srgb,var(--err) 7%,var(--surface));stroke:color-mix(in srgb,var(--err) 55%,transparent)}
+.pd .k-err .n-t{fill:color-mix(in srgb,var(--err) 80%,var(--text))}
+.pd .k-ghost .card{fill:transparent;stroke:var(--dg-card-stroke);stroke-dasharray:4 3;filter:none}
+.pd .k-ghost .n-t{fill:var(--text-3)}
+.pd .k-ghost .n-s{fill:var(--text-3)}
+/* chips */
+.pd .chipg rect{fill:color-mix(in srgb,var(--c) 10%,var(--surface));stroke:color-mix(in srgb,var(--c) 32%,transparent)}
+.pd .chipg .chip-t{fill:var(--cf)}
+.pd .chipg .dot{fill:var(--c)}
+.pd .chipg.plain rect{fill:var(--surface);stroke:var(--dg-card-stroke)}
+.pd .chipg.plain .chip-t{fill:var(--text-2)}
+.pd .chipg.solid rect{fill:var(--c);stroke:none}
+.pd .chipg.solid .chip-t{fill:var(--dg-step-text)}
+/* edges */
+.pd .ed .ln{fill:none;stroke:var(--dg-edge);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pd .ed .ah{fill:var(--dg-edge);stroke:var(--dg-edge);stroke-width:.8;stroke-linejoin:round}
+.pd .ed.k-main .ln,.pd .ed[class*=" c-"] .ln{stroke:var(--c)}
+.pd .ed.k-main .ln{stroke-width:2}
+.pd .ed.k-main .ah,.pd .ed[class*=" c-"] .ah{fill:var(--c);stroke:var(--c)}
+.pd .ed.k-event .ln,.pd .ed.k-dev .ln{stroke-dasharray:5 4}
+.pd .ed.k-ref .ln{stroke-dasharray:1.5 4;stroke-width:1.6}
+.pd .ed.k-err .ln{stroke:var(--err);stroke-dasharray:5 4}
+.pd .ed.k-err .ah{fill:var(--err);stroke:var(--err)}
+.pd .ed.k-faint .ln{stroke:var(--dg-edge-2)}
+.pd .ed.k-faint .ah{fill:var(--dg-edge-2);stroke:var(--dg-edge-2)}
+.pd .ed .fx{fill:none;stroke:var(--dg-fx);stroke-width:1.2;stroke-dasharray:2 14;stroke-linecap:round;animation:pd-flow 1.6s linear infinite;opacity:.9}
+@keyframes pd-flow{to{stroke-dashoffset:-32}}
+.pd .el rect{fill:var(--dg-label);stroke:var(--dg-card-stroke)}
+.pd .el .el-t{fill:var(--text-2)}
+.pd .el[class*=" c-"] rect{fill:color-mix(in srgb,var(--c) 8%,var(--dg-label));stroke:color-mix(in srgb,var(--c) 40%,transparent)}
+.pd .el[class*=" c-"] .el-t{fill:var(--cf)}
+.pd .el.err rect{fill:color-mix(in srgb,var(--err) 7%,var(--dg-label));stroke:color-mix(in srgb,var(--err) 45%,transparent)}
+.pd .el.err .el-t{fill:color-mix(in srgb,var(--err) 85%,var(--text))}
+.pd .ed .mk{stroke:var(--dg-edge);stroke-width:1.3;stroke-linejoin:round}
+.pd .ed .mk.diamond{fill:var(--dg-edge)}
+.pd .ed .mk.odiamond,.pd .ed .mk.tri{fill:var(--surface)}
+.pd .ed[class*=" c-"] .mk{stroke:var(--c)}
+.pd .ed[class*=" c-"] .mk.diamond{fill:var(--c)}
+.pd .stp circle{fill:var(--c);stroke:var(--surface);stroke-width:2}
+.pd .stp text{fill:var(--dg-step-text);font-family:var(--font)}
+.pd .faint{fill:var(--text-3)}
+.pd .muted{fill:var(--text-2)}
+.pd .strongt{fill:var(--text)}
+.pd .cf{fill:var(--cf)}
+.pd .lg-t{fill:var(--text-2)}
+.pd .lg-sw{fill:color-mix(in srgb,var(--c) 18%,var(--surface));stroke:var(--c)}
+.pd .rule{stroke:var(--border);stroke-width:1}
+.pd .rule-d{stroke:var(--border-2);stroke-width:1;stroke-dasharray:3 4}
+.pd .life{stroke:var(--dg-edge-2);stroke-width:1.2;stroke-dasharray:3 4}
+.pd .act{fill:color-mix(in srgb,var(--c) 22%,var(--surface));stroke:color-mix(in srgb,var(--c) 70%,transparent);stroke-width:1}
+.pd .fillc{fill:var(--c)}
+.pd .fillcb{fill:color-mix(in srgb,var(--c) 14%,var(--surface));stroke:color-mix(in srgb,var(--c) 45%,transparent)}
+.pd .codebg{fill:var(--code-bg);stroke:var(--border)}
+.pd .hl-row{fill:color-mix(in srgb,var(--accent-c) 9%,transparent)}
+/* hover focus */
+.pd .nd,.pd .ed,.pd .el,.pd .chipg{transition:opacity .18s ease}
+.pd .nd{cursor:default}
+.pd.focus .nd:not(.on),.pd.focus .ed:not(.on){opacity:.18}
+.pd.focus .nd.on .card{stroke:var(--c);stroke-width:1.6}
+.pd.focus .ed.on .ln{stroke-width:2.2}
+@media (prefers-reduced-motion:reduce){.pd .ed .fx{display:none}}
+
+.pd .uml-h{fill:var(--cb)}
+.pd .k-uml .card{fill:var(--dg-card)}
+</style><defs>
+<pattern id="pd-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" style="fill:var(--dg-grid)"/></pattern>
+<linearGradient id="pd-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--dg-card-top)"/><stop offset="1" style="stop-color:var(--dg-card)"/></linearGradient>
+<filter id="pd-sh" x="-8%" y="-12%" width="116%" height="150%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="0.6" result="b1"/><feOffset in="b1" dy="0.6" result="o1"/>
+<feFlood style="flood-color:var(--dg-shadow)" result="c1"/><feComposite in="c1" in2="o1" operator="in" result="s1"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b2"/><feOffset in="b2" dy="4" result="o2"/>
+<feFlood style="flood-color:var(--dg-shadow2)" result="c2"/><feComposite in="c2" in2="o2" operator="in" result="s2"/>
+<feMerge><feMergeNode in="s2"/><feMergeNode in="s1"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs><rect x="0" y="0" width="1120" height="640" fill="var(--bg)"/><title>What a script can use: the whole API the prelude builds, and its limits</title><rect class="pd-grid" x="0" y="0" width="1120" height="640" fill="url(#pd-dots)"/><g class="grp c-agent" data-id="api"><rect class="grp-bg" x="16" y="52" width="700" height="452" rx="16"/><rect class="tile" x="30" y="64" width="22" height="22" rx="6"/><g class="ico" transform="translate(33.0,67.0) scale(0.6667)"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 5l-3 14"/></g><text class="zh grp-t" x="60.0" y="79.5" font-size="12.5" font-weight="650">脚本可见的全局</text><text class="en grp-t" x="60.0" y="79.5" font-size="12.5" font-weight="650">Script-visible globals</text><text class="zh grp-s" x="198.8" y="79.5" font-size="11.5" font-weight="450">由 PRELUDE_SOURCE 定义，全部只读</text><text class="en grp-s" x="198.8" y="79.5" font-size="11.5" font-weight="450">defined by PRELUDE_SOURCE, all read-only</text></g><g class="grp c-err" data-id="lim"><rect class="grp-bg" x="736" y="52" width="368" height="452" rx="16"/><rect class="tile" x="750" y="64" width="22" height="22" rx="6"/><g class="ico" transform="translate(753.0,67.0) scale(0.6667)"><path d="M12 2.8l7.5 2.9v5.6c0 4.6-3.2 8.2-7.5 9.9-4.3-1.7-7.5-5.3-7.5-9.9V5.7z"/><path d="M8.8 12l2.3 2.3 4.2-4.6"/></g><text class="zh grp-t" x="780.0" y="79.5" font-size="12.5" font-weight="650">限额</text><text class="en grp-t" x="780.0" y="79.5" font-size="12.5" font-weight="650">Limits</text><text class="zh grp-s" x="826.4" y="79.5" font-size="11.5" font-weight="450">超出即抛错</text><text class="en grp-s" x="826.4" y="79.5" font-size="11.5" font-weight="450">exceeding throws</text></g><g class="grp c-infra" data-id="ld"><rect class="grp-bg" x="16" y="524" width="1088" height="92" rx="16"/><rect class="tile" x="30" y="536" width="22" height="22" rx="6"/><g class="ico" transform="translate(33.0,539.0) scale(0.6667)"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></g><text class="zh grp-t" x="60.0" y="551.5" font-size="12.5" font-weight="650">lockdown：先冻结，再运行脚本</text><text class="en grp-t" x="60.0" y="551.5" font-size="12.5" font-weight="650">lockdown: freeze first, then run the script</text></g><line class="rule-d" x1="32" y1="138" x2="700" y2="138"/><line class="rule-d" x1="32" y1="182" x2="700" y2="182"/><line class="rule-d" x1="32" y1="226" x2="700" y2="226"/><line class="rule-d" x1="32" y1="270" x2="700" y2="270"/><line class="rule-d" x1="32" y1="314" x2="700" y2="314"/><line class="rule-d" x1="32" y1="358" x2="700" y2="358"/><line class="rule-d" x1="32" y1="402" x2="700" y2="402"/><line class="rule-d" x1="32" y1="446" x2="700" y2="446"/><g class="chipg c-err solid"><rect x="752.0" y="100.0" width="83.3" height="22" rx="6"/><text class="chip-t mono" x="759.0" y="114.8" font-size="10.5" font-weight="550">16 Mi chars</text></g><g class="chipg c-err solid"><rect x="752.0" y="156.0" width="95.9" height="22" rx="6"/><text class="chip-t mono" x="759.0" y="170.8" font-size="10.5" font-weight="550">100,000 items</text></g><g class="chipg c-err solid"><rect x="752.0" y="212.0" width="89.6" height="22" rx="6"/><text class="chip-t mono" x="759.0" y="226.8" font-size="10.5" font-weight="550">256 Ki chars</text></g><g class="chipg c-err solid"><rect x="752.0" y="268.0" width="77.0" height="22" rx="6"/><text class="chip-t mono" x="759.0" y="282.8" font-size="10.5" font-weight="550">1 Mi chars</text></g><g class="chipg c-err "><rect x="752.0" y="324.0" width="77.0" height="22" rx="6"/><text class="chip-t mono" x="759.0" y="338.8" font-size="10.5" font-weight="550">300,000 ms</text></g><g class="chipg c-err "><rect x="752.0" y="380.0" width="114.8" height="22" rx="6"/><text class="chip-t mono" x="759.0" y="394.8" font-size="10.5" font-weight="550">memoryLimitBytes</text></g><g class="chipg c-err "><rect x="752.0" y="436.0" width="102.2" height="22" rx="6"/><text class="chip-t mono" x="759.0" y="450.8" font-size="10.5" font-weight="550">MAX_STACK_SIZE</text></g><text class="strongt mono" x="32.0" y="110.0" font-size="10.5" font-weight="600">tools.&lt;id&gt;(args) · tools[&quot;name&quot;](args)</text><text class="zh muted" x="32.0" y="128.0" font-size="9.5" font-weight="450">Promise；名字不存在 → TypeError，附相近名称</text><text class="en muted" x="32.0" y="128.0" font-size="9.5" font-weight="450">a Promise; unknown name → TypeError with near misses</text><text class="strongt mono" x="32.0" y="154.0" font-size="10.5" font-weight="600">ALL_TOOLS</text><text class="muted" x="32.0" y="172.0" font-size="9.5" font-weight="450">[{ name: &lt;id&gt;, description }]</text><text class="strongt mono" x="32.0" y="198.0" font-size="10.5" font-weight="600">text(value)</text><text class="zh muted" x="32.0" y="216.0" font-size="9.5" font-weight="450">追加文本；非字符串先 JSON 序列化</text><text class="en muted" x="32.0" y="216.0" font-size="9.5" font-weight="450">append text; non-strings are JSON-serialized</text><text class="strongt mono" x="32.0" y="242.0" font-size="10.5" font-weight="600">image(url | { image_url } | ImageContent)</text><text class="zh muted" x="32.0" y="260.0" font-size="9.5" font-weight="450">base64 data: URL；只认 PNG / JPEG / GIF / WebP</text><text class="en muted" x="32.0" y="260.0" font-size="9.5" font-weight="450">base64 data: URL; PNG / JPEG / GIF / WebP only</text><text class="strongt mono" x="32.0" y="286.0" font-size="10.5" font-weight="600">console.log · info · warn · error · debug</text><text class="zh muted" x="32.0" y="304.0" font-size="9.5" font-weight="450">文本项，标记 console: true</text><text class="en muted" x="32.0" y="304.0" font-size="9.5" font-weight="450">text items marked console: true</text><text class="strongt mono" x="32.0" y="330.0" font-size="10.5" font-weight="600">exit()</text><text class="zh muted" x="32.0" y="348.0" font-size="9.5" font-weight="450">立即成功结束，value = undefined</text><text class="en muted" x="32.0" y="348.0" font-size="9.5" font-weight="450">finish successfully now, value = undefined</text><text class="strongt mono" x="32.0" y="374.0" font-size="10.5" font-weight="600">store(key, value) · load(key)</text><text class="zh muted" x="32.0" y="392.0" font-size="9.5" font-weight="450">同步；作用于传入的 JSON 快照；value = undefined 即删除</text><text class="en muted" x="32.0" y="392.0" font-size="9.5" font-weight="450">synchronous, on the JSON snapshot passed in; undefined deletes</text><text class="strongt mono" x="32.0" y="418.0" font-size="10.5" font-weight="600">&lt;global&gt;(args) · &lt;ns&gt;.&lt;member&gt;(args)</text><text class="zh muted" x="32.0" y="436.0" font-size="9.5" font-weight="450">宿主的 globals；spread: true 时传全部参数</text><text class="en muted" x="32.0" y="436.0" font-size="9.5" font-weight="450">host globals; spread: true passes every argument</text><text class="strongt mono" x="32.0" y="462.0" font-size="10.5" font-weight="600">return &lt;value&gt;</text><text class="zh muted" x="32.0" y="480.0" font-size="9.5" font-weight="450">脚本是 async 函数体；返回值即 result.value</text><text class="en muted" x="32.0" y="480.0" font-size="9.5" font-weight="450">the script is an async body; the value becomes result.value</text><text class="zh muted" x="752.0" y="140.0" font-size="9.8" font-weight="450">输出总字符（文本 + base64 图片）</text><text class="en muted" x="752.0" y="140.0" font-size="9.8" font-weight="450">total output chars (text + base64 images)</text><text class="zh muted" x="752.0" y="196.0" font-size="9.8" font-weight="450">text / image / console 调用次数</text><text class="en muted" x="752.0" y="196.0" font-size="9.8" font-weight="450">text / image / console calls</text><text class="zh muted" x="752.0" y="252.0" font-size="9.8" font-weight="450">单个 store 值的 JSON</text><text class="en muted" x="752.0" y="252.0" font-size="9.8" font-weight="450">JSON of one store value</text><text class="zh muted" x="752.0" y="308.0" font-size="9.8" font-weight="450">全部 store 的 key + JSON</text><text class="en muted" x="752.0" y="308.0" font-size="9.8" font-weight="450">keys + JSON of the whole store</text><text class="zh muted" x="752.0" y="364.0" font-size="9.8" font-weight="450">默认截止时间（含工具耗时）</text><text class="en muted" x="752.0" y="364.0" font-size="9.8" font-weight="450">default deadline (tool time included)</text><text class="zh muted" x="752.0" y="420.0" font-size="9.8" font-weight="450">默认不限（wasm32 上限 4 GiB）</text><text class="en muted" x="752.0" y="420.0" font-size="9.8" font-weight="450">default: none (wasm32 caps at 4 GiB)</text><text class="zh muted" x="752.0" y="476.0" font-size="9.8" font-weight="450">深递归 → 可捕获的 RangeError</text><text class="en muted" x="752.0" y="476.0" font-size="9.8" font-weight="450">deep recursion → a catchable RangeError</text><text class="zh muted" x="32.0" y="574.0" font-size="9.8" font-weight="450">所有内建对象被冻结、内建全局只读——脚本改不了 prelude 赖以序列化的 Array.prototype.toJSON 等。常被覆盖的属性改成访问器：</text><text class="en muted" x="32.0" y="574.0" font-size="9.8" font-weight="450">Every built-in is frozen and built-in globals are read-only, so a script cannot patch what the prelude serializes with (e.g. Array.prototype.toJSON). Commonly overridden</text><text class="zh muted" x="32.0" y="594.0" font-size="9.8" font-weight="450">constructor · name · message · toString · toLocaleString · valueOf · toJSON，在实例上赋值仍然可用（如 Error 子类里 this.name = …）。</text><text class="en muted" x="32.0" y="594.0" font-size="9.8" font-weight="450">properties (constructor · name · message · toString · toLocaleString · valueOf · toJSON) become accessors, so assigning them on instances still works.</text><text class="zh faint" x="32.0" y="632.0" font-size="9.5" font-weight="500">保留名（不能注册为 global）：tools · ALL_TOOLS · console · text · image · exit · globalThis · store · load</text><text class="en faint" x="32.0" y="632.0" font-size="9.5" font-weight="500">Reserved names (cannot be globals): tools · ALL_TOOLS · console · text · image · exit · globalThis · store · load</text></svg>

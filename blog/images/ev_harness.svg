@@ -1,0 +1,135 @@
+<svg class="pd" id="pd-ev_harness" viewBox="0 0 1120 660" width="1120" height="660" role="img" aria-label="One run of one case: a real AgentSession, torn down afterwards; the two variants differ only in the &lt;docs&gt; of the system prompt" xmlns="http://www.w3.org/2000/svg"><style>
+svg.pd{
+  --font:"Inter","Pi CJK","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,"Pi CJK",monospace;
+  --bg:#ffffff;--bg-2:#f7f8fa;--surface:#ffffff;--surface-2:#f9fafb;--border:#e7e9ee;--border-2:#d9dde4;
+  --text:#0b0d12;--text-2:#475061;--text-3:#8a93a3;--accent:#6b4cf6;--accent-2:#8b5cf6;--accent-soft:#f1edff;
+  --code-bg:#f3f4f7;--code-text:#3b2a8a;--shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px -12px rgba(16,24,40,.12);
+  --modes:#f59e0b;--coding:#8b5cf6;--ext:#14b8a6;--agent:#3b82f6;--ai:#10b981;--tui:#ec4899;--infra:#a3adbb;--err:#ef4444;
+  --modes-bg:#fff6e5;--coding-bg:#f2edff;--ext-bg:#e5f8f5;--agent-bg:#e8f0ff;--ai-bg:#e6f7ef;--tui-bg:#fdebf4;--infra-bg:#f3f5f8;
+  --modes-fg:#7a3e06;--coding-fg:#3b1a7a;--ext-fg:#0f4c45;--agent-fg:#1e3a8a;--ai-fg:#064e3b;--tui-fg:#831843;--infra-fg:#334155;
+  color-scheme:light;
+--dg-grid:#e3e7ee;--dg-card:#fbfcfe;--dg-card-top:#ffffff;--dg-card-stroke:#dde2ea;--dg-edge:#97a1b2;--dg-edge-2:#c3cad6;
+  --dg-shadow:rgba(15,23,42,.10);--dg-shadow2:rgba(15,23,42,.07);--dg-step-text:#ffffff;--dg-label:#ffffff;--dg-band:#f6f7f9;--dg-fx:rgba(255,255,255,.95);--accent-c:#6b4cf6--font:"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--mono:ui-monospace,"JetBrains Mono",monospace;}
+svg.pd text.en{display:none!important}
+/* Hand-drawn SVG diagram system: one palette (layer tokens from base.css), light + dark via CSS variables */
+
+:root[data-theme=dark]{--dg-grid:#1b1f29;--dg-card:#131720;--dg-card-top:#181d28;--dg-card-stroke:#2a3141;--dg-edge:#5f6a7e;--dg-edge-2:#3a4252;
+  --dg-shadow:rgba(0,0,0,.55);--dg-shadow2:rgba(0,0,0,.35);--dg-step-text:#0b0d12;--dg-label:#0f1218;--dg-band:#10131a;--dg-fx:rgba(255,255,255,.75);--accent-c:#a78bfa}
+.dg{line-height:1}
+.dg svg.pd{display:block;margin:0 auto;height:auto;max-width:100%}
+.pd{font-family:var(--font);user-select:none;-webkit-user-select:none}
+.pd text{fill:var(--text)}
+.pd .mono{font-family:var(--mono);font-feature-settings:normal}
+.pd .c-modes{--c:var(--modes);--cb:var(--modes-bg);--cf:var(--modes-fg)}
+.pd .c-coding{--c:var(--coding);--cb:var(--coding-bg);--cf:var(--coding-fg)}
+.pd .c-ext{--c:var(--ext);--cb:var(--ext-bg);--cf:var(--ext-fg)}
+.pd .c-agent{--c:var(--agent);--cb:var(--agent-bg);--cf:var(--agent-fg)}
+.pd .c-ai{--c:var(--ai);--cb:var(--ai-bg);--cf:var(--ai-fg)}
+.pd .c-tui{--c:var(--tui);--cb:var(--tui-bg);--cf:var(--tui-fg)}
+.pd .c-infra{--c:#8b95a7;--cb:var(--infra-bg);--cf:var(--infra-fg)}
+:root[data-theme=dark] .pd .c-infra{--c:#7d889c}
+.pd .c-err{--c:var(--err);--cb:color-mix(in srgb,var(--err) 10%,var(--surface));--cf:var(--err)}
+.pd .c-accent{--c:var(--accent-c);--cb:var(--accent-soft);--cf:var(--accent)}
+.pd .c-term{--c:var(--text);--cb:var(--text);--cf:var(--bg)}
+/* containers */
+.pd .grp-bg{fill:color-mix(in srgb,var(--c) 5.5%,var(--surface));stroke:color-mix(in srgb,var(--c) 34%,transparent);stroke-width:1}
+.pd .grp.dash .grp-bg{stroke-dasharray:5 4;fill:color-mix(in srgb,var(--c) 3%,var(--surface))}
+.pd .grp .tile{fill:color-mix(in srgb,var(--c) 16%,transparent)}
+.pd .grp-t{fill:var(--cf)}
+.pd .grp-s{fill:var(--text-3)}
+.pd .band{fill:var(--dg-band);stroke:var(--border);stroke-dasharray:3 4}
+.pd .band-s{fill:color-mix(in srgb,var(--c) 6%,transparent);stroke:none}
+/* nodes */
+.pd .card{fill:url(#pd-card);stroke:var(--dg-card-stroke);stroke-width:1}
+.pd .nd.strong .card{stroke:color-mix(in srgb,var(--c) 60%,var(--dg-card-stroke));stroke-width:1.25}
+.pd .nd .topbar{fill:var(--c)}
+.pd .nd .tile{fill:color-mix(in srgb,var(--c) 15%,transparent)}
+.pd .ico{fill:none;stroke:var(--c);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pd .n-t{fill:var(--text)}
+.pd .n-s{fill:var(--text-2)}
+.pd .nd .tag{fill:color-mix(in srgb,var(--c) 14%,transparent)}
+.pd .tag-t{fill:var(--cf)}
+.pd .k-tint .card{fill:color-mix(in srgb,var(--c) 9%,var(--surface));stroke:color-mix(in srgb,var(--c) 45%,transparent)}
+.pd .k-term .card{fill:var(--c);stroke:none}
+.pd .k-term .n-t,.pd .k-term .n-s{fill:var(--bg)}
+.pd .k-term .tile{fill:color-mix(in srgb,var(--bg) 18%,transparent)}
+.pd .k-term .ico{stroke:var(--bg)}
+.pd .k-pill .card{fill:color-mix(in srgb,var(--c) 10%,var(--surface));stroke:color-mix(in srgb,var(--c) 50%,transparent)}
+.pd .k-pill .n-t{fill:var(--cf)}
+.pd .k-dec .card{fill:var(--surface);stroke:color-mix(in srgb,var(--c) 55%,var(--dg-card-stroke));stroke-dasharray:4 3}
+.pd .decg{fill:color-mix(in srgb,var(--c) 22%,transparent);stroke:var(--c);stroke-width:1.3}
+.pd .k-err .card{fill:color-mix(in srgb,var(--err) 7%,var(--surface));stroke:color-mix(in srgb,var(--err) 55%,transparent)}
+.pd .k-err .n-t{fill:color-mix(in srgb,var(--err) 80%,var(--text))}
+.pd .k-ghost .card{fill:transparent;stroke:var(--dg-card-stroke);stroke-dasharray:4 3;filter:none}
+.pd .k-ghost .n-t{fill:var(--text-3)}
+.pd .k-ghost .n-s{fill:var(--text-3)}
+/* chips */
+.pd .chipg rect{fill:color-mix(in srgb,var(--c) 10%,var(--surface));stroke:color-mix(in srgb,var(--c) 32%,transparent)}
+.pd .chipg .chip-t{fill:var(--cf)}
+.pd .chipg .dot{fill:var(--c)}
+.pd .chipg.plain rect{fill:var(--surface);stroke:var(--dg-card-stroke)}
+.pd .chipg.plain .chip-t{fill:var(--text-2)}
+.pd .chipg.solid rect{fill:var(--c);stroke:none}
+.pd .chipg.solid .chip-t{fill:var(--dg-step-text)}
+/* edges */
+.pd .ed .ln{fill:none;stroke:var(--dg-edge);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pd .ed .ah{fill:var(--dg-edge);stroke:var(--dg-edge);stroke-width:.8;stroke-linejoin:round}
+.pd .ed.k-main .ln,.pd .ed[class*=" c-"] .ln{stroke:var(--c)}
+.pd .ed.k-main .ln{stroke-width:2}
+.pd .ed.k-main .ah,.pd .ed[class*=" c-"] .ah{fill:var(--c);stroke:var(--c)}
+.pd .ed.k-event .ln,.pd .ed.k-dev .ln{stroke-dasharray:5 4}
+.pd .ed.k-ref .ln{stroke-dasharray:1.5 4;stroke-width:1.6}
+.pd .ed.k-err .ln{stroke:var(--err);stroke-dasharray:5 4}
+.pd .ed.k-err .ah{fill:var(--err);stroke:var(--err)}
+.pd .ed.k-faint .ln{stroke:var(--dg-edge-2)}
+.pd .ed.k-faint .ah{fill:var(--dg-edge-2);stroke:var(--dg-edge-2)}
+.pd .ed .fx{fill:none;stroke:var(--dg-fx);stroke-width:1.2;stroke-dasharray:2 14;stroke-linecap:round;animation:pd-flow 1.6s linear infinite;opacity:.9}
+@keyframes pd-flow{to{stroke-dashoffset:-32}}
+.pd .el rect{fill:var(--dg-label);stroke:var(--dg-card-stroke)}
+.pd .el .el-t{fill:var(--text-2)}
+.pd .el[class*=" c-"] rect{fill:color-mix(in srgb,var(--c) 8%,var(--dg-label));stroke:color-mix(in srgb,var(--c) 40%,transparent)}
+.pd .el[class*=" c-"] .el-t{fill:var(--cf)}
+.pd .el.err rect{fill:color-mix(in srgb,var(--err) 7%,var(--dg-label));stroke:color-mix(in srgb,var(--err) 45%,transparent)}
+.pd .el.err .el-t{fill:color-mix(in srgb,var(--err) 85%,var(--text))}
+.pd .ed .mk{stroke:var(--dg-edge);stroke-width:1.3;stroke-linejoin:round}
+.pd .ed .mk.diamond{fill:var(--dg-edge)}
+.pd .ed .mk.odiamond,.pd .ed .mk.tri{fill:var(--surface)}
+.pd .ed[class*=" c-"] .mk{stroke:var(--c)}
+.pd .ed[class*=" c-"] .mk.diamond{fill:var(--c)}
+.pd .stp circle{fill:var(--c);stroke:var(--surface);stroke-width:2}
+.pd .stp text{fill:var(--dg-step-text);font-family:var(--font)}
+.pd .faint{fill:var(--text-3)}
+.pd .muted{fill:var(--text-2)}
+.pd .strongt{fill:var(--text)}
+.pd .cf{fill:var(--cf)}
+.pd .lg-t{fill:var(--text-2)}
+.pd .lg-sw{fill:color-mix(in srgb,var(--c) 18%,var(--surface));stroke:var(--c)}
+.pd .rule{stroke:var(--border);stroke-width:1}
+.pd .rule-d{stroke:var(--border-2);stroke-width:1;stroke-dasharray:3 4}
+.pd .life{stroke:var(--dg-edge-2);stroke-width:1.2;stroke-dasharray:3 4}
+.pd .act{fill:color-mix(in srgb,var(--c) 22%,var(--surface));stroke:color-mix(in srgb,var(--c) 70%,transparent);stroke-width:1}
+.pd .fillc{fill:var(--c)}
+.pd .fillcb{fill:color-mix(in srgb,var(--c) 14%,var(--surface));stroke:color-mix(in srgb,var(--c) 45%,transparent)}
+.pd .codebg{fill:var(--code-bg);stroke:var(--border)}
+.pd .hl-row{fill:color-mix(in srgb,var(--accent-c) 9%,transparent)}
+/* hover focus */
+.pd .nd,.pd .ed,.pd .el,.pd .chipg{transition:opacity .18s ease}
+.pd .nd{cursor:default}
+.pd.focus .nd:not(.on),.pd.focus .ed:not(.on){opacity:.18}
+.pd.focus .nd.on .card{stroke:var(--c);stroke-width:1.6}
+.pd.focus .ed.on .ln{stroke-width:2.2}
+@media (prefers-reduced-motion:reduce){.pd .ed .fx{display:none}}
+
+.pd .uml-h{fill:var(--cb)}
+.pd .k-uml .card{fill:var(--dg-card)}
+</style><defs>
+<pattern id="pd-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" style="fill:var(--dg-grid)"/></pattern>
+<linearGradient id="pd-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--dg-card-top)"/><stop offset="1" style="stop-color:var(--dg-card)"/></linearGradient>
+<filter id="pd-sh" x="-8%" y="-12%" width="116%" height="150%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="0.6" result="b1"/><feOffset in="b1" dy="0.6" result="o1"/>
+<feFlood style="flood-color:var(--dg-shadow)" result="c1"/><feComposite in="c1" in2="o1" operator="in" result="s1"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b2"/><feOffset in="b2" dy="4" result="o2"/>
+<feFlood style="flood-color:var(--dg-shadow2)" result="c2"/><feComposite in="c2" in2="o2" operator="in" result="s2"/>
+<feMerge><feMergeNode in="s2"/><feMergeNode in="s1"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs><rect x="0" y="0" width="1120" height="660" fill="var(--bg)"/><title>One run of one case: a real AgentSession, torn down afterwards; the two variants differ only in the &lt;docs&gt; of the system prompt</title><rect class="pd-grid" x="0" y="0" width="1120" height="660" fill="url(#pd-dots)"/><g class="grp c-coding" data-id="rp"><rect class="grp-bg" x="16" y="52" width="640" height="470" rx="16"/><rect class="tile" x="30" y="64" width="22" height="22" rx="6"/><g class="ico" transform="translate(33.0,67.0) scale(0.6667)"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx=".8"/><path d="M9.5 2.8V6M14.5 2.8V6M9.5 18v3.2M14.5 18v3.2M2.8 9.5H6M2.8 14.5H6M18 9.5h3.2M18 14.5h3.2"/></g><text class="grp-t mono" x="60.0" y="79.5" font-size="12.5" font-weight="650">runPiCodingAgent(input, signal, setArtifact, options)</text></g><g class="grp c-coding" data-id="pa"><rect class="grp-bg" x="672" y="52" width="432" height="140" rx="16"/><rect class="tile" x="686" y="64" width="22" height="22" rx="6"/><g class="ico" transform="translate(689.0,67.0) scale(0.6667)"><path d="M4 4.5h16a1.5 1.5 0 0 1 1.5 1.5v9.5a1.5 1.5 0 0 1-1.5 1.5H10l-5.5 4v-4H4a1.5 1.5 0 0 1-1.5-1.5V6A1.5 1.5 0 0 1 4 4.5z"/></g><text class="grp-t mono" x="716.0" y="79.5" font-size="12.5" font-weight="650">promptAgent</text><text class="zh grp-s" x="808.5" y="79.5" font-size="11.5" font-weight="450">每个 prompt 步骤</text><text class="en grp-s" x="808.5" y="79.5" font-size="11.5" font-weight="450">each prompt step</text></g><g class="grp c-ext" data-id="dh"><rect class="grp-bg" x="672" y="208" width="432" height="200" rx="16"/><rect class="tile" x="686" y="220" width="22" height="22" rx="6"/><g class="ico" transform="translate(689.0,223.0) scale(0.6667)"><path d="M12 2.8l8.2 4.4v9.6L12 21.2l-8.2-4.4V7.2z"/><path d="M3.8 7.2L12 11.6l8.2-4.4M12 11.6v9.6"/></g><text class="grp-t mono" x="716.0" y="235.5" font-size="12.5" font-weight="650">createPiDocumentationEvalHarness</text></g><g class="grp c-err" data-id="fl"><rect class="grp-bg" x="672" y="424" width="432" height="98" rx="16"/><rect class="tile" x="686" y="436" width="22" height="22" rx="6"/><g class="ico" transform="translate(689.0,439.0) scale(0.6667)"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></g><text class="zh grp-t" x="716.0" y="451.5" font-size="12.5" font-weight="650">失败时</text><text class="en grp-t" x="716.0" y="451.5" font-size="12.5" font-weight="650">On failure</text></g><line class="rule-d" x1="688" y1="283" x2="1088" y2="283"/><g class="ed k-main c-coding " data-a="s0" data-b="s1"><path class="ln" d="M352.0 134.0L352.0 142.0"/><path class="ah" d="M352.0 148.0L347.8 140.0Q352.0 142.0 356.2 140.0Z"/></g><g class="ed k-main c-coding " data-a="s1" data-b="s2"><path class="ln" d="M352.0 186.0L352.0 194.0"/><path class="ah" d="M352.0 200.0L347.8 192.0Q352.0 194.0 356.2 192.0Z"/></g><g class="ed k-main c-coding " data-a="s2" data-b="s3"><path class="ln" d="M352.0 238.0L352.0 246.0"/><path class="ah" d="M352.0 252.0L347.8 244.0Q352.0 246.0 356.2 244.0Z"/></g><g class="ed k-main c-coding " data-a="s3" data-b="s4"><path class="ln" d="M352.0 290.0L352.0 298.0"/><path class="ah" d="M352.0 304.0L347.8 296.0Q352.0 298.0 356.2 296.0Z"/></g><g class="ed k-main c-coding " data-a="s4" data-b="s5"><path class="ln" d="M352.0 342.0L352.0 350.0"/><path class="ah" d="M352.0 356.0L347.8 348.0Q352.0 350.0 356.2 348.0Z"/></g><g class="ed k-main c-coding " data-a="s5" data-b="s6"><path class="ln" d="M352.0 394.0L352.0 402.0"/><path class="ah" d="M352.0 408.0L347.8 400.0Q352.0 402.0 356.2 400.0Z"/></g><g class="ed k-main c-coding " data-a="s6" data-b="s7"><path class="ln" d="M352.0 446.0L352.0 454.0"/><path class="ah" d="M352.0 460.0L347.8 452.0Q352.0 454.0 356.2 452.0Z"/></g><g class="nd c-coding k-card" data-id="s0"><rect class="card" x="64" y="96" width="576" height="38" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="76.0" y="112.3" font-size="9.8" font-weight="620">resolveModelSelection · mkdtemp</text><text class="zh n-s" x="76.0" y="125.2" font-size="8.2" font-weight="450">provider/model；root/ 下 workspace、home、sessions（见 ev_sandbox）</text><text class="en n-s" x="76.0" y="125.2" font-size="8.2" font-weight="450">provider/model; workspace, home, sessions under root/ (see ev_sandbox)</text></g><g class="nd c-coding k-card" data-id="s1"><rect class="card" x="64" y="148" width="576" height="38" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="76.0" y="164.3" font-size="9.8" font-weight="620">ModelRuntime.create({ credentials })</text><text class="zh n-s" x="76.0" y="177.2" font-size="8.2" font-weight="450">getModel → getAuth；没有认证就直接报错</text><text class="en n-s" x="76.0" y="177.2" font-size="8.2" font-weight="450">getModel → getAuth; no auth → error</text></g><g class="nd c-coding k-card" data-id="s2"><rect class="card" x="64" y="200" width="576" height="38" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="76.0" y="216.3" font-size="9.8" font-weight="620">createAgentSessionServices</text><text class="zh n-s" x="76.0" y="229.2" font-size="8.2" font-weight="450">cwd = workspace · extensionFactories（隐藏的提示词变换）</text><text class="en n-s" x="76.0" y="229.2" font-size="8.2" font-weight="450">cwd = workspace · extensionFactories (hidden prompt transform)</text></g><g class="nd c-coding k-card" data-id="s3"><rect class="card" x="64" y="252" width="576" height="38" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="76.0" y="268.3" font-size="9.8" font-weight="620">createAgentSessionFromServices</text><text class="n-s" x="76.0" y="281.2" font-size="8.2" font-weight="450">thinkingLevel &quot;off&quot; · tools / noTools / customTools</text></g><g class="nd c-coding k-card strong" data-id="s4"><rect class="card" x="64" y="304" width="576" height="38" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="76.0" y="320.3" font-size="9.8" font-weight="620">enterToolSandbox → for step of input</text><text class="zh n-s" x="76.0" y="333.2" font-size="8.2" font-weight="450">prompt → promptAgent；reload → session.reload()</text><text class="en n-s" x="76.0" y="333.2" font-size="8.2" font-weight="450">prompt → promptAgent; reload → session.reload()</text></g><g class="nd c-coding k-card" data-id="s5"><rect class="card" x="64" y="356" width="576" height="38" rx="10" filter="url(#pd-sh)"/><text class="zh n-t" x="76.0" y="372.3" font-size="9.8" font-weight="620">诊断数据</text><text class="en n-t" x="76.0" y="372.3" font-size="9.8" font-weight="620">Diagnostics</text><text class="zh n-s" x="76.0" y="385.2" font-size="8.2" font-weight="450">转录事件 · systemPromptSha256 · tokens / toolCalls · 有定价才算 cost</text><text class="en n-s" x="76.0" y="385.2" font-size="8.2" font-weight="450">transcript events · systemPromptSha256 · tokens / toolCalls · cost only if priced</text></g><g class="nd c-coding k-card" data-id="s6"><rect class="card" x="64" y="408" width="576" height="38" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="76.0" y="424.3" font-size="9.8" font-weight="620">verifySystemPrompt → output()</text><text class="zh n-s" x="76.0" y="437.2" font-size="8.2" font-weight="450">有 output 选项就交给它（评分器用），否则就是回答文本</text><text class="en n-s" x="76.0" y="437.2" font-size="8.2" font-weight="450">an output option shapes the result for judges; otherwise the response text</text></g><g class="nd c-infra k-card" data-id="s7"><rect class="card" x="64" y="460" width="576" height="38" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="76.0" y="476.3" font-size="9.8" font-weight="620">finally</text><text class="zh n-s" x="76.0" y="489.2" font-size="8.2" font-weight="450">session.jsonl → PI_SESSION_SNAPSHOT_ARTIFACT · dispose · rm root · 还原环境</text><text class="en n-s" x="76.0" y="489.2" font-size="8.2" font-weight="450">session.jsonl → PI_SESSION_SNAPSHOT_ARTIFACT · dispose · rm root · restore env</text></g><g class="chipg c-infra "><rect x="110.0" y="568.0" width="56.0" height="19" rx="6"/><text class="chip-t mono" x="117.0" y="580.7" font-size="8.8" font-weight="550">preamble</text></g><g class="chipg c-infra "><rect x="172.0" y="568.0" width="50.8" height="19" rx="6"/><text class="chip-t mono" x="179.0" y="580.7" font-size="8.8" font-weight="550">&lt;tools&gt;</text></g><g class="chipg c-infra "><rect x="228.8" y="568.0" width="50.8" height="19" rx="6"/><text class="chip-t mono" x="235.8" y="580.7" font-size="8.8" font-weight="550">&lt;rules&gt;</text></g><g class="chipg c-ext "><rect x="285.5" y="568.0" width="206.6" height="19" rx="6"/><text class="chip-t mono" x="292.5" y="580.7" font-size="8.8" font-weight="550">&lt;docs&gt; Pi documentation (read only …</text></g><g class="chipg c-infra "><rect x="498.1" y="568.0" width="22.8" height="19" rx="6"/><text class="chip-t mono" x="505.1" y="580.7" font-size="8.8" font-weight="550">…</text></g><g class="chipg c-infra "><rect x="526.9" y="568.0" width="40.2" height="19" rx="6"/><text class="chip-t mono" x="533.9" y="580.7" font-size="8.8" font-weight="550">&lt;cwd&gt;</text></g><g class="chipg c-infra "><rect x="110.0" y="594.0" width="56.0" height="19" rx="6"/><text class="chip-t mono" x="117.0" y="606.7" font-size="8.8" font-weight="550">preamble</text></g><g class="chipg c-infra "><rect x="172.0" y="594.0" width="50.8" height="19" rx="6"/><text class="chip-t mono" x="179.0" y="606.7" font-size="8.8" font-weight="550">&lt;tools&gt;</text></g><g class="chipg c-infra "><rect x="228.8" y="594.0" width="50.8" height="19" rx="6"/><text class="chip-t mono" x="235.8" y="606.7" font-size="8.8" font-weight="550">&lt;rules&gt;</text></g><g class="chipg c-infra "><rect x="285.5" y="594.0" width="22.8" height="19" rx="6"/><text class="chip-t mono" x="292.5" y="606.7" font-size="8.8" font-weight="550">…</text></g><g class="chipg c-infra "><rect x="314.3" y="594.0" width="40.2" height="19" rx="6"/><text class="chip-t mono" x="321.3" y="606.7" font-size="8.8" font-weight="550">&lt;cwd&gt;</text></g><text class="strongt mono" x="688.0" y="110.0" font-size="9.2" font-weight="650">stopReason ∈ { stop, toolUse }</text><text class="zh muted" x="688.0" y="124.0" font-size="8.2" font-weight="450">否则抛出 errorMessage 或 &quot;unexpected stop reason&quot;</text><text class="en muted" x="688.0" y="124.0" font-size="8.2" font-weight="450">otherwise throw errorMessage or &quot;unexpected stop reason&quot;</text><text class="strongt mono" x="688.0" y="138.0" font-size="9.2" font-weight="650">stop &amp;&amp; !text → error</text><text class="muted" x="688.0" y="152.0" font-size="8.2" font-weight="450">&quot;Agent run produced no assistant text.&quot;</text><text class="strongt mono" x="688.0" y="166.0" font-size="9.2" font-weight="650">getLastAssistantText() ?? &quot;&quot;</text><text class="zh muted" x="688.0" y="180.0" font-size="8.2" font-weight="450">最后一个 prompt 的回答就是 response</text><text class="en muted" x="688.0" y="180.0" font-size="8.2" font-weight="450">the last prompt&#x27;s answer becomes the response</text><text class="zh faint" x="688.0" y="248.0" font-size="8.4" font-weight="450">须 PI_EVAL_CONTAINER=1 且有沙箱 UID/GID，否则直接报错</text><text class="en faint" x="688.0" y="248.0" font-size="8.4" font-weight="450">needs PI_EVAL_CONTAINER=1 and a sandbox UID/GID, or it throws</text><text class="strongt mono" x="820.0" y="274.0" font-size="9.2" font-weight="650">without_docs</text><text class="strongt mono" x="962.0" y="274.0" font-size="9.2" font-weight="650">with_docs</text><text class="faint mono" x="688.0" y="304.0" font-size="8.8" font-weight="600">name</text><text class="muted mono" x="820.0" y="304.0" font-size="8.6" font-weight="450">without_docs</text><text class="muted mono" x="962.0" y="304.0" font-size="8.6" font-weight="450">with_docs</text><text class="faint mono" x="688.0" y="328.0" font-size="8.8" font-weight="600">tools</text><text class="muted mono" x="820.0" y="328.0" font-size="8.6" font-weight="450">read…ls (6)</text><text class="muted mono" x="962.0" y="328.0" font-size="8.6" font-weight="450">read…ls (6)</text><text class="faint mono" x="688.0" y="352.0" font-size="8.8" font-weight="600">transform</text><text class="muted mono" x="820.0" y="352.0" font-size="8.6" font-weight="450">excludePiDocumentation</text><text class="muted mono" x="962.0" y="352.0" font-size="8.6" font-weight="450">—</text><text class="faint mono" x="688.0" y="376.0" font-size="8.8" font-weight="600">expect &lt;docs&gt;</text><text class="muted mono" x="820.0" y="376.0" font-size="8.6" font-weight="450">false</text><text class="muted mono" x="962.0" y="376.0" font-size="8.6" font-weight="450">true</text><text class="zh faint" x="688.0" y="398.0" font-size="8.4" font-weight="450">两种变体共用同一个用例定义和同一个评分器。</text><text class="en faint" x="688.0" y="398.0" font-size="8.4" font-weight="450">Both variants share one case definition and one judge.</text><text class="zh muted" x="688.0" y="472.0" font-size="8.4" font-weight="450">已有诊断 → attachHarnessRunToError：带 errors 与耗时的部分结果</text><text class="en muted" x="688.0" y="472.0" font-size="8.4" font-weight="450">diagnostics exist → attachHarnessRunToError: a partial run with errors + timings</text><text class="zh muted" x="688.0" y="490.0" font-size="8.4" font-weight="450">运行与清理都失败 → AggregateError</text><text class="en muted" x="688.0" y="490.0" font-size="8.4" font-weight="450">run and cleanup both fail → AggregateError</text><text class="zh muted" x="688.0" y="508.0" font-size="8.4" font-weight="450">报告据此把这一侧记为 errored</text><text class="en muted" x="688.0" y="508.0" font-size="8.4" font-weight="450">the report then records that arm as errored</text><text class="zh strongt" x="16.0" y="552.0" font-size="9.4" font-weight="650">系统提示词的分段（coding-agent 的 system-prompt.ts）</text><text class="en strongt" x="16.0" y="552.0" font-size="9.4" font-weight="650">System prompt sections (coding-agent system-prompt.ts)</text><text class="faint mono" x="16.0" y="580.0" font-size="9.0" font-weight="600">with_docs</text><text class="faint mono" x="16.0" y="606.0" font-size="9.0" font-weight="600">without_docs</text><text class="zh muted" x="560.0" y="606.0" font-size="8.4" font-weight="450">excludePiDocumentation 剪掉 &lt;docs&gt;…&lt;/docs&gt;；verifySystemPrompt 要求 &lt;rules&gt; 还在、&lt;docs&gt; 有无与变体一致</text><text class="en muted" x="560.0" y="606.0" font-size="8.4" font-weight="450">excludePiDocumentation cuts &lt;docs&gt;…&lt;/docs&gt;; verifySystemPrompt requires &lt;rules&gt; and a &lt;docs&gt; matching the variant</text><g class="stp c-coding"><circle cx="44.0" cy="115.0" r="9.5"/><text x="44.0" y="118.6" text-anchor="middle" font-size="10.5" font-weight="700">1</text></g><g class="stp c-coding"><circle cx="44.0" cy="167.0" r="9.5"/><text x="44.0" y="170.6" text-anchor="middle" font-size="10.5" font-weight="700">2</text></g><g class="stp c-coding"><circle cx="44.0" cy="219.0" r="9.5"/><text x="44.0" y="222.6" text-anchor="middle" font-size="10.5" font-weight="700">3</text></g><g class="stp c-coding"><circle cx="44.0" cy="271.0" r="9.5"/><text x="44.0" y="274.6" text-anchor="middle" font-size="10.5" font-weight="700">4</text></g><g class="stp c-coding"><circle cx="44.0" cy="323.0" r="9.5"/><text x="44.0" y="326.6" text-anchor="middle" font-size="10.5" font-weight="700">5</text></g><g class="stp c-coding"><circle cx="44.0" cy="375.0" r="9.5"/><text x="44.0" y="378.6" text-anchor="middle" font-size="10.5" font-weight="700">6</text></g><g class="stp c-coding"><circle cx="44.0" cy="427.0" r="9.5"/><text x="44.0" y="430.6" text-anchor="middle" font-size="10.5" font-weight="700">7</text></g><g class="stp c-coding"><circle cx="44.0" cy="479.0" r="9.5"/><text x="44.0" y="482.6" text-anchor="middle" font-size="10.5" font-weight="700">8</text></g><g class="lg"><g class="stp c-accent"><circle cx="32.0" cy="644" r="7.5"/><text x="32.0" y="647.3" text-anchor="middle" font-size="9" font-weight="700">1</text></g><text class="zh lg-t" x="46.0" y="648.0" font-size="11" font-weight="500">步骤</text><text class="en lg-t" x="46.0" y="648.0" font-size="11" font-weight="500">step</text><g class="ed k-main c-accent"><path class="ln" d="M90.8 644h22"/><path class="ah" d="M118.8 644l-8 -4.2q2 4.2 0 8.4z"/></g><text class="zh lg-t" x="126.8" y="648.0" font-size="11" font-weight="500">顺序</text><text class="en lg-t" x="126.8" y="648.0" font-size="11" font-weight="500">order</text><rect class="lg-sw c-ext" x="177.0" y="638" width="14" height="12" rx="3.5"/><text class="zh lg-t" x="197.0" y="648.0" font-size="11" font-weight="500">只在 with_docs</text><text class="en lg-t" x="197.0" y="648.0" font-size="11" font-weight="500">with_docs only</text></g></svg>

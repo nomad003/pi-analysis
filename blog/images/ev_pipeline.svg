@@ -1,0 +1,135 @@
+<svg class="pd" id="pd-ev_pipeline" viewBox="0 0 1120 600" width="1120" height="600" role="img" aria-label="One eval:docs run: write down the whole experiment first, then run each arm in a fresh container" xmlns="http://www.w3.org/2000/svg"><style>
+svg.pd{
+  --font:"Inter","Pi CJK","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,"Pi CJK",monospace;
+  --bg:#ffffff;--bg-2:#f7f8fa;--surface:#ffffff;--surface-2:#f9fafb;--border:#e7e9ee;--border-2:#d9dde4;
+  --text:#0b0d12;--text-2:#475061;--text-3:#8a93a3;--accent:#6b4cf6;--accent-2:#8b5cf6;--accent-soft:#f1edff;
+  --code-bg:#f3f4f7;--code-text:#3b2a8a;--shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px -12px rgba(16,24,40,.12);
+  --modes:#f59e0b;--coding:#8b5cf6;--ext:#14b8a6;--agent:#3b82f6;--ai:#10b981;--tui:#ec4899;--infra:#a3adbb;--err:#ef4444;
+  --modes-bg:#fff6e5;--coding-bg:#f2edff;--ext-bg:#e5f8f5;--agent-bg:#e8f0ff;--ai-bg:#e6f7ef;--tui-bg:#fdebf4;--infra-bg:#f3f5f8;
+  --modes-fg:#7a3e06;--coding-fg:#3b1a7a;--ext-fg:#0f4c45;--agent-fg:#1e3a8a;--ai-fg:#064e3b;--tui-fg:#831843;--infra-fg:#334155;
+  color-scheme:light;
+--dg-grid:#e3e7ee;--dg-card:#fbfcfe;--dg-card-top:#ffffff;--dg-card-stroke:#dde2ea;--dg-edge:#97a1b2;--dg-edge-2:#c3cad6;
+  --dg-shadow:rgba(15,23,42,.10);--dg-shadow2:rgba(15,23,42,.07);--dg-step-text:#ffffff;--dg-label:#ffffff;--dg-band:#f6f7f9;--dg-fx:rgba(255,255,255,.95);--accent-c:#6b4cf6--font:"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--mono:ui-monospace,"JetBrains Mono",monospace;}
+svg.pd text.en{display:none!important}
+/* Hand-drawn SVG diagram system: one palette (layer tokens from base.css), light + dark via CSS variables */
+
+:root[data-theme=dark]{--dg-grid:#1b1f29;--dg-card:#131720;--dg-card-top:#181d28;--dg-card-stroke:#2a3141;--dg-edge:#5f6a7e;--dg-edge-2:#3a4252;
+  --dg-shadow:rgba(0,0,0,.55);--dg-shadow2:rgba(0,0,0,.35);--dg-step-text:#0b0d12;--dg-label:#0f1218;--dg-band:#10131a;--dg-fx:rgba(255,255,255,.75);--accent-c:#a78bfa}
+.dg{line-height:1}
+.dg svg.pd{display:block;margin:0 auto;height:auto;max-width:100%}
+.pd{font-family:var(--font);user-select:none;-webkit-user-select:none}
+.pd text{fill:var(--text)}
+.pd .mono{font-family:var(--mono);font-feature-settings:normal}
+.pd .c-modes{--c:var(--modes);--cb:var(--modes-bg);--cf:var(--modes-fg)}
+.pd .c-coding{--c:var(--coding);--cb:var(--coding-bg);--cf:var(--coding-fg)}
+.pd .c-ext{--c:var(--ext);--cb:var(--ext-bg);--cf:var(--ext-fg)}
+.pd .c-agent{--c:var(--agent);--cb:var(--agent-bg);--cf:var(--agent-fg)}
+.pd .c-ai{--c:var(--ai);--cb:var(--ai-bg);--cf:var(--ai-fg)}
+.pd .c-tui{--c:var(--tui);--cb:var(--tui-bg);--cf:var(--tui-fg)}
+.pd .c-infra{--c:#8b95a7;--cb:var(--infra-bg);--cf:var(--infra-fg)}
+:root[data-theme=dark] .pd .c-infra{--c:#7d889c}
+.pd .c-err{--c:var(--err);--cb:color-mix(in srgb,var(--err) 10%,var(--surface));--cf:var(--err)}
+.pd .c-accent{--c:var(--accent-c);--cb:var(--accent-soft);--cf:var(--accent)}
+.pd .c-term{--c:var(--text);--cb:var(--text);--cf:var(--bg)}
+/* containers */
+.pd .grp-bg{fill:color-mix(in srgb,var(--c) 5.5%,var(--surface));stroke:color-mix(in srgb,var(--c) 34%,transparent);stroke-width:1}
+.pd .grp.dash .grp-bg{stroke-dasharray:5 4;fill:color-mix(in srgb,var(--c) 3%,var(--surface))}
+.pd .grp .tile{fill:color-mix(in srgb,var(--c) 16%,transparent)}
+.pd .grp-t{fill:var(--cf)}
+.pd .grp-s{fill:var(--text-3)}
+.pd .band{fill:var(--dg-band);stroke:var(--border);stroke-dasharray:3 4}
+.pd .band-s{fill:color-mix(in srgb,var(--c) 6%,transparent);stroke:none}
+/* nodes */
+.pd .card{fill:url(#pd-card);stroke:var(--dg-card-stroke);stroke-width:1}
+.pd .nd.strong .card{stroke:color-mix(in srgb,var(--c) 60%,var(--dg-card-stroke));stroke-width:1.25}
+.pd .nd .topbar{fill:var(--c)}
+.pd .nd .tile{fill:color-mix(in srgb,var(--c) 15%,transparent)}
+.pd .ico{fill:none;stroke:var(--c);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pd .n-t{fill:var(--text)}
+.pd .n-s{fill:var(--text-2)}
+.pd .nd .tag{fill:color-mix(in srgb,var(--c) 14%,transparent)}
+.pd .tag-t{fill:var(--cf)}
+.pd .k-tint .card{fill:color-mix(in srgb,var(--c) 9%,var(--surface));stroke:color-mix(in srgb,var(--c) 45%,transparent)}
+.pd .k-term .card{fill:var(--c);stroke:none}
+.pd .k-term .n-t,.pd .k-term .n-s{fill:var(--bg)}
+.pd .k-term .tile{fill:color-mix(in srgb,var(--bg) 18%,transparent)}
+.pd .k-term .ico{stroke:var(--bg)}
+.pd .k-pill .card{fill:color-mix(in srgb,var(--c) 10%,var(--surface));stroke:color-mix(in srgb,var(--c) 50%,transparent)}
+.pd .k-pill .n-t{fill:var(--cf)}
+.pd .k-dec .card{fill:var(--surface);stroke:color-mix(in srgb,var(--c) 55%,var(--dg-card-stroke));stroke-dasharray:4 3}
+.pd .decg{fill:color-mix(in srgb,var(--c) 22%,transparent);stroke:var(--c);stroke-width:1.3}
+.pd .k-err .card{fill:color-mix(in srgb,var(--err) 7%,var(--surface));stroke:color-mix(in srgb,var(--err) 55%,transparent)}
+.pd .k-err .n-t{fill:color-mix(in srgb,var(--err) 80%,var(--text))}
+.pd .k-ghost .card{fill:transparent;stroke:var(--dg-card-stroke);stroke-dasharray:4 3;filter:none}
+.pd .k-ghost .n-t{fill:var(--text-3)}
+.pd .k-ghost .n-s{fill:var(--text-3)}
+/* chips */
+.pd .chipg rect{fill:color-mix(in srgb,var(--c) 10%,var(--surface));stroke:color-mix(in srgb,var(--c) 32%,transparent)}
+.pd .chipg .chip-t{fill:var(--cf)}
+.pd .chipg .dot{fill:var(--c)}
+.pd .chipg.plain rect{fill:var(--surface);stroke:var(--dg-card-stroke)}
+.pd .chipg.plain .chip-t{fill:var(--text-2)}
+.pd .chipg.solid rect{fill:var(--c);stroke:none}
+.pd .chipg.solid .chip-t{fill:var(--dg-step-text)}
+/* edges */
+.pd .ed .ln{fill:none;stroke:var(--dg-edge);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pd .ed .ah{fill:var(--dg-edge);stroke:var(--dg-edge);stroke-width:.8;stroke-linejoin:round}
+.pd .ed.k-main .ln,.pd .ed[class*=" c-"] .ln{stroke:var(--c)}
+.pd .ed.k-main .ln{stroke-width:2}
+.pd .ed.k-main .ah,.pd .ed[class*=" c-"] .ah{fill:var(--c);stroke:var(--c)}
+.pd .ed.k-event .ln,.pd .ed.k-dev .ln{stroke-dasharray:5 4}
+.pd .ed.k-ref .ln{stroke-dasharray:1.5 4;stroke-width:1.6}
+.pd .ed.k-err .ln{stroke:var(--err);stroke-dasharray:5 4}
+.pd .ed.k-err .ah{fill:var(--err);stroke:var(--err)}
+.pd .ed.k-faint .ln{stroke:var(--dg-edge-2)}
+.pd .ed.k-faint .ah{fill:var(--dg-edge-2);stroke:var(--dg-edge-2)}
+.pd .ed .fx{fill:none;stroke:var(--dg-fx);stroke-width:1.2;stroke-dasharray:2 14;stroke-linecap:round;animation:pd-flow 1.6s linear infinite;opacity:.9}
+@keyframes pd-flow{to{stroke-dashoffset:-32}}
+.pd .el rect{fill:var(--dg-label);stroke:var(--dg-card-stroke)}
+.pd .el .el-t{fill:var(--text-2)}
+.pd .el[class*=" c-"] rect{fill:color-mix(in srgb,var(--c) 8%,var(--dg-label));stroke:color-mix(in srgb,var(--c) 40%,transparent)}
+.pd .el[class*=" c-"] .el-t{fill:var(--cf)}
+.pd .el.err rect{fill:color-mix(in srgb,var(--err) 7%,var(--dg-label));stroke:color-mix(in srgb,var(--err) 45%,transparent)}
+.pd .el.err .el-t{fill:color-mix(in srgb,var(--err) 85%,var(--text))}
+.pd .ed .mk{stroke:var(--dg-edge);stroke-width:1.3;stroke-linejoin:round}
+.pd .ed .mk.diamond{fill:var(--dg-edge)}
+.pd .ed .mk.odiamond,.pd .ed .mk.tri{fill:var(--surface)}
+.pd .ed[class*=" c-"] .mk{stroke:var(--c)}
+.pd .ed[class*=" c-"] .mk.diamond{fill:var(--c)}
+.pd .stp circle{fill:var(--c);stroke:var(--surface);stroke-width:2}
+.pd .stp text{fill:var(--dg-step-text);font-family:var(--font)}
+.pd .faint{fill:var(--text-3)}
+.pd .muted{fill:var(--text-2)}
+.pd .strongt{fill:var(--text)}
+.pd .cf{fill:var(--cf)}
+.pd .lg-t{fill:var(--text-2)}
+.pd .lg-sw{fill:color-mix(in srgb,var(--c) 18%,var(--surface));stroke:var(--c)}
+.pd .rule{stroke:var(--border);stroke-width:1}
+.pd .rule-d{stroke:var(--border-2);stroke-width:1;stroke-dasharray:3 4}
+.pd .life{stroke:var(--dg-edge-2);stroke-width:1.2;stroke-dasharray:3 4}
+.pd .act{fill:color-mix(in srgb,var(--c) 22%,var(--surface));stroke:color-mix(in srgb,var(--c) 70%,transparent);stroke-width:1}
+.pd .fillc{fill:var(--c)}
+.pd .fillcb{fill:color-mix(in srgb,var(--c) 14%,var(--surface));stroke:color-mix(in srgb,var(--c) 45%,transparent)}
+.pd .codebg{fill:var(--code-bg);stroke:var(--border)}
+.pd .hl-row{fill:color-mix(in srgb,var(--accent-c) 9%,transparent)}
+/* hover focus */
+.pd .nd,.pd .ed,.pd .el,.pd .chipg{transition:opacity .18s ease}
+.pd .nd{cursor:default}
+.pd.focus .nd:not(.on),.pd.focus .ed:not(.on){opacity:.18}
+.pd.focus .nd.on .card{stroke:var(--c);stroke-width:1.6}
+.pd.focus .ed.on .ln{stroke-width:2.2}
+@media (prefers-reduced-motion:reduce){.pd .ed .fx{display:none}}
+
+.pd .uml-h{fill:var(--cb)}
+.pd .k-uml .card{fill:var(--dg-card)}
+</style><defs>
+<pattern id="pd-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" style="fill:var(--dg-grid)"/></pattern>
+<linearGradient id="pd-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--dg-card-top)"/><stop offset="1" style="stop-color:var(--dg-card)"/></linearGradient>
+<filter id="pd-sh" x="-8%" y="-12%" width="116%" height="150%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="0.6" result="b1"/><feOffset in="b1" dy="0.6" result="o1"/>
+<feFlood style="flood-color:var(--dg-shadow)" result="c1"/><feComposite in="c1" in2="o1" operator="in" result="s1"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b2"/><feOffset in="b2" dy="4" result="o2"/>
+<feFlood style="flood-color:var(--dg-shadow2)" result="c2"/><feComposite in="c2" in2="o2" operator="in" result="s2"/>
+<feMerge><feMergeNode in="s2"/><feMergeNode in="s1"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs><rect x="0" y="0" width="1120" height="600" fill="var(--bg)"/><title>One eval:docs run: write down the whole experiment first, then run each arm in a fresh container</title><rect class="pd-grid" x="0" y="0" width="1120" height="600" fill="url(#pd-dots)"/><g class="grp c-ext" data-id="pt"><rect class="grp-bg" x="16" y="266" width="1088" height="150" rx="16"/><rect class="tile" x="30" y="278" width="22" height="22" rx="6"/><g class="ico" transform="translate(33.0,281.0) scale(0.6667)"><path d="M19.5 10A7.8 7.8 0 0 0 5.6 7.3L4 9"/><path d="M4 4.5V9h4.5"/><path d="M4.5 14a7.8 7.8 0 0 0 13.9 2.7L20 15"/><path d="M20 19.5V15h-4.5"/></g><text class="zh grp-t" x="60.0" y="293.5" font-size="12.5" font-weight="650">第 7 步，对每个任务</text><text class="en grp-t" x="60.0" y="293.5" font-size="12.5" font-weight="650">Step 7, for each task</text></g><g class="grp c-infra" data-id="ar"><rect class="grp-bg" x="16" y="432" width="1088" height="104" rx="16"/><rect class="tile" x="30" y="444" width="22" height="22" rx="6"/><g class="ico" transform="translate(33.0,447.0) scale(0.6667)"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v13c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-13"/><path d="M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/></g><text class="zh grp-t" x="60.0" y="459.5" font-size="12.5" font-weight="650">.eval/&lt;时间戳&gt;_&lt;uuid&gt;/（0700）</text><text class="en grp-t" x="60.0" y="459.5" font-size="12.5" font-weight="650">.eval/&lt;timestamp&gt;_&lt;uuid&gt;/ (0700)</text></g><g class="ed k-main c-infra " data-a="a0" data-b="a1"><path class="ln" d="M266.0 101.0L284.0 101.0"/><path class="ah" d="M290.0 101.0L282.0 105.2Q284.0 101.0 282.0 96.8Z"/></g><g class="ed k-main c-infra " data-a="a1" data-b="a2"><path class="ln" d="M540.0 101.0L558.0 101.0"/><path class="ah" d="M564.0 101.0L556.0 105.2Q558.0 101.0 556.0 96.8Z"/></g><g class="ed k-main c-infra " data-a="a2" data-b="a3"><path class="ln" d="M814.0 101.0L832.0 101.0"/><path class="ah" d="M838.0 101.0L830.0 105.2Q832.0 101.0 830.0 96.8Z"/></g><g class="ed k-main c-infra " data-a="b0" data-b="b1"><path class="ln" d="M838.0 205.0L820.0 205.0"/><path class="ah" d="M814.0 205.0L822.0 200.8Q820.0 205.0 822.0 209.2Z"/></g><g class="ed k-main c-infra " data-a="b1" data-b="b2"><path class="ln" d="M564.0 205.0L546.0 205.0"/><path class="ah" d="M540.0 205.0L548.0 200.8Q546.0 205.0 548.0 209.2Z"/></g><g class="ed k-main c-infra " data-a="b2" data-b="b3"><path class="ln" d="M290.0 205.0L272.0 205.0"/><path class="ah" d="M266.0 205.0L274.0 200.8Q272.0 205.0 274.0 209.2Z"/></g><g class="ed k-main c-infra " data-a="a3" data-b="b0"><path class="ln" d="M963.0 130.0L963.0 170.0"/><path class="ah" d="M963.0 176.0L958.8 168.0Q963.0 170.0 967.2 168.0Z"/></g><g class="nd c-infra k-card" data-id="a0"><rect class="card" x="16" y="72" width="250" height="58" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="26" y="88.0" width="26" height="26" rx="7"/><g class="ico" transform="translate(31.0,93.0) scale(0.6667)"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15h4.5"/></g><text class="n-t mono" x="61.0" y="98.3" font-size="10.4" font-weight="620">parseEvalCli</text><text class="zh n-s" x="61.0" y="112.0" font-size="8.4" font-weight="450">--provider --model · -t · 文件</text><text class="en n-s" x="61.0" y="112.0" font-size="8.4" font-weight="450">--provider --model · -t · files</text></g><g class="nd c-infra k-card" data-id="a1"><rect class="card" x="290" y="72" width="250" height="58" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="300" y="88.0" width="26" height="26" rx="7"/><g class="ico" transform="translate(305.0,93.0) scale(0.6667)"><circle cx="7.5" cy="15.5" r="4"/><path d="M10.5 12.5l9-9M16.5 6.5l2.5 2.5"/></g><text class="n-t mono" x="335.0" y="98.3" font-size="10.4" font-weight="620">requireEvalAuthFile</text><text class="zh n-s" x="335.0" y="112.0" font-size="8.4" font-weight="450">auth.json 里必须有该 provider</text><text class="en n-s" x="335.0" y="112.0" font-size="8.4" font-weight="450">auth.json must hold the provider</text></g><g class="nd c-infra k-card" data-id="a2"><rect class="card" x="564" y="72" width="250" height="58" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="574" y="88.0" width="26" height="26" rx="7"/><g class="ico" transform="translate(579.0,93.0) scale(0.6667)"><path d="M12 2.8l8.2 4.4v9.6L12 21.2l-8.2-4.4V7.2z"/><path d="M3.8 7.2L12 11.6l8.2-4.4M12 11.6v9.6"/></g><text class="n-t mono" x="609.0" y="98.3" font-size="10.4" font-weight="620">buildImages</text><text class="zh n-s" x="609.0" y="112.0" font-size="8.4" font-weight="450">without_docs / with_docs，id 必须不同</text><text class="en n-s" x="609.0" y="112.0" font-size="8.4" font-weight="450">without_docs / with_docs, ids must differ</text></g><g class="nd c-infra k-card" data-id="a3"><rect class="card" x="838" y="72" width="250" height="58" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="848" y="88.0" width="26" height="26" rx="7"/><g class="ico" transform="translate(853.0,93.0) scale(0.6667)"><path d="M3.5 5h17l-6.5 7.5v5.5l-4 2.5v-8z"/></g><text class="n-t mono" x="883.0" y="98.3" font-size="10.4" font-weight="620">discoverCases × 2</text><text class="zh n-s" x="883.0" y="112.0" font-size="8.4" font-weight="450">两种镜像里发现的用例必须完全相同</text><text class="en n-s" x="883.0" y="112.0" font-size="8.4" font-weight="450">both images must discover identical cases</text></g><g class="nd c-infra k-card" data-id="b0"><rect class="card" x="838" y="176" width="250" height="58" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="848" y="192.0" width="26" height="26" rx="7"/><g class="ico" transform="translate(853.0,197.0) scale(0.6667)"><rect x="3.5" y="4" width="17" height="4.5" rx="1.5"/><rect x="3.5" y="10" width="17" height="4.5" rx="1.5"/><rect x="3.5" y="16" width="11" height="4.5" rx="1.5"/></g><text class="n-t mono" x="883.0" y="202.3" font-size="10.4" font-weight="620">createTaskPlan</text><text class="zh n-s" x="883.0" y="216.0" font-size="8.4" font-weight="450">(case, variant, model, run) 全部任务</text><text class="en n-s" x="883.0" y="216.0" font-size="8.4" font-weight="450">every (case, variant, model, run) task</text></g><g class="nd c-infra k-card" data-id="b1"><rect class="card" x="564" y="176" width="250" height="58" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="574" y="192.0" width="26" height="26" rx="7"/><g class="ico" transform="translate(579.0,197.0) scale(0.6667)"><path d="M14 2.8H7a2.2 2.2 0 0 0-2.2 2.2v14a2.2 2.2 0 0 0 2.2 2.2h10a2.2 2.2 0 0 0 2.2-2.2V8z"/><path d="M14 2.8V8h5.2M8.5 13h7M8.5 17h5"/></g><text class="n-t mono" x="609.0" y="202.3" font-size="10.4" font-weight="620">protocol.json</text><text class="zh n-s" x="609.0" y="216.0" font-size="8.4" font-weight="450">+ sha256 协议摘要 · expected-runs.json</text><text class="en n-s" x="609.0" y="216.0" font-size="8.4" font-weight="450">+ sha256 protocol digest · expected-runs.json</text></g><g class="nd c-ext k-card strong" data-id="b2"><rect class="card" x="290" y="176" width="250" height="58" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="300" y="192.0" width="26" height="26" rx="7"/><g class="ico" transform="translate(305.0,197.0) scale(0.6667)"><path d="M7.5 4.8v14.4a.8.8 0 0 0 1.2.7l11.4-7.2a.8.8 0 0 0 0-1.4L8.7 4.1a.8.8 0 0 0-1.2.7z"/></g><text class="n-t mono" x="335.0" y="202.3" font-size="10.4" font-weight="620">for task: runTask</text><text class="zh n-s" x="335.0" y="216.0" font-size="8.4" font-weight="450">docker run 一个全新容器 → vitest.json</text><text class="en n-s" x="335.0" y="216.0" font-size="8.4" font-weight="450">docker run a fresh container → vitest.json</text></g><g class="nd c-infra k-card" data-id="b3"><rect class="card" x="16" y="176" width="250" height="58" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="26" y="192.0" width="26" height="26" rx="7"/><g class="ico" transform="translate(31.0,197.0) scale(0.6667)"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></g><text class="n-t mono" x="61.0" y="202.3" font-size="10.4" font-weight="620">summarize + format</text><text class="zh n-s" x="61.0" y="216.0" font-size="8.4" font-weight="450">report.json / report.txt；有阻塞对 → 退出码 1</text><text class="en n-s" x="61.0" y="216.0" font-size="8.4" font-weight="450">report.json / report.txt; blocked pairs → exit 1</text></g><g class="chipg c-infra "><rect x="32.0" y="478.0" width="82.2" height="19" rx="6"/><text class="chip-t mono" x="39.0" y="490.7" font-size="8.8" font-weight="550">protocol.json</text></g><g class="chipg c-infra "><rect x="120.2" y="478.0" width="108.5" height="19" rx="6"/><text class="chip-t mono" x="127.2" y="490.7" font-size="8.8" font-weight="550">expected-runs.json</text></g><g class="chipg c-infra "><rect x="234.8" y="478.0" width="119.0" height="19" rx="6"/><text class="chip-t mono" x="241.8" y="490.7" font-size="8.8" font-weight="550">discovery/&lt;variant&gt;/</text></g><g class="chipg c-infra "><rect x="359.8" y="478.0" width="150.5" height="19" rx="6"/><text class="chip-t mono" x="366.8" y="490.7" font-size="8.8" font-weight="550">tasks/&lt;sha256&gt;/vitest.json</text></g><g class="chipg c-infra "><rect x="516.2" y="478.0" width="108.5" height="19" rx="6"/><text class="chip-t mono" x="523.2" y="490.7" font-size="8.8" font-weight="550">observations.jsonl</text></g><g class="chipg c-infra "><rect x="630.8" y="478.0" width="229.2" height="19" rx="6"/><text class="chip-t mono" x="637.8" y="490.7" font-size="8.8" font-weight="550">&lt;variant&gt;/sessions/&lt;sha256&gt;/session.jsonl</text></g><g class="chipg c-infra "><rect x="866.0" y="478.0" width="71.8" height="19" rx="6"/><text class="chip-t mono" x="873.0" y="490.7" font-size="8.8" font-weight="550">report.json</text></g><g class="chipg c-infra "><rect x="943.8" y="478.0" width="66.5" height="19" rx="6"/><text class="chip-t mono" x="950.8" y="490.7" font-size="8.8" font-weight="550">report.txt</text></g><text class="strongt mono" x="32.0" y="314.0" font-size="9.8" font-weight="650">runTask(docker, task)</text><text class="zh muted" x="32.0" y="332.0" font-size="8.8" font-weight="450">--project docs 文件 --testNamePattern ^&lt;集&gt; &lt;用例&gt;$</text><text class="en muted" x="32.0" y="332.0" font-size="8.8" font-weight="450">--project docs file --testNamePattern ^&lt;set&gt; &lt;case&gt;$</text><text class="zh strongt" x="572.0" y="314.0" font-size="9.8" font-weight="650">有 vitest.json？</text><text class="en strongt" x="572.0" y="314.0" font-size="9.8" font-weight="650">vitest.json?</text><text class="zh muted" x="572.0" y="332.0" font-size="8.8" font-weight="450">有 → readTaskObservation；没有 → erroredObservation</text><text class="en muted" x="572.0" y="332.0" font-size="8.8" font-weight="450">yes → readTaskObservation; no → erroredObservation</text><text class="strongt mono" x="32.0" y="366.0" font-size="9.8" font-weight="650">observations.jsonl</text><text class="zh muted" x="32.0" y="384.0" font-size="8.8" font-weight="450">每个任务之后整体重写：中途崩溃也留下已完成的观测</text><text class="en muted" x="32.0" y="384.0" font-size="8.8" font-weight="450">rewritten after every task: a crash keeps what finished</text><text class="zh strongt" x="572.0" y="366.0" font-size="9.8" font-weight="650">失败不中断</text><text class="en strongt" x="572.0" y="366.0" font-size="9.8" font-weight="650">Failures don&#x27;t stop it</text><text class="zh muted" x="572.0" y="384.0" font-size="8.8" font-weight="450">失败或缺失的一侧被记下，计划内的其余任务照常继续</text><text class="en muted" x="572.0" y="384.0" font-size="8.8" font-weight="450">a failed or missing arm is recorded; the rest of the plan continues</text><text class="zh muted" x="16.0" y="562.0" font-size="9.0" font-weight="450">产物可能包含提示词、回答、生成的代码与工具输出；目录被 .gitignore 忽略。重复次数按运行序号交替顺序，减少顺序偏差。</text><text class="en muted" x="16.0" y="562.0" font-size="9.0" font-weight="450">Artifacts may contain prompts, responses, generated code and tool output; the directory is git-ignored. Repetitions alternate order by run number to reduce order bias.</text><g class="stp c-infra"><circle cx="28.0" cy="72.0" r="9.5"/><text x="28.0" y="75.6" text-anchor="middle" font-size="10.5" font-weight="700">1</text></g><g class="stp c-infra"><circle cx="302.0" cy="72.0" r="9.5"/><text x="302.0" y="75.6" text-anchor="middle" font-size="10.5" font-weight="700">2</text></g><g class="stp c-infra"><circle cx="576.0" cy="72.0" r="9.5"/><text x="576.0" y="75.6" text-anchor="middle" font-size="10.5" font-weight="700">3</text></g><g class="stp c-infra"><circle cx="850.0" cy="72.0" r="9.5"/><text x="850.0" y="75.6" text-anchor="middle" font-size="10.5" font-weight="700">4</text></g><g class="stp c-infra"><circle cx="850.0" cy="176.0" r="9.5"/><text x="850.0" y="179.6" text-anchor="middle" font-size="10.5" font-weight="700">5</text></g><g class="stp c-infra"><circle cx="576.0" cy="176.0" r="9.5"/><text x="576.0" y="179.6" text-anchor="middle" font-size="10.5" font-weight="700">6</text></g><g class="stp c-infra"><circle cx="302.0" cy="176.0" r="9.5"/><text x="302.0" y="179.6" text-anchor="middle" font-size="10.5" font-weight="700">7</text></g><g class="stp c-infra"><circle cx="28.0" cy="176.0" r="9.5"/><text x="28.0" y="179.6" text-anchor="middle" font-size="10.5" font-weight="700">8</text></g><g class="lg"><g class="stp c-accent"><circle cx="32.0" cy="586" r="7.5"/><text x="32.0" y="589.3" text-anchor="middle" font-size="9" font-weight="700">1</text></g><text class="zh lg-t" x="46.0" y="590.0" font-size="11" font-weight="500">步骤</text><text class="en lg-t" x="46.0" y="590.0" font-size="11" font-weight="500">step</text><g class="ed k-main c-accent"><path class="ln" d="M90.8 586h22"/><path class="ah" d="M118.8 586l-8 -4.2q2 4.2 0 8.4z"/></g><text class="zh lg-t" x="126.8" y="590.0" font-size="11" font-weight="500">顺序</text><text class="en lg-t" x="126.8" y="590.0" font-size="11" font-weight="500">order</text><rect class="lg-sw c-ext" x="177.0" y="580" width="14" height="12" rx="3.5"/><text class="zh lg-t" x="197.0" y="590.0" font-size="11" font-weight="500">容器里执行</text><text class="en lg-t" x="197.0" y="590.0" font-size="11" font-weight="500">runs in a container</text></g></svg>

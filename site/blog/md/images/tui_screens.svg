@@ -1,0 +1,135 @@
+<svg class="pd" id="pd-tui_screens" viewBox="0 0 1120 640" width="1120" height="640" role="img" aria-label="Two screens: regular (main) and fullscreen (alternate)" xmlns="http://www.w3.org/2000/svg"><style>
+svg.pd{
+  --font:"Inter","Pi CJK","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,"Pi CJK",monospace;
+  --bg:#ffffff;--bg-2:#f7f8fa;--surface:#ffffff;--surface-2:#f9fafb;--border:#e7e9ee;--border-2:#d9dde4;
+  --text:#0b0d12;--text-2:#475061;--text-3:#8a93a3;--accent:#6b4cf6;--accent-2:#8b5cf6;--accent-soft:#f1edff;
+  --code-bg:#f3f4f7;--code-text:#3b2a8a;--shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px -12px rgba(16,24,40,.12);
+  --modes:#f59e0b;--coding:#8b5cf6;--ext:#14b8a6;--agent:#3b82f6;--ai:#10b981;--tui:#ec4899;--infra:#a3adbb;--err:#ef4444;
+  --modes-bg:#fff6e5;--coding-bg:#f2edff;--ext-bg:#e5f8f5;--agent-bg:#e8f0ff;--ai-bg:#e6f7ef;--tui-bg:#fdebf4;--infra-bg:#f3f5f8;
+  --modes-fg:#7a3e06;--coding-fg:#3b1a7a;--ext-fg:#0f4c45;--agent-fg:#1e3a8a;--ai-fg:#064e3b;--tui-fg:#831843;--infra-fg:#334155;
+  color-scheme:light;
+--dg-grid:#e3e7ee;--dg-card:#fbfcfe;--dg-card-top:#ffffff;--dg-card-stroke:#dde2ea;--dg-edge:#97a1b2;--dg-edge-2:#c3cad6;
+  --dg-shadow:rgba(15,23,42,.10);--dg-shadow2:rgba(15,23,42,.07);--dg-step-text:#ffffff;--dg-label:#ffffff;--dg-band:#f6f7f9;--dg-fx:rgba(255,255,255,.95);--accent-c:#6b4cf6--font:"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--mono:ui-monospace,"JetBrains Mono",monospace;}
+svg.pd text.en{display:none!important}
+/* Hand-drawn SVG diagram system: one palette (layer tokens from base.css), light + dark via CSS variables */
+
+:root[data-theme=dark]{--dg-grid:#1b1f29;--dg-card:#131720;--dg-card-top:#181d28;--dg-card-stroke:#2a3141;--dg-edge:#5f6a7e;--dg-edge-2:#3a4252;
+  --dg-shadow:rgba(0,0,0,.55);--dg-shadow2:rgba(0,0,0,.35);--dg-step-text:#0b0d12;--dg-label:#0f1218;--dg-band:#10131a;--dg-fx:rgba(255,255,255,.75);--accent-c:#a78bfa}
+.dg{line-height:1}
+.dg svg.pd{display:block;margin:0 auto;height:auto;max-width:100%}
+.pd{font-family:var(--font);user-select:none;-webkit-user-select:none}
+.pd text{fill:var(--text)}
+.pd .mono{font-family:var(--mono);font-feature-settings:normal}
+.pd .c-modes{--c:var(--modes);--cb:var(--modes-bg);--cf:var(--modes-fg)}
+.pd .c-coding{--c:var(--coding);--cb:var(--coding-bg);--cf:var(--coding-fg)}
+.pd .c-ext{--c:var(--ext);--cb:var(--ext-bg);--cf:var(--ext-fg)}
+.pd .c-agent{--c:var(--agent);--cb:var(--agent-bg);--cf:var(--agent-fg)}
+.pd .c-ai{--c:var(--ai);--cb:var(--ai-bg);--cf:var(--ai-fg)}
+.pd .c-tui{--c:var(--tui);--cb:var(--tui-bg);--cf:var(--tui-fg)}
+.pd .c-infra{--c:#8b95a7;--cb:var(--infra-bg);--cf:var(--infra-fg)}
+:root[data-theme=dark] .pd .c-infra{--c:#7d889c}
+.pd .c-err{--c:var(--err);--cb:color-mix(in srgb,var(--err) 10%,var(--surface));--cf:var(--err)}
+.pd .c-accent{--c:var(--accent-c);--cb:var(--accent-soft);--cf:var(--accent)}
+.pd .c-term{--c:var(--text);--cb:var(--text);--cf:var(--bg)}
+/* containers */
+.pd .grp-bg{fill:color-mix(in srgb,var(--c) 5.5%,var(--surface));stroke:color-mix(in srgb,var(--c) 34%,transparent);stroke-width:1}
+.pd .grp.dash .grp-bg{stroke-dasharray:5 4;fill:color-mix(in srgb,var(--c) 3%,var(--surface))}
+.pd .grp .tile{fill:color-mix(in srgb,var(--c) 16%,transparent)}
+.pd .grp-t{fill:var(--cf)}
+.pd .grp-s{fill:var(--text-3)}
+.pd .band{fill:var(--dg-band);stroke:var(--border);stroke-dasharray:3 4}
+.pd .band-s{fill:color-mix(in srgb,var(--c) 6%,transparent);stroke:none}
+/* nodes */
+.pd .card{fill:url(#pd-card);stroke:var(--dg-card-stroke);stroke-width:1}
+.pd .nd.strong .card{stroke:color-mix(in srgb,var(--c) 60%,var(--dg-card-stroke));stroke-width:1.25}
+.pd .nd .topbar{fill:var(--c)}
+.pd .nd .tile{fill:color-mix(in srgb,var(--c) 15%,transparent)}
+.pd .ico{fill:none;stroke:var(--c);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pd .n-t{fill:var(--text)}
+.pd .n-s{fill:var(--text-2)}
+.pd .nd .tag{fill:color-mix(in srgb,var(--c) 14%,transparent)}
+.pd .tag-t{fill:var(--cf)}
+.pd .k-tint .card{fill:color-mix(in srgb,var(--c) 9%,var(--surface));stroke:color-mix(in srgb,var(--c) 45%,transparent)}
+.pd .k-term .card{fill:var(--c);stroke:none}
+.pd .k-term .n-t,.pd .k-term .n-s{fill:var(--bg)}
+.pd .k-term .tile{fill:color-mix(in srgb,var(--bg) 18%,transparent)}
+.pd .k-term .ico{stroke:var(--bg)}
+.pd .k-pill .card{fill:color-mix(in srgb,var(--c) 10%,var(--surface));stroke:color-mix(in srgb,var(--c) 50%,transparent)}
+.pd .k-pill .n-t{fill:var(--cf)}
+.pd .k-dec .card{fill:var(--surface);stroke:color-mix(in srgb,var(--c) 55%,var(--dg-card-stroke));stroke-dasharray:4 3}
+.pd .decg{fill:color-mix(in srgb,var(--c) 22%,transparent);stroke:var(--c);stroke-width:1.3}
+.pd .k-err .card{fill:color-mix(in srgb,var(--err) 7%,var(--surface));stroke:color-mix(in srgb,var(--err) 55%,transparent)}
+.pd .k-err .n-t{fill:color-mix(in srgb,var(--err) 80%,var(--text))}
+.pd .k-ghost .card{fill:transparent;stroke:var(--dg-card-stroke);stroke-dasharray:4 3;filter:none}
+.pd .k-ghost .n-t{fill:var(--text-3)}
+.pd .k-ghost .n-s{fill:var(--text-3)}
+/* chips */
+.pd .chipg rect{fill:color-mix(in srgb,var(--c) 10%,var(--surface));stroke:color-mix(in srgb,var(--c) 32%,transparent)}
+.pd .chipg .chip-t{fill:var(--cf)}
+.pd .chipg .dot{fill:var(--c)}
+.pd .chipg.plain rect{fill:var(--surface);stroke:var(--dg-card-stroke)}
+.pd .chipg.plain .chip-t{fill:var(--text-2)}
+.pd .chipg.solid rect{fill:var(--c);stroke:none}
+.pd .chipg.solid .chip-t{fill:var(--dg-step-text)}
+/* edges */
+.pd .ed .ln{fill:none;stroke:var(--dg-edge);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pd .ed .ah{fill:var(--dg-edge);stroke:var(--dg-edge);stroke-width:.8;stroke-linejoin:round}
+.pd .ed.k-main .ln,.pd .ed[class*=" c-"] .ln{stroke:var(--c)}
+.pd .ed.k-main .ln{stroke-width:2}
+.pd .ed.k-main .ah,.pd .ed[class*=" c-"] .ah{fill:var(--c);stroke:var(--c)}
+.pd .ed.k-event .ln,.pd .ed.k-dev .ln{stroke-dasharray:5 4}
+.pd .ed.k-ref .ln{stroke-dasharray:1.5 4;stroke-width:1.6}
+.pd .ed.k-err .ln{stroke:var(--err);stroke-dasharray:5 4}
+.pd .ed.k-err .ah{fill:var(--err);stroke:var(--err)}
+.pd .ed.k-faint .ln{stroke:var(--dg-edge-2)}
+.pd .ed.k-faint .ah{fill:var(--dg-edge-2);stroke:var(--dg-edge-2)}
+.pd .ed .fx{fill:none;stroke:var(--dg-fx);stroke-width:1.2;stroke-dasharray:2 14;stroke-linecap:round;animation:pd-flow 1.6s linear infinite;opacity:.9}
+@keyframes pd-flow{to{stroke-dashoffset:-32}}
+.pd .el rect{fill:var(--dg-label);stroke:var(--dg-card-stroke)}
+.pd .el .el-t{fill:var(--text-2)}
+.pd .el[class*=" c-"] rect{fill:color-mix(in srgb,var(--c) 8%,var(--dg-label));stroke:color-mix(in srgb,var(--c) 40%,transparent)}
+.pd .el[class*=" c-"] .el-t{fill:var(--cf)}
+.pd .el.err rect{fill:color-mix(in srgb,var(--err) 7%,var(--dg-label));stroke:color-mix(in srgb,var(--err) 45%,transparent)}
+.pd .el.err .el-t{fill:color-mix(in srgb,var(--err) 85%,var(--text))}
+.pd .ed .mk{stroke:var(--dg-edge);stroke-width:1.3;stroke-linejoin:round}
+.pd .ed .mk.diamond{fill:var(--dg-edge)}
+.pd .ed .mk.odiamond,.pd .ed .mk.tri{fill:var(--surface)}
+.pd .ed[class*=" c-"] .mk{stroke:var(--c)}
+.pd .ed[class*=" c-"] .mk.diamond{fill:var(--c)}
+.pd .stp circle{fill:var(--c);stroke:var(--surface);stroke-width:2}
+.pd .stp text{fill:var(--dg-step-text);font-family:var(--font)}
+.pd .faint{fill:var(--text-3)}
+.pd .muted{fill:var(--text-2)}
+.pd .strongt{fill:var(--text)}
+.pd .cf{fill:var(--cf)}
+.pd .lg-t{fill:var(--text-2)}
+.pd .lg-sw{fill:color-mix(in srgb,var(--c) 18%,var(--surface));stroke:var(--c)}
+.pd .rule{stroke:var(--border);stroke-width:1}
+.pd .rule-d{stroke:var(--border-2);stroke-width:1;stroke-dasharray:3 4}
+.pd .life{stroke:var(--dg-edge-2);stroke-width:1.2;stroke-dasharray:3 4}
+.pd .act{fill:color-mix(in srgb,var(--c) 22%,var(--surface));stroke:color-mix(in srgb,var(--c) 70%,transparent);stroke-width:1}
+.pd .fillc{fill:var(--c)}
+.pd .fillcb{fill:color-mix(in srgb,var(--c) 14%,var(--surface));stroke:color-mix(in srgb,var(--c) 45%,transparent)}
+.pd .codebg{fill:var(--code-bg);stroke:var(--border)}
+.pd .hl-row{fill:color-mix(in srgb,var(--accent-c) 9%,transparent)}
+/* hover focus */
+.pd .nd,.pd .ed,.pd .el,.pd .chipg{transition:opacity .18s ease}
+.pd .nd{cursor:default}
+.pd.focus .nd:not(.on),.pd.focus .ed:not(.on){opacity:.18}
+.pd.focus .nd.on .card{stroke:var(--c);stroke-width:1.6}
+.pd.focus .ed.on .ln{stroke-width:2.2}
+@media (prefers-reduced-motion:reduce){.pd .ed .fx{display:none}}
+
+.pd .uml-h{fill:var(--cb)}
+.pd .k-uml .card{fill:var(--dg-card)}
+</style><defs>
+<pattern id="pd-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" style="fill:var(--dg-grid)"/></pattern>
+<linearGradient id="pd-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--dg-card-top)"/><stop offset="1" style="stop-color:var(--dg-card)"/></linearGradient>
+<filter id="pd-sh" x="-8%" y="-12%" width="116%" height="150%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="0.6" result="b1"/><feOffset in="b1" dy="0.6" result="o1"/>
+<feFlood style="flood-color:var(--dg-shadow)" result="c1"/><feComposite in="c1" in2="o1" operator="in" result="s1"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b2"/><feOffset in="b2" dy="4" result="o2"/>
+<feFlood style="flood-color:var(--dg-shadow2)" result="c2"/><feComposite in="c2" in2="o2" operator="in" result="s2"/>
+<feMerge><feMergeNode in="s2"/><feMergeNode in="s1"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs><rect x="0" y="0" width="1120" height="640" fill="var(--bg)"/><title>Two screens: regular (main) and fullscreen (alternate)</title><rect class="pd-grid" x="0" y="0" width="1120" height="640" fill="url(#pd-dots)"/><g class="grp c-infra" data-id="main"><rect class="grp-bg" x="16" y="52" width="400" height="538" rx="16"/><rect class="tile" x="30" y="64" width="22" height="22" rx="6"/><g class="ico" transform="translate(33.0,67.0) scale(0.6667)"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15h4.5"/></g><text class="grp-t mono" x="60.0" y="79.5" font-size="12.5" font-weight="650">TuiMainScreen</text><text class="grp-s" x="167.5" y="79.5" font-size="11.5" font-weight="450">mode = &quot;regular&quot;</text></g><rect class="codebg" x="32" y="430" width="368" height="90" rx="8"/><g class="grp c-tui" data-id="alt"><rect class="grp-bg" x="436" y="52" width="668" height="538" rx="16"/><rect class="tile" x="450" y="64" width="22" height="22" rx="6"/><g class="ico" transform="translate(453.0,67.0) scale(0.6667)"><rect x="2.8" y="3.8" width="18.4" height="12.4" rx="2.2"/><path d="M8.5 20.5h7M12 16.2v4.3"/></g><text class="grp-t mono" x="480.0" y="79.5" font-size="12.5" font-weight="650">TuiAltScreen</text><text class="zh grp-s" x="580.0" y="79.5" font-size="11.5" font-weight="450">mode = &quot;fullscreen&quot; · 进入 \x1b[?1049h</text><text class="en grp-s" x="580.0" y="79.5" font-size="11.5" font-weight="450">mode = &quot;fullscreen&quot; · enters \x1b[?1049h</text></g><g class="ed k-main c-tui " data-a="s0" data-b="s1"><path class="ln" d="M626.0 142.0L626.0 146.0"/><path class="ah" d="M626.0 152.0L621.8 144.0Q626.0 146.0 630.2 144.0Z"/></g><g class="ed k-main c-tui " data-a="s1" data-b="s2"><path class="ln" d="M626.0 194.0L626.0 198.0"/><path class="ah" d="M626.0 204.0L621.8 196.0Q626.0 198.0 630.2 196.0Z"/></g><g class="ed k-main c-tui " data-a="s2" data-b="s3"><path class="ln" d="M626.0 246.0L626.0 250.0"/><path class="ah" d="M626.0 256.0L621.8 248.0Q626.0 250.0 630.2 248.0Z"/></g><g class="ed k-main c-tui " data-a="s3" data-b="s4"><path class="ln" d="M626.0 298.0L626.0 302.0"/><path class="ah" d="M626.0 308.0L621.8 300.0Q626.0 302.0 630.2 300.0Z"/></g><g class="ed k-main c-tui " data-a="s4" data-b="s5"><path class="ln" d="M626.0 350.0L626.0 354.0"/><path class="ah" d="M626.0 360.0L621.8 352.0Q626.0 354.0 630.2 352.0Z"/></g><g class="ed k-main c-tui " data-a="s5" data-b="s6"><path class="ln" d="M626.0 402.0L626.0 406.0"/><path class="ah" d="M626.0 412.0L621.8 404.0Q626.0 406.0 630.2 404.0Z"/></g><g class="ed k-main c-tui " data-a="s6" data-b="s7"><path class="ln" d="M626.0 454.0L626.0 458.0"/><path class="ah" d="M626.0 464.0L621.8 456.0Q626.0 458.0 630.2 456.0Z"/></g><g class="ed k-main c-coding " data-a="s7" data-b="w"><path class="ln" d="M626.0 506.0L626.0 526.0"/><path class="ah" d="M626.0 532.0L621.8 524.0Q626.0 526.0 630.2 524.0Z"/></g><g class="nd c-tui k-card" data-id="s0"><rect class="card" x="456" y="100" width="340" height="42" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="468.0" y="117.7" font-size="10.5" font-weight="620">renderLayoutFrame(root)</text><text class="zh n-s" x="468.0" y="131.6" font-size="9.5" font-weight="450">布局帧：盒子 · 滚动视图</text><text class="en n-s" x="468.0" y="131.6" font-size="9.5" font-weight="450">layout frame: boxes · scroll views</text></g><g class="nd c-tui k-card" data-id="s1"><rect class="card" x="456" y="152" width="340" height="42" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="468.0" y="169.7" font-size="10.5" font-weight="620">applySearchHighlights</text><text class="zh n-s" x="468.0" y="183.6" font-size="9.5" font-weight="450">搜索命中高亮</text><text class="en n-s" x="468.0" y="183.6" font-size="9.5" font-weight="450">search hits</text></g><g class="nd c-tui k-card" data-id="s2"><rect class="card" x="456" y="204" width="340" height="42" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="468.0" y="221.7" font-size="10.5" font-weight="620">compositeScrollToEndIndicator</text><text class="zh n-s" x="468.0" y="235.6" font-size="9.5" font-weight="450">&quot;回到底部&quot;提示</text><text class="en n-s" x="468.0" y="235.6" font-size="9.5" font-weight="450">&quot;jump to end&quot; pill</text></g><g class="nd c-tui k-card" data-id="s3"><rect class="card" x="456" y="256" width="340" height="42" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="468.0" y="273.7" font-size="10.5" font-weight="620">compositeOverlays</text><text class="zh n-s" x="468.0" y="287.6" font-size="9.5" font-weight="450">覆盖层</text><text class="en n-s" x="468.0" y="287.6" font-size="9.5" font-weight="450">overlays</text></g><g class="nd c-tui k-card" data-id="s4"><rect class="card" x="456" y="308" width="340" height="42" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="468.0" y="325.7" font-size="10.5" font-weight="620">applySelection</text><text class="zh n-s" x="468.0" y="339.6" font-size="9.5" font-weight="450">鼠标选区</text><text class="en n-s" x="468.0" y="339.6" font-size="9.5" font-weight="450">mouse selection</text></g><g class="nd c-tui k-card" data-id="s5"><rect class="card" x="456" y="360" width="340" height="42" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="468.0" y="377.7" font-size="10.5" font-weight="620">compositeFlashes</text><text class="zh n-s" x="468.0" y="391.6" font-size="9.5" font-weight="450">短暂提示</text><text class="en n-s" x="468.0" y="391.6" font-size="9.5" font-weight="450">transient flashes</text></g><g class="nd c-tui k-card" data-id="s6"><rect class="card" x="456" y="412" width="340" height="42" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="468.0" y="429.7" font-size="10.5" font-weight="620">extractCursorPosition · applyLineResets</text><text class="zh n-s" x="468.0" y="443.6" font-size="9.5" font-weight="450">光标 · 行尾重置 · 裁到 width</text><text class="en n-s" x="468.0" y="443.6" font-size="9.5" font-weight="450">cursor · resets · clip to width</text></g><g class="nd c-coding k-card strong" data-id="s7"><rect class="card" x="456" y="464" width="340" height="42" rx="10" filter="url(#pd-sh)"/><text class="zh n-t" x="468.0" y="481.7" font-size="10.5" font-weight="620">与 previousScreen 逐行比较</text><text class="en n-t" x="468.0" y="481.7" font-size="10.5" font-weight="620">diff rows against previousScreen</text><text class="zh n-s" x="468.0" y="495.6" font-size="9.5" font-weight="450">尺寸变化 → 整屏重绘</text><text class="en n-s" x="468.0" y="495.6" font-size="9.5" font-weight="450">size change → full redraw</text></g><g class="nd c-coding k-card" data-id="w"><rect class="card" x="456" y="532" width="340" height="42" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="468.0" y="549.7" font-size="10.5" font-weight="620">\x1b[row;1H\x1b[2K …</text><text class="zh n-s" x="468.0" y="563.6" font-size="9.5" font-weight="450">只写变化的行 · 包在 ?2026 中</text><text class="en n-s" x="468.0" y="563.6" font-size="9.5" font-weight="450">changed rows only · inside ?2026</text></g><text class="zh strongt" x="56.0" y="112.0" font-size="10.8" font-weight="620">内容写进终端自己的滚动区</text><text class="en strongt" x="56.0" y="112.0" font-size="10.8" font-weight="620">Content goes into the terminal&#x27;s own scrollback</text><text class="zh muted" x="56.0" y="130.0" font-size="9.8" font-weight="450">往上翻就是历史，退出后仍在</text><text class="en muted" x="56.0" y="130.0" font-size="9.8" font-weight="450">scroll up for history; it stays after exit</text><text class="zh strongt" x="56.0" y="174.0" font-size="10.8" font-weight="620">按行差分（见上一张图）</text><text class="en strongt" x="56.0" y="174.0" font-size="10.8" font-weight="620">Line diff (see the previous figure)</text><text class="zh muted" x="56.0" y="192.0" font-size="9.8" font-weight="450">只重写 firstChanged…lastChanged</text><text class="en muted" x="56.0" y="192.0" font-size="9.8" font-weight="450">rewrites only firstChanged…lastChanged</text><text class="zh strongt" x="56.0" y="236.0" font-size="10.8" font-weight="620">不抓鼠标</text><text class="en strongt" x="56.0" y="236.0" font-size="10.8" font-weight="620">No mouse capture</text><text class="zh muted" x="56.0" y="254.0" font-size="9.8" font-weight="450">终端原生选择与复制照常</text><text class="en muted" x="56.0" y="254.0" font-size="9.8" font-weight="450">native selection and copy still work</text><text class="zh strongt" x="56.0" y="298.0" font-size="10.8" font-weight="620">视口之上的变化只能清屏重绘</text><text class="en strongt" x="56.0" y="298.0" font-size="10.8" font-weight="620">Changes above the viewport force a full redraw</text><text class="zh muted" x="56.0" y="316.0" font-size="9.8" font-weight="450">rows/cols 变化同理</text><text class="en muted" x="56.0" y="316.0" font-size="9.8" font-weight="450">so do rows / cols changes</text><text class="zh strongt" x="56.0" y="360.0" font-size="10.8" font-weight="620">Kitty 图片按行预留</text><text class="en strongt" x="56.0" y="360.0" font-size="10.8" font-weight="620">Kitty images reserve rows</text><text class="zh muted" x="56.0" y="378.0" font-size="9.8" font-weight="450">变化区间会扩到整张图</text><text class="en muted" x="56.0" y="378.0" font-size="9.8" font-weight="450">diff ranges widen to whole images</text><text class="zh faint" x="44.0" y="451.0" font-size="10" font-weight="650" letter-spacing=".04em">选择</text><text class="en faint" x="44.0" y="451.0" font-size="10" font-weight="650" letter-spacing=".04em">CHOOSING</text><text class="faint mono" x="44.0" y="474.0" font-size="10" font-weight="450"># pi-coding-agent: settings.json</text><text class="strongt mono" x="44.0" y="492.0" font-size="10" font-weight="600">&quot;tuiMode&quot;: &quot;regular&quot; | &quot;fullscreen&quot;</text><text class="zh faint mono" x="44.0" y="510.0" font-size="10" font-weight="450"># 默认 fullscreen（getTuiMode）</text><text class="en faint mono" x="44.0" y="510.0" font-size="10" font-weight="450"># default: fullscreen (getTuiMode)</text><text class="zh faint" x="820.0" y="112.0" font-size="10" font-weight="700" letter-spacing=".03em">鼠标</text><text class="en faint" x="820.0" y="112.0" font-size="10" font-weight="700" letter-spacing=".03em">mouse</text><text class="strongt mono" x="820.0" y="130.0" font-size="10" font-weight="500">?1000 ?1002 ?1003 ?1004 ?1006</text><text class="zh faint" x="820.0" y="172.0" font-size="10" font-weight="700" letter-spacing=".03em">滚轮</text><text class="en faint" x="820.0" y="172.0" font-size="10" font-weight="700" letter-spacing=".03em">wheel</text><text class="zh strongt" x="820.0" y="190.0" font-size="10" font-weight="500">加速，最多 6 行/次</text><text class="en strongt" x="820.0" y="190.0" font-size="10" font-weight="500">accelerated, ≤ 6 lines</text><text class="zh faint" x="820.0" y="232.0" font-size="10" font-weight="700" letter-spacing=".03em">选择复制</text><text class="en faint" x="820.0" y="232.0" font-size="10" font-weight="700" letter-spacing=".03em">select &amp; copy</text><text class="strongt mono" x="820.0" y="250.0" font-size="10" font-weight="500">OSC 52</text><text class="zh faint" x="820.0" y="292.0" font-size="10" font-weight="700" letter-spacing=".03em">搜索</text><text class="en faint" x="820.0" y="292.0" font-size="10" font-weight="700" letter-spacing=".03em">search</text><text class="strongt mono" x="820.0" y="310.0" font-size="10" font-weight="500">alt-screen-search.ts</text><text class="zh faint" x="820.0" y="352.0" font-size="10" font-weight="700" letter-spacing=".03em">布局</text><text class="en faint" x="820.0" y="352.0" font-size="10" font-weight="700" letter-spacing=".03em">layout</text><text class="strongt mono" x="820.0" y="370.0" font-size="10" font-weight="500">HStack · VStack · ScrollView</text><text class="zh faint" x="820.0" y="412.0" font-size="10" font-weight="700" letter-spacing=".03em">退出</text><text class="en faint" x="820.0" y="412.0" font-size="10" font-weight="700" letter-spacing=".03em">exit</text><text class="strongt mono" x="820.0" y="430.0" font-size="10" font-weight="500">\x1b[?1049l</text><g class="stp c-infra"><circle cx="40.0" cy="108.0" r="8"/><text x="40.0" y="111.6" text-anchor="middle" font-size="10.5" font-weight="700">1</text></g><g class="stp c-infra"><circle cx="40.0" cy="170.0" r="8"/><text x="40.0" y="173.6" text-anchor="middle" font-size="10.5" font-weight="700">2</text></g><g class="stp c-infra"><circle cx="40.0" cy="232.0" r="8"/><text x="40.0" y="235.6" text-anchor="middle" font-size="10.5" font-weight="700">3</text></g><g class="stp c-infra"><circle cx="40.0" cy="294.0" r="8"/><text x="40.0" y="297.6" text-anchor="middle" font-size="10.5" font-weight="700">4</text></g><g class="stp c-infra"><circle cx="40.0" cy="356.0" r="8"/><text x="40.0" y="359.6" text-anchor="middle" font-size="10.5" font-weight="700">5</text></g><g class="lg"><rect class="lg-sw c-infra" x="24.0" y="614" width="14" height="12" rx="3.5"/><text class="lg-t" x="44.0" y="624.0" font-size="11" font-weight="500">regular</text><rect class="lg-sw c-tui" x="103.2" y="614" width="14" height="12" rx="3.5"/><text class="lg-t" x="123.2" y="624.0" font-size="11" font-weight="500">fullscreen</text><rect class="lg-sw c-coding" x="197.4" y="614" width="14" height="12" rx="3.5"/><text class="zh lg-t" x="217.4" y="624.0" font-size="11" font-weight="500">输出</text><text class="en lg-t" x="217.4" y="624.0" font-size="11" font-weight="500">output</text></g></svg>
