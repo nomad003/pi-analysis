@@ -393,7 +393,7 @@ def modes():
 # ============================================================== 11. providers (hub)
 def provider_api_map():
     chat = {'openai-completions', 'mistral-conversations', 'openai-responses', 'azure-openai-responses', 'openai-codex-responses', 'anthropic-messages',
-            'bedrock-converse-stream', 'google-generative-ai', 'google-vertex', 'pi-messages'}
+            'bedrock-converse-stream', 'google-generative-ai', 'google-vertex', 'google-interactions', 'pi-messages'}
     allts = (SRC / 'packages/ai/src/providers/all.ts').read_text()
     files = re.findall(r'^import \{ \w+Provider \} from "\./([a-z0-9-]+)\.ts"', allts, re.M)
     m = {}
@@ -404,13 +404,13 @@ def provider_api_map():
     return m, chat
 
 API_ORDER = ['openai-completions', 'anthropic-messages', 'openai-responses', 'google-generative-ai', 'azure-openai-responses', 'openai-codex-responses',
-             'mistral-conversations', 'google-vertex', 'bedrock-converse-stream', 'pi-messages']
-API_COL = ['#10b981', '#d97757', '#0ea5e9', '#4f7cf7', '#6366f1', '#14b8a6', '#f59e0b', '#a855f7', '#ef8a1a', '#ec4899']
+             'mistral-conversations', 'google-vertex', 'bedrock-converse-stream', 'google-interactions', 'pi-messages']
+API_COL = ['#10b981', '#d97757', '#0ea5e9', '#4f7cf7', '#6366f1', '#14b8a6', '#f59e0b', '#a855f7', '#ef8a1a', '#ec4899', '#84cc16']
 
 @reg
 def providers():
     pm, chat = provider_api_map()
-    assert len(pm) == 42, len(pm)
+    assert len(pm) == 44, len(pm)
     assert set(a for v in pm.values() for a in v) == set(API_ORDER), set(a for v in pm.values() for a in v) ^ set(API_ORDER)
     cnt = {a: sum(a in v for v in pm.values()) for a in API_ORDER}
     f = Fig('providers', 1120, 692, ('Provider 抽象', 'Provider abstraction'))
@@ -465,17 +465,17 @@ def providers():
     f.edge([(596, 50), (638, 50), (638, 238)], 'mr', 'hub', 'main', 'ai', flow=True, label='streamSimple()', lpos=(638, 160), r=10)
     # API panel
     ax, ay, aw = 790, 112, 306
-    f.group(ax, ay, aw, 420, 'ai', 'api/*.lazy.ts', ('10 种对话 API（KnownApi）', '10 chat APIs (KnownApi)'), 'braces', gid='apis')
+    f.group(ax, ay, aw, 420, 'ai', 'api/*.lazy.ts', (f'{len(API_ORDER)} 种对话 API（KnownApi）', f'{len(API_ORDER)} chat APIs (KnownApi)'), 'braces', gid='apis')
     f.step(3, 762, 304, 'ai')
     for i, a in enumerate(API_ORDER):
-        yy = ay + 46 + i * 36
+        yy = ay + 40 + i * 33
         k = 'api-' + a
         f.node(k, ax + 30, yy, aw - 46, 30, 'ai', a, None, None, tsize=11, tweight=600, tag=f'×{cnt[a]}')
         f.raw(f'<circle class="apidot api{i}" cx="{ax+30+aw-46-0:.1f}" cy="{yy+15}" r="0"/>', 'label')
         f.raw(f'<g class="api{i}"><circle class="apidot" cx="{ax+16}" cy="{yy+15}" r="5"/></g>', 'label')
     bus = 752
     for i, a in enumerate(API_ORDER):
-        yy = ay + 46 + i * 36 + 15
+        yy = ay + 40 + i * 33 + 15
         f.edge([(728, 322), (bus, 322), (bus, yy), (ax + 30, yy)] if abs(yy - 322) > 1 else [(728, 322), (ax + 30, yy)], 'hub', 'api-' + a, 'dep', 'ai', r=6)
     f.raw(f'<circle cx="{bus}" cy="322" r="2.8" style="fill:var(--ai)"/>', 'label')
     f.note(ax + 16, ay + 408, ('lazyApi()：首次流式调用时才 import 模块', 'lazyApi(): module imported on its first stream call'), 10)

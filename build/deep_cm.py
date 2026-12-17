@@ -3,7 +3,7 @@ from figs8 import total_loc, num, CAC, _ca
 U = 'packages/codemode/src/'
 CA = 'packages/coding-agent/src/extensions/codemode/'
 SLIDE_KEYS = ['cm_arch', 'cm_sandbox', 'cm_exec', 'cm_bridge', 'cm_prelude', 'cm_types', 'cm_decl', 'cm_pi']
-_LOC = total_loc(); _CAL = total_loc(CAC); _TO = num('runtime/host.ts', 'DEFAULT_TIMEOUT_MS')
+_LOC = total_loc(); _CAL = total_loc(CAC); _TO = num('runtime/execution.ts', 'DEFAULT_TIMEOUT_MS')
 
 INTRO = dict(
  takeaway=("`pi-codemode` 让模型写一段 JavaScript 来调用工具，而不是一次调用一个工具。脚本跑在 worker 线程里的 QuickJS 虚拟机（独立的 wasm 实例）中，唯一的能力就是宿主注入的工具与 globals——没有计时器、网络、文件系统或模块。包里还有把 JSON Schema 渲染成 TypeScript 声明的工具，好让模型知道怎么调用。",
@@ -15,8 +15,8 @@ INTRO = dict(
 SECTIONS = [
 dict(id="cm-arch", group="arch", layer="ext", diagram="cm_arch",
  title=("模块结构", "Module structure"),
- takeaway=("三块：宿主侧（`runtime/host.ts` 的 `CodemodeSandbox` 与 `Execution`、消息协议、wasm 加载）、沙箱内（`runtime/worker.ts` 与在 VM 里执行的 `prelude-source.ts`）、给模型看的文本（`declarations.ts`、`source.ts`、`identifier.ts`）。四个导入路径分别对应整体、声明渲染、源码解析与 worker 入口。",
-           "Three blocks: the host side (`CodemodeSandbox` and `Execution` in `runtime/host.ts`, the message protocol, wasm loading), the sandbox (`runtime/worker.ts` and `prelude-source.ts`, which runs inside the VM), and model-facing text (`declarations.ts`, `source.ts`, `identifier.ts`). Four import paths cover the whole package, declaration rendering, source parsing and the worker entry."),
+ takeaway=("三块：宿主侧（`runtime/host.ts` 的 `CodemodeSandbox`、消息协议、wasm 加载）、沙箱内（`runtime/worker.ts` 与在 VM 里执行的 `prelude-source.ts`）、给模型看的文本（`declarations.ts`、`source.ts`、`names.ts`）。一次执行的状态在 `runtime/execution.ts`，QuickJS 驱动在 `runtime/vm.ts`。",
+           "Three blocks: the host side (`CodemodeSandbox` in `runtime/host.ts`, the message protocol, wasm loading), one run's state in `runtime/execution.ts`, the sandbox (`runtime/vm.ts` and `prelude-source.ts`, which runs inside the VM), and model-facing text (`declarations.ts`, `source.ts`, `names.ts`)."),
  points=[
   ("最大的文件是 `runtime/prelude-source.ts`：它是一段字符串形式的 JavaScript，在 VM 里搭出 `tools`、`text()`、`store()` 等全部脚本 API。", "The largest file is `runtime/prelude-source.ts`: JavaScript held in a string that builds the whole script API — `tools`, `text()`, `store()` and the rest — inside the VM."),
   ("`./declarations` 与 `./source` 不加载 wasm，宿主可以只用它们生成工具描述或校验脚本，而不启动沙箱。", "`./declarations` and `./source` do not load wasm, so a host can generate tool descriptions or validate scripts without starting a sandbox."),
@@ -51,10 +51,10 @@ dict(id="cm-sandbox", group="arch", layer="ext", diagram="cm_sandbox",
   ("prelude 返回 `{ settle, run, stalled }`，worker 用它们驱动脚本。", "The prelude returns `{ settle, run, stalled }`, which the worker uses to drive the script."),
  ],
  files=[
-  (U + "runtime/host.ts", r"^class Execution", "Execution", "一次执行", "one run"),
-  (U + "runtime/host.ts", r"Atomics\.store\(new Int32Array\(this\.interrupt\), 0, 1\)", "interrupt", "中断标志", "interrupt flag"),
-  (U + "runtime/worker.ts", r"const vm = await QuickJS\.create\(\{", "QuickJS.create()", "创建 VM", "creating the VM"),
-  (U + "runtime/worker.ts", r"^function discardOutput\(", "discardOutput()", "丢弃引擎输出", "discarding engine output"),
+  (U + "runtime/execution.ts", r"^class Execution", "Execution", "一次执行", "one run"),
+  (U + "runtime/host.ts", r"Atomics\.store\(new Int32Array\(interrupt\), 0, 1\)", "interrupt", "中断标志", "interrupt flag"),
+  (U + "runtime/vm.ts", r"const vm = await QuickJS\.create\(\{", "QuickJS.create()", "创建 VM", "creating the VM"),
+  (U + "runtime/vm.ts", r"^function discardOutput\(", "discardOutput()", "丢弃引擎输出", "discarding engine output"),
   (U + "runtime/prelude-source.ts", r"\(function lockdown\(\) \{", "lockdown()", "冻结内建对象", "freezing built-ins"),
  ]),
 
@@ -74,10 +74,10 @@ dict(id="cm-exec", group="flows", layer="ext", diagram="cm_exec",
   ("收到 `done` 后先解码值与 store 写入，再 `finish()`：中止 pending 调用 → 置 interrupt → terminate → resolve。", "On `done`, decode the value and store writes first, then `finish()`: abort pending calls → set interrupt → terminate → resolve."),
  ],
  files=[
-  (U + "runtime/host.ts", r"^\texecute\(code: string", "execute()", "入口", "entry"),
-  (U + "runtime/host.ts", r"^const DEFAULT_TIMEOUT_MS", "DEFAULT_TIMEOUT_MS", "默认截止时间", "default deadline"),
-  (U + "runtime/host.ts", r"^\tprivate finish\(", "finish()", "唯一的结束点", "the single exit"),
-  (U + "runtime/worker.ts", r"\(async \(tools, console\) =>", "async wrapper", "脚本包装", "script wrapper"),
+  (U + "runtime/execution.ts", r"^\texecute\(code: string", "execute()", "入口", "entry"),
+  (U + "runtime/execution.ts", r"^const DEFAULT_TIMEOUT_MS", "DEFAULT_TIMEOUT_MS", "默认截止时间", "default deadline"),
+  (U + "runtime/execution.ts", r"^\tprivate finish\(", "finish()", "唯一的结束点", "the single exit"),
+  (U + "runtime/vm.ts", r"^export async function startVm\(", "startVm()", "脚本包装", "script wrapper"),
   (U + "runtime/prelude-source.ts", r"^\t\tstalled\(\) \{", "stalled()", "死等检测", "stall detection"),
   (U + "types.ts", r"^export type CodemodeErrorKind", "CodemodeErrorKind", "4 类错误", "four error kinds"),
  ]),
@@ -100,9 +100,9 @@ dict(id="cm-bridge", group="flows", layer="ext", diagram="cm_bridge",
  files=[
   (U + "runtime/protocol.ts", r"^export type WorkerToHostMessage", "WorkerToHostMessage", "worker → 宿主", "worker → host"),
   (U + "runtime/protocol.ts", r"^export type HostToWorkerMessage", "HostToWorkerMessage", "宿主 → worker", "host → worker"),
-  (U + "runtime/host.ts", r"^\tprivate async handleCall\(", "handleCall()", "执行工具", "running the tool"),
-  (U + "runtime/worker.ts", r"vm\.newFunction\(\"bridge\"", "bridge", "VM 内的桥", "the in-VM bridge"),
-  (U + "runtime/prelude-source.ts", r"^\t\tsettle\(id, ok, payload\)", "settle()", "恢复脚本", "resuming the script"),
+  (U + "runtime/execution.ts", r"^\tprivate async handleCall\(", "handleCall()", "执行工具", "running the tool"),
+  (U + "runtime/vm.ts", r"vm\.newFunction\(\"bridge\"", "bridge", "VM 内的桥", "the in-VM bridge"),
+  (U + "runtime/prelude-source.ts", r"settle\(id, ok, payload, propertiesJson\)", "settle()", "恢复脚本", "resuming the script"),
  ]),
 
 dict(id="cm-prelude", group="types", layer="ext", diagram="cm_prelude",
@@ -124,7 +124,7 @@ dict(id="cm-prelude", group="types", layer="ext", diagram="cm_prelude",
   (U + "runtime/prelude-source.ts", r"^export const MAX_STORE_VALUE_CHARS", "MAX_STORE_VALUE_CHARS", "store 上限", "store limit"),
   (U + "runtime/prelude-source.ts", r"^\tfunction image\(value\)", "image()", "图片输出", "image output"),
   (U + "runtime/prelude-source.ts", r"^\tfunction store\(key, value\)", "store()", "store", "store"),
-  (U + "runtime/host.ts", r"^const RESERVED_GLOBALS", "RESERVED_GLOBALS", "保留名", "reserved names"),
+  (U + "runtime/execution.ts", r"^const RESERVED_GLOBALS", "RESERVED_GLOBALS", "保留名", "reserved names"),
  ]),
 
 dict(id="cm-types", group="types", layer="ext", diagram="cm_types",
@@ -167,8 +167,8 @@ dict(id="cm-decl", group="types", layer="ext", diagram="cm_decl",
   (U + "declarations.ts", r"^export function renderDeclarations\(", "renderDeclarations()", "整体声明", "all declarations"),
   (U + "declarations.ts", r"^export function renderToolSignature\(", "renderToolSignature()", "单个工具", "one tool"),
   (U + "declarations.ts", r"^export function schemaToType\(", "schemaToType()", "Schema → 类型", "schema → type"),
-  (U + "declarations.ts", r"^export const MCP_TYPESCRIPT_PREAMBLE", "MCP_TYPESCRIPT_PREAMBLE", "MCP 类型", "MCP types"),
-  (U + "identifier.ts", r"^export function toCodemodeIdentifier\(", "toCodemodeIdentifier()", "名字 → 标识符", "name → identifier"),
+  (U + "declarations.ts", r"^export \{ toCodemodeIdentifier \}", "toCodemodeIdentifier", "名字再导出", "re-exported name"),
+  (U + "names.ts", r"^export function toCodemodeIdentifier\(", "toCodemodeIdentifier()", "名字 → 标识符", "name → identifier"),
  ]),
 
 dict(id="cm-pi", group="arch", layer="ext", diagram="cm_pi",

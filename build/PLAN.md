@@ -1,33 +1,36 @@
 # 图解 Pi Agent · Pi Agent, Illustrated — site plan
 
-Analysis of **Pi v1.1.0**: the source under analysis is the release tag
-[`v1.1.0`](https://github.com/earendil-works/pi/releases/tag/v1.1.0) (`abe508e`, 2026-10-07).
+Analysis of **Pi v1.10.0**: the source under analysis is the release tag
+[`v1.10.0`](https://github.com/earendil-works/pi/releases/tag/v1.10.0) (`23b38e60d`, 2026-12-11).
 Every number, diagram and GitHub line link is computed from `/workspace/pi-src` checked out at that tag.
-`build.py` refuses to build if HEAD isn't the tag, if any package.json version isn't `1.1.0`,
-or if any of the 12 core counts drifts.
+`build.py` refuses to build if HEAD isn't the tag, if any `packages/*/package.json` version isn't `1.10.0`
+(apps keep their own versions), or if the core counts drift.
 
-*Version semantics:* `v1.1.0` is the **Pi source version**, not a version of this site. The earlier
-site edition analysed the development commit `4130bd5` (dated 2026-10-10). Re-verified at the tag:
-all 12 core counts are unchanged (42 providers, 10 chat APIs, 41 extension events, 33 RPC commands,
-8 tools, 12 stream events, 11 session entry types, 4 modes, 14 packages). `pi-agent-core` source is
-identical. `pi-ai` differs in `types.ts` (compat settings are plain TS interfaces at the tag; `compat-schema.ts` /
-`model-schema.ts` don't exist yet) and the Mistral transport. One first-edition file link was retargeted:
-`settings-defaults.ts` doesn't exist at the tag, so `DEFAULT_COMPACTION_SETTINGS` in `compaction.ts` is used instead.
+`packages/` has 12 packages. `protocol`, `client` and `server` from the v1.1.0 edition are gone.
+`schema` is new. `apps/p4` has a deep dive; `apps/p2` is still marked in its README as a prototype
+that will be gone soon, so the hub mentions it and does not give it a page.
+Core counts at this tag: 44 provider modules (43 from `builtinProviders()` plus `googleAiUltraProvider`),
+11 KnownApi values, 41 extension events, 33 RPC commands, 8 tools, 12 assistant stream events,
+11 session entry types, 4 modes.
+
+The previous site edition is preserved on this repo's `v1.1.0` tag (commit `4f562d0`). That edition
+analysed Pi v1.1.0 (`abe508e`). Live URL stays `https://pi-analysis-apv.pages.dev/`.
 
 ## Information architecture
 
 ```
-/index.html                     overview hub: hero, 14 package cards, 4 big-picture sections, repo stats
-/packages/<slug>/index.html     one page per package (14), same template
-/packages/agent-core/slides.html  per-package deck
-/packages/pi-ai/slides.html       per-package deck
-/roadmap/index.html             this plan + the Pi 1.1.0 changelog + the changes in this site edition
-/slides.html                    main 20-slide deck
+/index.html                     overview hub: hero, 12 package cards plus apps/p4, big-picture sections, repo stats
+/packages/<slug>/index.html     one page per package (12)
+/apps/p4/index.html             the p4 app deep dive
+/packages/<slug>/slides.html    per-package deck
+/apps/p4/slides.html            p4 deck
+/roadmap/index.html             this plan + the Pi changelog + the changes in this site edition
+/slides.html                    main deck
 /assets/                        css, js, subset fonts, stats.json, pages.json
 ```
 
 Shared chrome on every page:
-- the top bar (brand `图解 Pi Agent` + `v1.1.0` badge, a **package switcher** dropdown with status dots that is also visible on mobile, Overview, Roadmap, Slides, language, theme, GitHub at the tag)
+- the top bar (brand `图解 Pi Agent` + `v1.10.0` badge, a **package switcher** dropdown with status dots that is also visible on mobile, Overview, Roadmap, Slides, language, theme, GitHub at the tag)
 - breadcrumbs on sub-pages
 - a per-page TOC with scrollspy (a drawer on mobile)
 - a footer naming the tag
@@ -43,20 +46,19 @@ Statuses:
 
 | page | npm | dir | status | internal deps | role |
 |---|---|---|---|---|---|
-| [agent-core](../pi-site/packages/agent-core/index.html) | `@earendil-works/pi-agent-core` | `packages/agent` | **done** | pi-ai | General-purpose agent with transport abstraction, state management, and attachment support |
-| [pi-ai](../pi-site/packages/pi-ai/index.html) | `@earendil-works/pi-ai` | `packages/ai` | **done** | telemetry | Unified LLM API with automatic model discovery and provider configuration |
-| [coding-agent](../pi-site/packages/coding-agent/index.html) | `@earendil-works/pi-coding-agent` | `packages/coding-agent` | **done** | chord, agent-core, pi-ai, codemode, mcp, tui | Coding agent CLI with read, bash, edit, write tools and session management |
-| [tui](../pi-site/packages/tui/index.html) | `@earendil-works/pi-tui` | `packages/tui` | **done** | — | Terminal User Interface library with differential rendering for efficient text-based applications |
-| [mcp](../pi-site/packages/mcp/index.html) | `@earendil-works/pi-mcp` | `packages/mcp` | **done** | — | Standalone Model Context Protocol client for pi and other applications |
-| [codemode](../pi-site/packages/codemode/index.html) | `@earendil-works/pi-codemode` | `packages/codemode` | **done** | — | Sandboxed JavaScript execution where the only capability is calling injected tools |
-| [telemetry](../pi-site/packages/telemetry/index.html) | `@earendil-works/pi-telemetry` | `packages/telemetry` | **done** | — | Vendor-neutral telemetry contracts and typed schema utilities for pi |
-| [chord](../pi-site/packages/chord/index.html) | `@earendil-works/chord` | `packages/chord` | **done** | — | Application composition runtime for services, replicated state, RPC, and plugins |
-| [durable](../pi-site/packages/durable/index.html) | `@earendil-works/pi-durable` | `packages/durable` | **done** | chord, pi-ai | Durable conversation, task, and document runtime for Pi |
-| [env](../pi-site/packages/env/index.html) | `@earendil-works/pi-env` | `packages/env` | **done** | chord, durable | Remote execution environments for Pi Durable: a small daemon deployed over SSH and its ExecutionEnv client |
-| [protocol](../pi-site/packages/protocol/index.html) | `@earendil-works/pi-protocol` | `packages/protocol` | **done** | chord | Transport-neutral CBOR protocol for remote pi sessions |
-| [client](../pi-site/packages/client/index.html) | `@earendil-works/pi-client` | `packages/client` | **done** | chord, protocol | Transport-neutral client for remote pi sessions over framed CBOR bytes |
-| [server](../pi-site/packages/server/index.html) | `@earendil-works/pi-server` | `packages/server` | **done** | chord, protocol | experimental server package for pi |
-| [evals](../pi-site/packages/evals/index.html) | `@earendil-works/pi-evals` | `packages/evals` | **done** | coding-agent, pi-ai (dev) | Private package: behavioural evals and paired documentation-lift comparisons (Docker-isolated) |
+| [agent-core](../site/packages/agent-core/index.html) | `@earendil-works/pi-agent-core` | `packages/agent` | **done** | pi-ai, pi-schema | General-purpose agent loop |
+| [pi-ai](../site/packages/pi-ai/index.html) | `@earendil-works/pi-ai` | `packages/ai` | **done** | pi-schema, telemetry | Unified LLM API |
+| [coding-agent](../site/packages/coding-agent/index.html) | `@earendil-works/pi-coding-agent` | `packages/coding-agent` | **done** | agent-core, pi-ai, codemode, mcp, pi-schema, tui | Coding agent CLI. Does not depend on chord or pi-durable |
+| [tui](../site/packages/tui/index.html) | `@earendil-works/pi-tui` | `packages/tui` | **done** | — | Terminal UI library |
+| [mcp](../site/packages/mcp/index.html) | `@earendil-works/pi-mcp` | `packages/mcp` | **done** | pi-schema | MCP client |
+| [codemode](../site/packages/codemode/index.html) | `@earendil-works/pi-codemode` | `packages/codemode` | **done** | — | Sandboxed JavaScript that calls injected tools |
+| [schema](../site/packages/schema/index.html) | `@earendil-works/pi-schema` | `packages/schema` | **done** | — | JSON Schema compiled to closures. New in this edition |
+| [telemetry](../site/packages/telemetry/index.html) | `@earendil-works/pi-telemetry` | `packages/telemetry` | **done** | — | Vendor-neutral telemetry contracts |
+| [chord](../site/packages/chord/index.html) | `@earendil-works/chord` | `packages/chord` | **done** | pi-schema, telemetry | Chord v2: objects, facets, documents, links |
+| [durable](../site/packages/durable/index.html) | `@earendil-works/pi-durable` | `packages/durable` | **done** | chord, pi-ai, codemode, pi-schema, telemetry | Durable sessions, tasks and documents. Group commit via Writer |
+| [env](../site/packages/env/index.html) | `@earendil-works/pi-env` | `packages/env` | **done** | chord, durable | Remote execution environments over SSH |
+| [evals](../site/packages/evals/index.html) | `@earendil-works/pi-evals` | `packages/evals` | **done** | coding-agent, pi-ai (dev) | Private behavioural evals |
+| [p4](../site/apps/p4/index.html) | `@earendil-works/p4` | `apps/p4` | **done** | chord, pi-durable, pi-ai, pi-env, pi-mcp, codemode, pi-schema | Server plus a worker per session. Not `pi-coding-agent` |
 
 ## Per-package template
 
@@ -66,7 +68,7 @@ Statuses:
 4. **Key flows** — sequences, state machines, data flow
 5. **Data types** — core interfaces and how they relate
 6. **Extension points** — where a host can plug in or replace behaviour
-7. **Key files** — links to exact lines at v1.1.0
+7. **Key files** — links to exact lines at v1.10.0
 8. **Tests** — test files and case counts
 9. **Cross-links** — related packages and sections
 
@@ -80,7 +82,7 @@ Statuses:
 | session, compaction, extensions, modes | packages/coding-agent |
 | tui | packages/tui |
 
-Every first-edition diagram is kept. There are 12 first-edition diagrams and 113 new ones (16 for agent-core/pi-ai, 17 for coding-agent/tui, 16 for mcp/codemode, 24 for chord/durable/env, 24 for protocol/client/server, 16 for telemetry/evals), 125 in total. All 14 packages are covered.
+The v1.10.0 edition has 117 diagrams and 29 pages. The protocol, client and server diagrams from the v1.1.0 edition are gone with those packages. `schema` and `apps/p4` each add a deep dive.
 
 ## New diagrams
 

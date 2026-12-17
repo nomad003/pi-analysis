@@ -33,9 +33,10 @@ class Pkg:
         return re.findall(r'"([\w.-]+)"', blk)
 
 def users_of(npm):
-    """Workspace packages importing `npm` (or a subpath) in their src, with file counts."""
+    """Workspace packages and apps importing `npm` (or a subpath) in their src, with file counts."""
     out = []
-    for pj in sorted((SRC / 'packages').glob('*/package.json')):
+    manifests = list((SRC / 'packages').glob('*/package.json')) + list((SRC / 'apps').glob('*/package.json'))
+    for pj in sorted(manifests):
         d = pj.parent
         files = [x for x in (d / 'src').rglob('*.ts')] if (d / 'src').exists() else []
         n = sum(1 for x in files if re.search(r'from "' + re.escape(npm) + r'(/[^"]*)?"', x.read_text(errors='ignore')))

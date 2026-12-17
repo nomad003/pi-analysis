@@ -79,19 +79,14 @@ def mcp_arch():
         f.group(x, 52, W, 384, lay, title, None, ic, title_mono=False, gid=f'g{ci}')
         for ri, (p, role) in enumerate(rows):
             f.node(f'n{ci}{ri}', x + 12, 98 + ri * 54, W - 24, 46, lay, p, role, None, tsize=11.5, ssize=10, tag=f'{loc(p):,}', strong=(p == 'client.ts'))
-    assert ex == ['.', './oauth', './testing'], ex
+    assert ex == ['.', './config-schema', './oauth', './testing'], ex
     f.group(16, 452, 1088, 104, 'ext', ('导入路径、依赖与使用者', 'Import paths, dependencies and users'), None, 'box', title_mono=False, gid='bot')
     x = 32
     for e in ex:
-        x += f.chip(x, 500, '@earendil-works/pi-mcp' + e[1:], 'ext', size=10.5, h=22) + 8
-    dep = ' · '.join(f'{k} {v}' for k, v in deps.items())
-    x += 18
-    f.text(x, 515, ('运行时依赖：', 'runtime dep:'), 10.5, 600, cls='faint', layer='label')
-    x += maxw(('运行时依赖：', 'runtime dep:'), 10.5, 600) + 6
-    x += f.chip(x, 500, dep, 'infra', size=10.5, h=22) + 18
-    n = total_loc(CAM + 'extensions/mcp')
-    f.chip(x, 500, f'coding-agent · extensions/mcp ({n:,})', 'coding', size=10.5, h=22)
-    f.text(32, 542, ('不依赖任何 pi 包；pi 内唯一的使用者是 coding-agent 的内置 MCP 扩展。', 'Depends on no pi package; inside pi its only user is coding-agent\'s built-in MCP extension.'), 10, 450, cls='muted', layer='label')
+        x += f.chip(x, 488, e, 'ext', size=10, h=20) + 6
+    dep = ' · '.join(f'{k.split("/")[-1]}' for k in deps)
+    f.text(32, 528, (f'运行时依赖 {dep}。使用者：coding-agent 的 MCP 扩展。', f'Runtime dependency {dep}. User: coding-agent\'s MCP extension.'), 10, 450, cls='muted', layer='label')
+    f.text(32, 542, ('运行时依赖 pi-schema。pi 里的使用者是 coding-agent 的内置 MCP 扩展。', 'Its runtime dependency is pi-schema. Inside pi the user is coding-agent\'s built-in MCP extension.'), 10, 450, cls='muted', layer='label')
     f.legend(24, 582, [('layer:ext', ('客户端 · 协议', 'client · protocol')), ('layer:infra', ('传输', 'transports')), ('layer:agent', 'OAuth')])
     f.note(1096, 582, ('标签 = 行数', 'tag = lines of code'), 10.5, anchor='end')
     return f
@@ -216,11 +211,11 @@ def mcp_requests():
 @reg
 def mcp_stdio():
     has('transports/stdio.ts', 'crossSpawn(this.options.command', 'detached: USE_PROCESS_GROUPS', 'process.kill(-pid, signal);', '`${JSON.stringify(message)}\\n`',
-        'this.stdoutBuffer.indexOf(0x0a)', 'replace(/\\r$/, "")', 'spawn("taskkill", ["/pid", String(pid), "/T", "/F"]', 'process.once("exit"', 'child.stdin?.end();',
+        'this.lines.readStdout(chunk)', 'spawn("taskkill", ["/pid", String(pid), "/T", "/F"]', 'process.once("exit"', 'child.stdin?.end();',
         'this.options.inheritEnv === false ? { ...this.options.env } : { ...process.env, ...this.options.env }')
     has('transports/transport.ts', 'DEFAULT_MAX_MESSAGE_BYTES = 16 * 1024 * 1024')
     grace = num('transports/stdio.ts', 'STDIN_CLOSE_GRACE_MS'); ct = num('transports/stdio.ts', 'DEFAULT_CLOSE_TIMEOUT_MS')
-    se = num('transports/stdio.ts', 'DEFAULT_MAX_STDERR_BYTES'); mm = num('transports/transport.ts', 'DEFAULT_MAX_MESSAGE_BYTES')
+    se = num('transports/lines.ts', 'DEFAULT_MAX_STDERR_BYTES'); mm = num('transports/transport.ts', 'DEFAULT_MAX_MESSAGE_BYTES')
     f = Fig('mcp_stdio', 1120, 600, ('StdioTransport：子进程、按行 JSON 与三段式关闭', 'StdioTransport: a child process, line-delimited JSON and a three-step shutdown'))
     E = f.edge
     # start
@@ -429,16 +424,16 @@ def mcp_content():
 # ============================================================== mcp_pi : coding-agent integration
 @reg
 def mcp_pi():
-    has_ca('extensions/mcp/tools.ts', 'const name = `mcp__${server}__${tool}`.replace(/[^A-Za-z0-9_]/g, "_");', 'createHash("sha256")', '.slice(0, 8)')
+    has('naming.ts', 'const name = `mcp__${server}__${tool}`.replace(/[^A-Za-z0-9_]/g, "_");', 'createHash("sha256")', '.slice(0, 8)')
     has_ca('extensions/mcp/config.ts', 'readConfigFile(join(options.agentDir, "mcp.json"), "global", state);', 'options.projectTrusted ? join(options.cwd, CONFIG_DIR_NAME, "mcp.json")', 'auth is only allowed in the global mcp.json')
     has_ca('extensions/mcp/runtime.ts', 'new StreamableHttpTransport({', 'new StdioTransport({', 'new McpClient({')
     has_ca('extensions/mcp/resources.ts', 'list_mcp_resources', 'list_mcp_resource_templates', 'read_mcp_resource')
     has_ca('extensions/mcp/oauth.ts', 'mcp-auth.json')
-    has_ca('core/mcp-servers.ts', 'Values may reference environment variables (`${NAME}`) or commands (`!cmd`).')
+    has_ca('core/mcp-servers.ts', 'mcp__')
     has_ca('extensions/mcp/index.ts', 'registerMcpServer', 'tool_call`/`tool_result` hooks')
-    ex = re.search(r'export type McpExposure = (.*?);', _ca('core/mcp-servers.ts')).group(1)
+    ex = re.search(r'export const MCP_EXPOSURES = \[(.*?)\]', _ca('core/mcp-servers.ts')).group(1)
     EXP = re.findall(r'"(\w+)"', ex); assert EXP == ['codemode', 'deferred', 'direct', 'hidden'], EXP
-    mx = int(re.search(r'MAX_TOOL_NAME_LENGTH = (\d+)', _ca('extensions/mcp/tools.ts')).group(1))
+    mx = int(re.search(r'MAX_TOOL_NAME_LENGTH = (\d+)', _src('naming.ts')).group(1))
     n = total_loc(CAM + 'extensions/mcp')
     f = Fig('mcp_pi', 1120, 640, ('pi 怎样使用 pi-mcp：coding-agent 的内置 MCP 扩展', 'How pi uses pi-mcp: coding-agent\'s built-in MCP extension'))
     E = f.edge

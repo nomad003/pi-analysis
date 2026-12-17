@@ -6,8 +6,8 @@ SLIDES = [
       sub=('运行模式 → AgentSession → Agent 循环 → pi-ai 事件流。产品逻辑全部以钩子形式注入通用循环。', 'Run mode → AgentSession → agent loop → pi-ai event stream. All product logic is injected into a generic loop as hooks.')),
  dict(kind='numbers', kicker=('规模', 'By the numbers'), title=('一个中等体量、测试充分的 monorepo', 'A mid-sized, well-tested monorepo')),
  dict(kind='wide', layer='coding', diagram='packages', kicker=('01 · 包', '01 · Packages'),
-      title=('14 个包，运行时栈只有四层深', '14 packages, a runtime stack four deep'),
-      note=('`pi-ai` 只依赖 `pi-telemetry`；`pi-tui`、`pi-mcp`、`pi-codemode`、`chord` 零内部依赖。', '`pi-ai` depends only on `pi-telemetry`; `pi-tui`, `pi-mcp`, `pi-codemode` and `chord` have no internal deps.')),
+      title=('12 个包，CLI 不经过 durable', '12 packages; the CLI does not go through durable'),
+      note=('`pi-coding-agent` 依赖 agent-core、pi-ai、tui、mcp、codemode、schema。`apps/p4` 才依赖 chord 与 pi-durable。', '`pi-coding-agent` depends on agent-core, pi-ai, tui, mcp, codemode and schema. `apps/p4` is what depends on chord and pi-durable.')),
  dict(kind='side', layer='coding', diagram='layers', kicker=('02 · 分层', '02 · Layers'),
       title=('请求自上而下穿过四层', 'A request flows down four layers'),
       points=[('模式层只和 `AgentSessionRuntime` 对话', 'Modes only talk to `AgentSessionRuntime`'),
@@ -61,7 +61,7 @@ SLIDES = [
       title=('四种模式，一个运行时', 'Four modes, one runtime'),
       note=('RPC 模式：33 种 JSONL 命令，扩展 UI 请求以 `extension_ui_request` 代理给宿主。', 'RPC mode: 33 JSONL command types; extension UI requests are proxied as `extension_ui_request`.')),
  dict(kind='wide', layer='ai', diagram='providers_compact', kicker=('11 · Provider', '11 · Providers'),
-      title=('42 个 provider，10 种对话 API', '42 providers, 10 chat APIs'),
+      title=('44 个 provider 模块，11 种对话 API', '44 provider modules, 11 chat APIs'),
       note=('API 模块经 `lazyApi()` 在首次调用时才 import；失败编码为 `error` 事件，从不抛出。', 'API modules are imported on first use via `lazyApi()`; failures become `error` events, never throws.')),
  dict(kind='wide', layer='tui', diagram='tui', kicker=('12 · TUI', '12 · TUI'),
       title=('只重写变化的行', 'Rewrite only what changed'),
@@ -154,7 +154,7 @@ def render_slides(T, md, FACTS, STATS, SRC_LOC, TEST_LOC, SHORT, SHA, GH, COMMIT
               (('通用循环 + 钩子', 'Generic loop + hooks'), ('`pi-agent-core` 不知道“编码”；压缩、权限、工具清单全部通过 `AgentLoopConfig` 注入。', '`pi-agent-core` knows nothing about coding; compaction, permissions and tool loadout arrive through `AgentLoopConfig`.'), 'agent'),
               (('失败即数据', 'Failures are data'), ('流错误是 `error` 事件，工具错误是 `isError` 结果——循环从不需要 try/catch 逃逸。', 'Stream errors are `error` events and tool errors are `isError` results — the loop never unwinds.'), 'ai'),
               (('追加式会话树', 'Append-only session tree'), ('分支、压缩、上下文编辑都是新条目，历史永不改写。', 'Branches, compactions and context edits are all new entries; history is never rewritten.'), 'coding'),
-              (('Provider ≠ API', 'Provider ≠ API'), ('42 个 provider 复用 10 种对话 API（`KnownApi`），并且按需懒加载。', '42 providers reuse 10 chat APIs (`KnownApi`), loaded lazily.'), 'ai'),
+              (('Provider ≠ API', 'Provider ≠ API'), ('44 个 provider 工厂复用 11 种对话 API（`KnownApi`），并且按需懒加载。', '44 provider factories reuse 11 chat APIs (`KnownApi`), loaded lazily.'), 'ai'),
               (('一切皆可扩展', 'Everything is extensible'), (f"{FACTS['ext_events']} 种事件 + `register*` API，用 jiti 直接加载 TypeScript。", f"{FACTS['ext_events']} events plus the `register*` API, TypeScript loaded directly with jiti."), 'ext'),
             ]
             inner = kick(s, 'coding') + f'<h2>{T(s["title"])}</h2><div class="closing">' + ''.join(
