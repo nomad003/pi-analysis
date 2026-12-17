@@ -1,0 +1,135 @@
+<svg class="pd" id="pd-ca_startup" viewBox="0 0 1120 560" width="1120" height="560" role="img" aria-label="pi startup (cli.ts → main.ts)" xmlns="http://www.w3.org/2000/svg"><style>
+svg.pd{
+  --font:"Inter","Pi CJK","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,"Pi CJK",monospace;
+  --bg:#ffffff;--bg-2:#f7f8fa;--surface:#ffffff;--surface-2:#f9fafb;--border:#e7e9ee;--border-2:#d9dde4;
+  --text:#0b0d12;--text-2:#475061;--text-3:#8a93a3;--accent:#6b4cf6;--accent-2:#8b5cf6;--accent-soft:#f1edff;
+  --code-bg:#f3f4f7;--code-text:#3b2a8a;--shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px -12px rgba(16,24,40,.12);
+  --modes:#f59e0b;--coding:#8b5cf6;--ext:#14b8a6;--agent:#3b82f6;--ai:#10b981;--tui:#ec4899;--infra:#a3adbb;--err:#ef4444;
+  --modes-bg:#fff6e5;--coding-bg:#f2edff;--ext-bg:#e5f8f5;--agent-bg:#e8f0ff;--ai-bg:#e6f7ef;--tui-bg:#fdebf4;--infra-bg:#f3f5f8;
+  --modes-fg:#7a3e06;--coding-fg:#3b1a7a;--ext-fg:#0f4c45;--agent-fg:#1e3a8a;--ai-fg:#064e3b;--tui-fg:#831843;--infra-fg:#334155;
+  color-scheme:light;
+--dg-grid:#e3e7ee;--dg-card:#fbfcfe;--dg-card-top:#ffffff;--dg-card-stroke:#dde2ea;--dg-edge:#97a1b2;--dg-edge-2:#c3cad6;
+  --dg-shadow:rgba(15,23,42,.10);--dg-shadow2:rgba(15,23,42,.07);--dg-step-text:#ffffff;--dg-label:#ffffff;--dg-band:#f6f7f9;--dg-fx:rgba(255,255,255,.95);--accent-c:#6b4cf6--font:"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--mono:ui-monospace,"JetBrains Mono",monospace;}
+svg.pd text.en{display:none!important}
+/* Hand-drawn SVG diagram system: one palette (layer tokens from base.css), light + dark via CSS variables */
+
+:root[data-theme=dark]{--dg-grid:#1b1f29;--dg-card:#131720;--dg-card-top:#181d28;--dg-card-stroke:#2a3141;--dg-edge:#5f6a7e;--dg-edge-2:#3a4252;
+  --dg-shadow:rgba(0,0,0,.55);--dg-shadow2:rgba(0,0,0,.35);--dg-step-text:#0b0d12;--dg-label:#0f1218;--dg-band:#10131a;--dg-fx:rgba(255,255,255,.75);--accent-c:#a78bfa}
+.dg{line-height:1}
+.dg svg.pd{display:block;margin:0 auto;height:auto;max-width:100%}
+.pd{font-family:var(--font);user-select:none;-webkit-user-select:none}
+.pd text{fill:var(--text)}
+.pd .mono{font-family:var(--mono);font-feature-settings:normal}
+.pd .c-modes{--c:var(--modes);--cb:var(--modes-bg);--cf:var(--modes-fg)}
+.pd .c-coding{--c:var(--coding);--cb:var(--coding-bg);--cf:var(--coding-fg)}
+.pd .c-ext{--c:var(--ext);--cb:var(--ext-bg);--cf:var(--ext-fg)}
+.pd .c-agent{--c:var(--agent);--cb:var(--agent-bg);--cf:var(--agent-fg)}
+.pd .c-ai{--c:var(--ai);--cb:var(--ai-bg);--cf:var(--ai-fg)}
+.pd .c-tui{--c:var(--tui);--cb:var(--tui-bg);--cf:var(--tui-fg)}
+.pd .c-infra{--c:#8b95a7;--cb:var(--infra-bg);--cf:var(--infra-fg)}
+:root[data-theme=dark] .pd .c-infra{--c:#7d889c}
+.pd .c-err{--c:var(--err);--cb:color-mix(in srgb,var(--err) 10%,var(--surface));--cf:var(--err)}
+.pd .c-accent{--c:var(--accent-c);--cb:var(--accent-soft);--cf:var(--accent)}
+.pd .c-term{--c:var(--text);--cb:var(--text);--cf:var(--bg)}
+/* containers */
+.pd .grp-bg{fill:color-mix(in srgb,var(--c) 5.5%,var(--surface));stroke:color-mix(in srgb,var(--c) 34%,transparent);stroke-width:1}
+.pd .grp.dash .grp-bg{stroke-dasharray:5 4;fill:color-mix(in srgb,var(--c) 3%,var(--surface))}
+.pd .grp .tile{fill:color-mix(in srgb,var(--c) 16%,transparent)}
+.pd .grp-t{fill:var(--cf)}
+.pd .grp-s{fill:var(--text-3)}
+.pd .band{fill:var(--dg-band);stroke:var(--border);stroke-dasharray:3 4}
+.pd .band-s{fill:color-mix(in srgb,var(--c) 6%,transparent);stroke:none}
+/* nodes */
+.pd .card{fill:url(#pd-card);stroke:var(--dg-card-stroke);stroke-width:1}
+.pd .nd.strong .card{stroke:color-mix(in srgb,var(--c) 60%,var(--dg-card-stroke));stroke-width:1.25}
+.pd .nd .topbar{fill:var(--c)}
+.pd .nd .tile{fill:color-mix(in srgb,var(--c) 15%,transparent)}
+.pd .ico{fill:none;stroke:var(--c);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pd .n-t{fill:var(--text)}
+.pd .n-s{fill:var(--text-2)}
+.pd .nd .tag{fill:color-mix(in srgb,var(--c) 14%,transparent)}
+.pd .tag-t{fill:var(--cf)}
+.pd .k-tint .card{fill:color-mix(in srgb,var(--c) 9%,var(--surface));stroke:color-mix(in srgb,var(--c) 45%,transparent)}
+.pd .k-term .card{fill:var(--c);stroke:none}
+.pd .k-term .n-t,.pd .k-term .n-s{fill:var(--bg)}
+.pd .k-term .tile{fill:color-mix(in srgb,var(--bg) 18%,transparent)}
+.pd .k-term .ico{stroke:var(--bg)}
+.pd .k-pill .card{fill:color-mix(in srgb,var(--c) 10%,var(--surface));stroke:color-mix(in srgb,var(--c) 50%,transparent)}
+.pd .k-pill .n-t{fill:var(--cf)}
+.pd .k-dec .card{fill:var(--surface);stroke:color-mix(in srgb,var(--c) 55%,var(--dg-card-stroke));stroke-dasharray:4 3}
+.pd .decg{fill:color-mix(in srgb,var(--c) 22%,transparent);stroke:var(--c);stroke-width:1.3}
+.pd .k-err .card{fill:color-mix(in srgb,var(--err) 7%,var(--surface));stroke:color-mix(in srgb,var(--err) 55%,transparent)}
+.pd .k-err .n-t{fill:color-mix(in srgb,var(--err) 80%,var(--text))}
+.pd .k-ghost .card{fill:transparent;stroke:var(--dg-card-stroke);stroke-dasharray:4 3;filter:none}
+.pd .k-ghost .n-t{fill:var(--text-3)}
+.pd .k-ghost .n-s{fill:var(--text-3)}
+/* chips */
+.pd .chipg rect{fill:color-mix(in srgb,var(--c) 10%,var(--surface));stroke:color-mix(in srgb,var(--c) 32%,transparent)}
+.pd .chipg .chip-t{fill:var(--cf)}
+.pd .chipg .dot{fill:var(--c)}
+.pd .chipg.plain rect{fill:var(--surface);stroke:var(--dg-card-stroke)}
+.pd .chipg.plain .chip-t{fill:var(--text-2)}
+.pd .chipg.solid rect{fill:var(--c);stroke:none}
+.pd .chipg.solid .chip-t{fill:var(--dg-step-text)}
+/* edges */
+.pd .ed .ln{fill:none;stroke:var(--dg-edge);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pd .ed .ah{fill:var(--dg-edge);stroke:var(--dg-edge);stroke-width:.8;stroke-linejoin:round}
+.pd .ed.k-main .ln,.pd .ed[class*=" c-"] .ln{stroke:var(--c)}
+.pd .ed.k-main .ln{stroke-width:2}
+.pd .ed.k-main .ah,.pd .ed[class*=" c-"] .ah{fill:var(--c);stroke:var(--c)}
+.pd .ed.k-event .ln,.pd .ed.k-dev .ln{stroke-dasharray:5 4}
+.pd .ed.k-ref .ln{stroke-dasharray:1.5 4;stroke-width:1.6}
+.pd .ed.k-err .ln{stroke:var(--err);stroke-dasharray:5 4}
+.pd .ed.k-err .ah{fill:var(--err);stroke:var(--err)}
+.pd .ed.k-faint .ln{stroke:var(--dg-edge-2)}
+.pd .ed.k-faint .ah{fill:var(--dg-edge-2);stroke:var(--dg-edge-2)}
+.pd .ed .fx{fill:none;stroke:var(--dg-fx);stroke-width:1.2;stroke-dasharray:2 14;stroke-linecap:round;animation:pd-flow 1.6s linear infinite;opacity:.9}
+@keyframes pd-flow{to{stroke-dashoffset:-32}}
+.pd .el rect{fill:var(--dg-label);stroke:var(--dg-card-stroke)}
+.pd .el .el-t{fill:var(--text-2)}
+.pd .el[class*=" c-"] rect{fill:color-mix(in srgb,var(--c) 8%,var(--dg-label));stroke:color-mix(in srgb,var(--c) 40%,transparent)}
+.pd .el[class*=" c-"] .el-t{fill:var(--cf)}
+.pd .el.err rect{fill:color-mix(in srgb,var(--err) 7%,var(--dg-label));stroke:color-mix(in srgb,var(--err) 45%,transparent)}
+.pd .el.err .el-t{fill:color-mix(in srgb,var(--err) 85%,var(--text))}
+.pd .ed .mk{stroke:var(--dg-edge);stroke-width:1.3;stroke-linejoin:round}
+.pd .ed .mk.diamond{fill:var(--dg-edge)}
+.pd .ed .mk.odiamond,.pd .ed .mk.tri{fill:var(--surface)}
+.pd .ed[class*=" c-"] .mk{stroke:var(--c)}
+.pd .ed[class*=" c-"] .mk.diamond{fill:var(--c)}
+.pd .stp circle{fill:var(--c);stroke:var(--surface);stroke-width:2}
+.pd .stp text{fill:var(--dg-step-text);font-family:var(--font)}
+.pd .faint{fill:var(--text-3)}
+.pd .muted{fill:var(--text-2)}
+.pd .strongt{fill:var(--text)}
+.pd .cf{fill:var(--cf)}
+.pd .lg-t{fill:var(--text-2)}
+.pd .lg-sw{fill:color-mix(in srgb,var(--c) 18%,var(--surface));stroke:var(--c)}
+.pd .rule{stroke:var(--border);stroke-width:1}
+.pd .rule-d{stroke:var(--border-2);stroke-width:1;stroke-dasharray:3 4}
+.pd .life{stroke:var(--dg-edge-2);stroke-width:1.2;stroke-dasharray:3 4}
+.pd .act{fill:color-mix(in srgb,var(--c) 22%,var(--surface));stroke:color-mix(in srgb,var(--c) 70%,transparent);stroke-width:1}
+.pd .fillc{fill:var(--c)}
+.pd .fillcb{fill:color-mix(in srgb,var(--c) 14%,var(--surface));stroke:color-mix(in srgb,var(--c) 45%,transparent)}
+.pd .codebg{fill:var(--code-bg);stroke:var(--border)}
+.pd .hl-row{fill:color-mix(in srgb,var(--accent-c) 9%,transparent)}
+/* hover focus */
+.pd .nd,.pd .ed,.pd .el,.pd .chipg{transition:opacity .18s ease}
+.pd .nd{cursor:default}
+.pd.focus .nd:not(.on),.pd.focus .ed:not(.on){opacity:.18}
+.pd.focus .nd.on .card{stroke:var(--c);stroke-width:1.6}
+.pd.focus .ed.on .ln{stroke-width:2.2}
+@media (prefers-reduced-motion:reduce){.pd .ed .fx{display:none}}
+
+.pd .uml-h{fill:var(--cb)}
+.pd .k-uml .card{fill:var(--dg-card)}
+</style><defs>
+<pattern id="pd-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" style="fill:var(--dg-grid)"/></pattern>
+<linearGradient id="pd-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--dg-card-top)"/><stop offset="1" style="stop-color:var(--dg-card)"/></linearGradient>
+<filter id="pd-sh" x="-8%" y="-12%" width="116%" height="150%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="0.6" result="b1"/><feOffset in="b1" dy="0.6" result="o1"/>
+<feFlood style="flood-color:var(--dg-shadow)" result="c1"/><feComposite in="c1" in2="o1" operator="in" result="s1"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b2"/><feOffset in="b2" dy="4" result="o2"/>
+<feFlood style="flood-color:var(--dg-shadow2)" result="c2"/><feComposite in="c2" in2="o2" operator="in" result="s2"/>
+<feMerge><feMergeNode in="s2"/><feMergeNode in="s1"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs><rect x="0" y="0" width="1120" height="560" fill="var(--bg)"/><title>pi startup (cli.ts → main.ts)</title><rect class="pd-grid" x="0" y="0" width="1120" height="560" fill="url(#pd-dots)"/><g class="ed k-main c-accent " data-a="s1" data-b="s2"><path class="ln" d="M224.0 106.0L236.0 106.0"/><path class="ah" d="M242.0 106.0L234.0 110.2Q236.0 106.0 234.0 101.8Z"/></g><g class="ed k-main c-accent " data-a="s2" data-b="s3"><path class="ln" d="M442.0 106.0L454.0 106.0"/><path class="ah" d="M460.0 106.0L452.0 110.2Q454.0 106.0 452.0 101.8Z"/></g><g class="ed k-main c-accent " data-a="s3" data-b="s4"><path class="ln" d="M660.0 106.0L672.0 106.0"/><path class="ah" d="M678.0 106.0L670.0 110.2Q672.0 106.0 670.0 101.8Z"/></g><g class="ed k-main c-accent " data-a="s4" data-b="s5"><path class="ln" d="M878.0 106.0L890.0 106.0"/><path class="ah" d="M896.0 106.0L888.0 110.2Q890.0 106.0 888.0 101.8Z"/></g><g class="ed k-main c-accent " data-a="s6" data-b="s7"><path class="ln" d="M896.0 256.0L884.0 256.0"/><path class="ah" d="M878.0 256.0L886.0 251.8Q884.0 256.0 886.0 260.2Z"/></g><g class="ed k-main c-accent " data-a="s7" data-b="s8"><path class="ln" d="M678.0 256.0L666.0 256.0"/><path class="ah" d="M660.0 256.0L668.0 251.8Q666.0 256.0 668.0 260.2Z"/></g><g class="ed k-main c-accent " data-a="s8" data-b="s9"><path class="ln" d="M460.0 256.0L448.0 256.0"/><path class="ah" d="M442.0 256.0L450.0 251.8Q448.0 256.0 450.0 260.2Z"/></g><g class="ed k-main c-accent " data-a="s9" data-b="s10"><path class="ln" d="M242.0 256.0L230.0 256.0"/><path class="ah" d="M224.0 256.0L232.0 251.8Q230.0 256.0 232.0 260.2Z"/></g><g class="ed k-main c-accent " data-a="s11" data-b="s12"><path class="ln" d="M224.0 406.0L236.0 406.0"/><path class="ah" d="M242.0 406.0L234.0 410.2Q236.0 406.0 234.0 401.8Z"/></g><g class="ed k-main c-accent " data-a="s12" data-b="s13"><path class="ln" d="M442.0 406.0L454.0 406.0"/><path class="ah" d="M460.0 406.0L452.0 410.2Q454.0 406.0 452.0 401.8Z"/></g><g class="ed k-main c-accent " data-a="s13" data-b="s14"><path class="ln" d="M660.0 406.0L672.0 406.0"/><path class="ah" d="M678.0 406.0L670.0 410.2Q672.0 406.0 670.0 401.8Z"/></g><g class="ed k-main c-accent " data-a="s5" data-b="s6"><path class="ln" d="M996.0 148.0L996.0 208.0"/><path class="ah" d="M996.0 214.0L991.8 206.0Q996.0 208.0 1000.2 206.0Z"/></g><g class="ed k-main c-accent " data-a="s10" data-b="s11"><path class="ln" d="M124.0 298.0L124.0 358.0"/><path class="ah" d="M124.0 364.0L119.8 356.0Q124.0 358.0 128.2 356.0Z"/></g><g class="ed k-main c-accent " data-a="s14" data-b="mr"><path class="ln" d="M878.0 406.0L899.0 406.0Q904.0 406.0 904.0 401.0L904.0 382.0Q904.0 377.0 909.0 377.0L914.0 377.0"/><path class="ah" d="M920.0 377.0L912.0 381.2Q914.0 377.0 912.0 372.8Z"/></g><g class="ed k-main c-accent " data-a="s14" data-b="mp"><path class="ln" d="M904.0 406.0L904.0 432.0Q904.0 437.0 909.0 437.0L914.0 437.0"/><path class="ah" d="M920.0 437.0L912.0 441.2Q914.0 437.0 912.0 432.8Z"/></g><g class="ed k-main c-accent " data-a="s14" data-b="mi"><path class="ln" d="M904.0 407.0L914.0 407.0"/><path class="ah" d="M920.0 407.0L912.0 411.2Q914.0 407.0 912.0 402.8Z"/></g><g class="nd c-modes k-card" data-id="s1"><rect class="card" x="24" y="64" width="200" height="84" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="36.0" y="96.4" font-size="12.5" font-weight="620">setupCli()</text><text class="zh n-s" x="36.0" y="112.9" font-size="9.8" font-weight="450">进程标题 · 环境变量</text><text class="en n-s" x="36.0" y="112.9" font-size="9.8" font-weight="450">process title · env flags</text><text class="n-s" x="36.0" y="125.8" font-size="9.8" font-weight="450">configureHttpDispatcher()</text></g><g class="nd c-coding k-card strong" data-id="s2"><rect class="card" x="242" y="64" width="200" height="84" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="254.0" y="96.4" font-size="12.5" font-weight="620">main(args)</text><text class="zh n-s" x="254.0" y="112.9" font-size="9.8" font-weight="450">内置扩展 + 自定义工厂</text><text class="en n-s" x="254.0" y="112.9" font-size="9.8" font-weight="450">built-in + custom factories</text><text class="n-s" x="254.0" y="125.8" font-size="9.8" font-weight="450">--offline → PI_OFFLINE</text></g><g class="nd c-infra k-card" data-id="s3"><rect class="card" x="460" y="64" width="200" height="84" rx="10" filter="url(#pd-sh)"/><text class="zh n-t" x="472.0" y="96.4" font-size="12.5" font-weight="620">一次性命令</text><text class="en n-t" x="472.0" y="96.4" font-size="12.5" font-weight="620">one-shot commands</text><text class="n-s" x="472.0" y="112.9" font-size="9.8" font-weight="450">auth · package · config · mcp</text><text class="zh n-s" x="472.0" y="125.8" font-size="9.8" font-weight="450">处理后直接退出</text><text class="en n-s" x="472.0" y="125.8" font-size="9.8" font-weight="450">handled → exit</text></g><g class="nd c-coding k-card" data-id="s4"><rect class="card" x="678" y="64" width="200" height="84" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="690.0" y="96.4" font-size="12.5" font-weight="620">parseArgs(args)</text><text class="zh n-s" x="690.0" y="112.9" font-size="9.8" font-weight="450">诊断错误 → exit 1</text><text class="en n-s" x="690.0" y="112.9" font-size="9.8" font-weight="450">diagnostics → exit 1</text><text class="zh n-s" x="690.0" y="125.8" font-size="9.8" font-weight="450">--version · --export → 退出</text><text class="en n-s" x="690.0" y="125.8" font-size="9.8" font-weight="450">--version · --export → exit</text></g><g class="nd c-modes k-card" data-id="s5"><rect class="card" x="896" y="64" width="200" height="84" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="908.0" y="96.4" font-size="12.5" font-weight="620">resolveAppMode()</text><text class="n-s" x="908.0" y="112.9" font-size="9.8" font-weight="450">rpc · json · print · interactive</text><text class="zh n-s" x="908.0" y="125.8" font-size="9.8" font-weight="450">非交互 → 接管 stdout</text><text class="en n-s" x="908.0" y="125.8" font-size="9.8" font-weight="450">non-TTY → takeOverStdout()</text></g><g class="nd c-infra k-card" data-id="s6"><rect class="card" x="896" y="214" width="200" height="84" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="908.0" y="246.4" font-size="12.5" font-weight="620">runMigrations(cwd)</text><text class="zh n-s" x="908.0" y="262.9" font-size="9.8" font-weight="450">auth · 会话 · 工具 · 键位</text><text class="en n-s" x="908.0" y="262.9" font-size="9.8" font-weight="450">auth · sessions · tools · keys</text><text class="zh n-s" x="908.0" y="275.8" font-size="9.8" font-weight="450">弃用警告（交互模式显示）</text><text class="en n-s" x="908.0" y="275.8" font-size="9.8" font-weight="450">deprecation warnings</text></g><g class="nd c-coding k-card" data-id="s7"><rect class="card" x="678" y="214" width="200" height="84" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="690.0" y="246.4" font-size="12.5" font-weight="620">SettingsManager</text><text class="zh n-s" x="690.0" y="262.9" font-size="9.8" font-weight="450">全局 + 项目设置</text><text class="en n-s" x="690.0" y="262.9" font-size="9.8" font-weight="450">global + project settings</text><text class="zh n-s" x="690.0" y="275.8" font-size="9.8" font-weight="450">首次运行设置（仅 TTY）</text><text class="en n-s" x="690.0" y="275.8" font-size="9.8" font-weight="450">first-time setup (TTY)</text></g><g class="nd c-coding k-card" data-id="s8"><rect class="card" x="460" y="214" width="200" height="84" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="472.0" y="246.4" font-size="12.5" font-weight="620">createSessionManager()</text><text class="n-s" x="472.0" y="262.9" font-size="9.8" font-weight="450">--session · --resume · --fork</text><text class="zh n-s" x="472.0" y="275.8" font-size="9.8" font-weight="450">--no-session → 内存</text><text class="en n-s" x="472.0" y="275.8" font-size="9.8" font-weight="450">--no-session → in memory</text></g><g class="nd c-err k-card" data-id="s9"><rect class="card" x="242" y="214" width="200" height="84" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="254.0" y="246.4" font-size="12.5" font-weight="620">ProjectTrustStore</text><text class="zh n-s" x="254.0" y="262.9" font-size="9.8" font-weight="450">按 cwd 记录项目信任</text><text class="en n-s" x="254.0" y="262.9" font-size="9.8" font-weight="450">project trust per cwd</text><text class="zh n-s" x="254.0" y="275.8" font-size="9.8" font-weight="450">决定是否加载 .pi/ 资源</text><text class="en n-s" x="254.0" y="275.8" font-size="9.8" font-weight="450">gates project .pi/ resources</text></g><g class="nd c-coding k-card strong" data-id="s10"><rect class="card" x="24" y="214" width="200" height="84" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="36.0" y="246.0" font-size="9.8" font-weight="620">createAgentSessionRuntime()</text><text class="zh n-s" x="36.0" y="258.9" font-size="9.8" font-weight="450">传入 createRuntime 工厂</text><text class="en n-s" x="36.0" y="258.9" font-size="9.8" font-weight="450">takes a createRuntime factory</text><text class="zh n-s" x="36.0" y="271.9" font-size="9.8" font-weight="450">之后的会话替换也用它</text><text class="en n-s" x="36.0" y="271.9" font-size="9.8" font-weight="450">reused for every replacement</text></g><g class="nd c-coding k-card" data-id="s11"><rect class="card" x="24" y="364" width="200" height="84" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="36.0" y="396.0" font-size="9.8" font-weight="620">createAgentSessionServices()</text><text class="n-s" x="36.0" y="408.9" font-size="9.8" font-weight="450">ModelRuntime · ResourceLoader</text><text class="zh n-s" x="36.0" y="421.9" font-size="9.8" font-weight="450">扩展注册的 provider 入表</text><text class="en n-s" x="36.0" y="421.9" font-size="9.8" font-weight="450">extension providers registered</text></g><g class="nd c-coding k-card strong" data-id="s12"><rect class="card" x="242" y="364" width="200" height="84" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="254.0" y="396.4" font-size="12.5" font-weight="620">createAgentSession()</text><text class="zh n-s" x="254.0" y="412.9" font-size="9.8" font-weight="450">经 …FromServices() 进入 sdk.ts</text><text class="en n-s" x="254.0" y="412.9" font-size="9.8" font-weight="450">sdk.ts, via …FromServices()</text><text class="zh n-s" x="254.0" y="425.8" font-size="9.8" font-weight="450">模型 · thinking · 工具</text><text class="en n-s" x="254.0" y="425.8" font-size="9.8" font-weight="450">model · thinking · tools</text></g><g class="nd c-coding k-card" data-id="s13"><rect class="card" x="460" y="364" width="200" height="84" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="472.0" y="396.4" font-size="12.5" font-weight="620">prepareInitialMessage()</text><text class="zh n-s" x="472.0" y="412.9" font-size="9.8" font-weight="450">管道 stdin + @文件参数</text><text class="en n-s" x="472.0" y="412.9" font-size="9.8" font-weight="450">piped stdin + @file args</text><text class="zh n-s" x="472.0" y="425.8" font-size="9.8" font-weight="450">图片自动缩放</text><text class="en n-s" x="472.0" y="425.8" font-size="9.8" font-weight="450">images auto-resized</text></g><g class="nd c-err k-card" data-id="s14"><rect class="card" x="678" y="364" width="200" height="84" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="690.0" y="396.2" font-size="11" font-weight="620">initTheme() · diagnostics</text><text class="zh n-s" x="690.0" y="410.7" font-size="9.8" font-weight="450">运行时错误 → exit 1</text><text class="en n-s" x="690.0" y="410.7" font-size="9.8" font-weight="450">runtime errors → exit 1</text><text class="zh n-s" x="690.0" y="423.6" font-size="9.8" font-weight="450">非交互且无模型 → exit 1</text><text class="en n-s" x="690.0" y="423.6" font-size="9.8" font-weight="450">no model (non-TTY) → exit 1</text></g><g class="nd c-modes k-pill" data-id="mr"><rect class="card" x="920" y="364" width="176" height="26" rx="13.0" filter="url(#pd-sh)"/><text class="n-t mono" x="1008.0" y="380.1" font-size="10.5" font-weight="620" text-anchor="middle">runRpcMode(runtime)</text></g><g class="nd c-tui k-pill" data-id="mi"><rect class="card" x="920" y="394" width="176" height="26" rx="13.0" filter="url(#pd-sh)"/><text class="n-t mono" x="1008.0" y="410.1" font-size="10.5" font-weight="620" text-anchor="middle">InteractiveMode.run()</text></g><g class="nd c-modes k-pill" data-id="mp"><rect class="card" x="920" y="424" width="176" height="26" rx="13.0" filter="url(#pd-sh)"/><text class="n-t mono" x="1008.0" y="440.1" font-size="10.5" font-weight="620" text-anchor="middle">runPrintMode(runtime)</text></g><g class="el c-accent "><rect x="74.3" y="321.8" width="99.5" height="18.5" rx="9.2"/><text class="el-t mono" x="124.0" y="334.4" font-size="9.5" font-weight="500" text-anchor="middle">createRuntime()</text></g><text class="zh faint" x="896.0" y="356.0" font-size="10" font-weight="700" letter-spacing=".06em">按模式分派</text><text class="en faint" x="896.0" y="356.0" font-size="10" font-weight="700" letter-spacing=".06em">DISPATCH BY MODE</text><text class="zh faint" x="1096.0" y="494.0" font-size="10.5" font-weight="450" text-anchor="end">rpc 模式不读管道 stdin（stdin 用于 JSONL 命令）；--help / --list-models 在运行时创建后退出</text><text class="en faint" x="1096.0" y="494.0" font-size="10.5" font-weight="450" text-anchor="end">rpc mode never reads piped stdin (stdin carries JSONL commands); --help / --list-models exit after the runtime exists</text><g class="stp c-accent"><circle cx="26.0" cy="66.0" r="9"/><text x="26.0" y="69.6" text-anchor="middle" font-size="10.5" font-weight="700">1</text></g><g class="stp c-accent"><circle cx="244.0" cy="66.0" r="9"/><text x="244.0" y="69.6" text-anchor="middle" font-size="10.5" font-weight="700">2</text></g><g class="stp c-accent"><circle cx="462.0" cy="66.0" r="9"/><text x="462.0" y="69.6" text-anchor="middle" font-size="10.5" font-weight="700">3</text></g><g class="stp c-accent"><circle cx="680.0" cy="66.0" r="9"/><text x="680.0" y="69.6" text-anchor="middle" font-size="10.5" font-weight="700">4</text></g><g class="stp c-accent"><circle cx="898.0" cy="66.0" r="9"/><text x="898.0" y="69.6" text-anchor="middle" font-size="10.5" font-weight="700">5</text></g><g class="stp c-accent"><circle cx="898.0" cy="216.0" r="9"/><text x="898.0" y="219.6" text-anchor="middle" font-size="10.5" font-weight="700">6</text></g><g class="stp c-accent"><circle cx="680.0" cy="216.0" r="9"/><text x="680.0" y="219.6" text-anchor="middle" font-size="10.5" font-weight="700">7</text></g><g class="stp c-accent"><circle cx="462.0" cy="216.0" r="9"/><text x="462.0" y="219.6" text-anchor="middle" font-size="10.5" font-weight="700">8</text></g><g class="stp c-accent"><circle cx="244.0" cy="216.0" r="9"/><text x="244.0" y="219.6" text-anchor="middle" font-size="10.5" font-weight="700">9</text></g><g class="stp c-accent"><circle cx="26.0" cy="216.0" r="9"/><text x="26.0" y="219.6" text-anchor="middle" font-size="10.5" font-weight="700">10</text></g><g class="stp c-accent"><circle cx="26.0" cy="366.0" r="9"/><text x="26.0" y="369.6" text-anchor="middle" font-size="10.5" font-weight="700">11</text></g><g class="stp c-accent"><circle cx="244.0" cy="366.0" r="9"/><text x="244.0" y="369.6" text-anchor="middle" font-size="10.5" font-weight="700">12</text></g><g class="stp c-accent"><circle cx="462.0" cy="366.0" r="9"/><text x="462.0" y="369.6" text-anchor="middle" font-size="10.5" font-weight="700">13</text></g><g class="stp c-accent"><circle cx="680.0" cy="366.0" r="9"/><text x="680.0" y="369.6" text-anchor="middle" font-size="10.5" font-weight="700">14</text></g><g class="lg"><g class="ed k-main c-accent"><path class="ln" d="M24.0 532h22"/><path class="ah" d="M52.0 532l-8 -4.2q2 4.2 0 8.4z"/></g><text class="zh lg-t" x="60.0" y="536.0" font-size="11" font-weight="500">启动顺序</text><text class="en lg-t" x="60.0" y="536.0" font-size="11" font-weight="500">startup order</text><g class="stp c-accent"><circle cx="158.7" cy="532" r="7.5"/><text x="158.7" y="535.3" text-anchor="middle" font-size="9" font-weight="700">1</text></g><text class="zh lg-t" x="172.7" y="536.0" font-size="11" font-weight="500">步骤</text><text class="en lg-t" x="172.7" y="536.0" font-size="11" font-weight="500">step</text><rect class="lg-sw c-coding" x="217.5" y="526" width="14" height="12" rx="3.5"/><text class="lg-t" x="237.5" y="536.0" font-size="11" font-weight="500">core</text><rect class="lg-sw c-modes" x="283.0" y="526" width="14" height="12" rx="3.5"/><text class="lg-t" x="303.0" y="536.0" font-size="11" font-weight="500">modes</text><rect class="lg-sw c-err" x="360.6" y="526" width="14" height="12" rx="3.5"/><text class="zh lg-t" x="380.6" y="536.0" font-size="11" font-weight="500">门控 / 退出</text><text class="en lg-t" x="380.6" y="536.0" font-size="11" font-weight="500">gate / exit</text><rect class="lg-sw c-infra" x="456.6" y="526" width="14" height="12" rx="3.5"/><text class="zh lg-t" x="476.6" y="536.0" font-size="11" font-weight="500">一次性</text><text class="en lg-t" x="476.6" y="536.0" font-size="11" font-weight="500">one-shot</text></g></svg>

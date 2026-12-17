@@ -1,0 +1,135 @@
+<svg class="pd" id="pd-ev_suites" viewBox="0 0 1120 570" width="1120" height="570" role="img" aria-label="What is evaluated: 2 host suites (including a 43-page documentation audit) and 5 documentation-lift suites" xmlns="http://www.w3.org/2000/svg"><style>
+svg.pd{
+  --font:"Inter","Pi CJK","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,"Pi CJK",monospace;
+  --bg:#ffffff;--bg-2:#f7f8fa;--surface:#ffffff;--surface-2:#f9fafb;--border:#e7e9ee;--border-2:#d9dde4;
+  --text:#0b0d12;--text-2:#475061;--text-3:#8a93a3;--accent:#6b4cf6;--accent-2:#8b5cf6;--accent-soft:#f1edff;
+  --code-bg:#f3f4f7;--code-text:#3b2a8a;--shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px -12px rgba(16,24,40,.12);
+  --modes:#f59e0b;--coding:#8b5cf6;--ext:#14b8a6;--agent:#3b82f6;--ai:#10b981;--tui:#ec4899;--infra:#a3adbb;--err:#ef4444;
+  --modes-bg:#fff6e5;--coding-bg:#f2edff;--ext-bg:#e5f8f5;--agent-bg:#e8f0ff;--ai-bg:#e6f7ef;--tui-bg:#fdebf4;--infra-bg:#f3f5f8;
+  --modes-fg:#7a3e06;--coding-fg:#3b1a7a;--ext-fg:#0f4c45;--agent-fg:#1e3a8a;--ai-fg:#064e3b;--tui-fg:#831843;--infra-fg:#334155;
+  color-scheme:light;
+--dg-grid:#e3e7ee;--dg-card:#fbfcfe;--dg-card-top:#ffffff;--dg-card-stroke:#dde2ea;--dg-edge:#97a1b2;--dg-edge-2:#c3cad6;
+  --dg-shadow:rgba(15,23,42,.10);--dg-shadow2:rgba(15,23,42,.07);--dg-step-text:#ffffff;--dg-label:#ffffff;--dg-band:#f6f7f9;--dg-fx:rgba(255,255,255,.95);--accent-c:#6b4cf6--font:"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--mono:ui-monospace,"JetBrains Mono",monospace;}
+svg.pd text.en{display:none!important}
+/* Hand-drawn SVG diagram system: one palette (layer tokens from base.css), light + dark via CSS variables */
+
+:root[data-theme=dark]{--dg-grid:#1b1f29;--dg-card:#131720;--dg-card-top:#181d28;--dg-card-stroke:#2a3141;--dg-edge:#5f6a7e;--dg-edge-2:#3a4252;
+  --dg-shadow:rgba(0,0,0,.55);--dg-shadow2:rgba(0,0,0,.35);--dg-step-text:#0b0d12;--dg-label:#0f1218;--dg-band:#10131a;--dg-fx:rgba(255,255,255,.75);--accent-c:#a78bfa}
+.dg{line-height:1}
+.dg svg.pd{display:block;margin:0 auto;height:auto;max-width:100%}
+.pd{font-family:var(--font);user-select:none;-webkit-user-select:none}
+.pd text{fill:var(--text)}
+.pd .mono{font-family:var(--mono);font-feature-settings:normal}
+.pd .c-modes{--c:var(--modes);--cb:var(--modes-bg);--cf:var(--modes-fg)}
+.pd .c-coding{--c:var(--coding);--cb:var(--coding-bg);--cf:var(--coding-fg)}
+.pd .c-ext{--c:var(--ext);--cb:var(--ext-bg);--cf:var(--ext-fg)}
+.pd .c-agent{--c:var(--agent);--cb:var(--agent-bg);--cf:var(--agent-fg)}
+.pd .c-ai{--c:var(--ai);--cb:var(--ai-bg);--cf:var(--ai-fg)}
+.pd .c-tui{--c:var(--tui);--cb:var(--tui-bg);--cf:var(--tui-fg)}
+.pd .c-infra{--c:#8b95a7;--cb:var(--infra-bg);--cf:var(--infra-fg)}
+:root[data-theme=dark] .pd .c-infra{--c:#7d889c}
+.pd .c-err{--c:var(--err);--cb:color-mix(in srgb,var(--err) 10%,var(--surface));--cf:var(--err)}
+.pd .c-accent{--c:var(--accent-c);--cb:var(--accent-soft);--cf:var(--accent)}
+.pd .c-term{--c:var(--text);--cb:var(--text);--cf:var(--bg)}
+/* containers */
+.pd .grp-bg{fill:color-mix(in srgb,var(--c) 5.5%,var(--surface));stroke:color-mix(in srgb,var(--c) 34%,transparent);stroke-width:1}
+.pd .grp.dash .grp-bg{stroke-dasharray:5 4;fill:color-mix(in srgb,var(--c) 3%,var(--surface))}
+.pd .grp .tile{fill:color-mix(in srgb,var(--c) 16%,transparent)}
+.pd .grp-t{fill:var(--cf)}
+.pd .grp-s{fill:var(--text-3)}
+.pd .band{fill:var(--dg-band);stroke:var(--border);stroke-dasharray:3 4}
+.pd .band-s{fill:color-mix(in srgb,var(--c) 6%,transparent);stroke:none}
+/* nodes */
+.pd .card{fill:url(#pd-card);stroke:var(--dg-card-stroke);stroke-width:1}
+.pd .nd.strong .card{stroke:color-mix(in srgb,var(--c) 60%,var(--dg-card-stroke));stroke-width:1.25}
+.pd .nd .topbar{fill:var(--c)}
+.pd .nd .tile{fill:color-mix(in srgb,var(--c) 15%,transparent)}
+.pd .ico{fill:none;stroke:var(--c);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pd .n-t{fill:var(--text)}
+.pd .n-s{fill:var(--text-2)}
+.pd .nd .tag{fill:color-mix(in srgb,var(--c) 14%,transparent)}
+.pd .tag-t{fill:var(--cf)}
+.pd .k-tint .card{fill:color-mix(in srgb,var(--c) 9%,var(--surface));stroke:color-mix(in srgb,var(--c) 45%,transparent)}
+.pd .k-term .card{fill:var(--c);stroke:none}
+.pd .k-term .n-t,.pd .k-term .n-s{fill:var(--bg)}
+.pd .k-term .tile{fill:color-mix(in srgb,var(--bg) 18%,transparent)}
+.pd .k-term .ico{stroke:var(--bg)}
+.pd .k-pill .card{fill:color-mix(in srgb,var(--c) 10%,var(--surface));stroke:color-mix(in srgb,var(--c) 50%,transparent)}
+.pd .k-pill .n-t{fill:var(--cf)}
+.pd .k-dec .card{fill:var(--surface);stroke:color-mix(in srgb,var(--c) 55%,var(--dg-card-stroke));stroke-dasharray:4 3}
+.pd .decg{fill:color-mix(in srgb,var(--c) 22%,transparent);stroke:var(--c);stroke-width:1.3}
+.pd .k-err .card{fill:color-mix(in srgb,var(--err) 7%,var(--surface));stroke:color-mix(in srgb,var(--err) 55%,transparent)}
+.pd .k-err .n-t{fill:color-mix(in srgb,var(--err) 80%,var(--text))}
+.pd .k-ghost .card{fill:transparent;stroke:var(--dg-card-stroke);stroke-dasharray:4 3;filter:none}
+.pd .k-ghost .n-t{fill:var(--text-3)}
+.pd .k-ghost .n-s{fill:var(--text-3)}
+/* chips */
+.pd .chipg rect{fill:color-mix(in srgb,var(--c) 10%,var(--surface));stroke:color-mix(in srgb,var(--c) 32%,transparent)}
+.pd .chipg .chip-t{fill:var(--cf)}
+.pd .chipg .dot{fill:var(--c)}
+.pd .chipg.plain rect{fill:var(--surface);stroke:var(--dg-card-stroke)}
+.pd .chipg.plain .chip-t{fill:var(--text-2)}
+.pd .chipg.solid rect{fill:var(--c);stroke:none}
+.pd .chipg.solid .chip-t{fill:var(--dg-step-text)}
+/* edges */
+.pd .ed .ln{fill:none;stroke:var(--dg-edge);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pd .ed .ah{fill:var(--dg-edge);stroke:var(--dg-edge);stroke-width:.8;stroke-linejoin:round}
+.pd .ed.k-main .ln,.pd .ed[class*=" c-"] .ln{stroke:var(--c)}
+.pd .ed.k-main .ln{stroke-width:2}
+.pd .ed.k-main .ah,.pd .ed[class*=" c-"] .ah{fill:var(--c);stroke:var(--c)}
+.pd .ed.k-event .ln,.pd .ed.k-dev .ln{stroke-dasharray:5 4}
+.pd .ed.k-ref .ln{stroke-dasharray:1.5 4;stroke-width:1.6}
+.pd .ed.k-err .ln{stroke:var(--err);stroke-dasharray:5 4}
+.pd .ed.k-err .ah{fill:var(--err);stroke:var(--err)}
+.pd .ed.k-faint .ln{stroke:var(--dg-edge-2)}
+.pd .ed.k-faint .ah{fill:var(--dg-edge-2);stroke:var(--dg-edge-2)}
+.pd .ed .fx{fill:none;stroke:var(--dg-fx);stroke-width:1.2;stroke-dasharray:2 14;stroke-linecap:round;animation:pd-flow 1.6s linear infinite;opacity:.9}
+@keyframes pd-flow{to{stroke-dashoffset:-32}}
+.pd .el rect{fill:var(--dg-label);stroke:var(--dg-card-stroke)}
+.pd .el .el-t{fill:var(--text-2)}
+.pd .el[class*=" c-"] rect{fill:color-mix(in srgb,var(--c) 8%,var(--dg-label));stroke:color-mix(in srgb,var(--c) 40%,transparent)}
+.pd .el[class*=" c-"] .el-t{fill:var(--cf)}
+.pd .el.err rect{fill:color-mix(in srgb,var(--err) 7%,var(--dg-label));stroke:color-mix(in srgb,var(--err) 45%,transparent)}
+.pd .el.err .el-t{fill:color-mix(in srgb,var(--err) 85%,var(--text))}
+.pd .ed .mk{stroke:var(--dg-edge);stroke-width:1.3;stroke-linejoin:round}
+.pd .ed .mk.diamond{fill:var(--dg-edge)}
+.pd .ed .mk.odiamond,.pd .ed .mk.tri{fill:var(--surface)}
+.pd .ed[class*=" c-"] .mk{stroke:var(--c)}
+.pd .ed[class*=" c-"] .mk.diamond{fill:var(--c)}
+.pd .stp circle{fill:var(--c);stroke:var(--surface);stroke-width:2}
+.pd .stp text{fill:var(--dg-step-text);font-family:var(--font)}
+.pd .faint{fill:var(--text-3)}
+.pd .muted{fill:var(--text-2)}
+.pd .strongt{fill:var(--text)}
+.pd .cf{fill:var(--cf)}
+.pd .lg-t{fill:var(--text-2)}
+.pd .lg-sw{fill:color-mix(in srgb,var(--c) 18%,var(--surface));stroke:var(--c)}
+.pd .rule{stroke:var(--border);stroke-width:1}
+.pd .rule-d{stroke:var(--border-2);stroke-width:1;stroke-dasharray:3 4}
+.pd .life{stroke:var(--dg-edge-2);stroke-width:1.2;stroke-dasharray:3 4}
+.pd .act{fill:color-mix(in srgb,var(--c) 22%,var(--surface));stroke:color-mix(in srgb,var(--c) 70%,transparent);stroke-width:1}
+.pd .fillc{fill:var(--c)}
+.pd .fillcb{fill:color-mix(in srgb,var(--c) 14%,var(--surface));stroke:color-mix(in srgb,var(--c) 45%,transparent)}
+.pd .codebg{fill:var(--code-bg);stroke:var(--border)}
+.pd .hl-row{fill:color-mix(in srgb,var(--accent-c) 9%,transparent)}
+/* hover focus */
+.pd .nd,.pd .ed,.pd .el,.pd .chipg{transition:opacity .18s ease}
+.pd .nd{cursor:default}
+.pd.focus .nd:not(.on),.pd.focus .ed:not(.on){opacity:.18}
+.pd.focus .nd.on .card{stroke:var(--c);stroke-width:1.6}
+.pd.focus .ed.on .ln{stroke-width:2.2}
+@media (prefers-reduced-motion:reduce){.pd .ed .fx{display:none}}
+
+.pd .uml-h{fill:var(--cb)}
+.pd .k-uml .card{fill:var(--dg-card)}
+</style><defs>
+<pattern id="pd-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" style="fill:var(--dg-grid)"/></pattern>
+<linearGradient id="pd-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--dg-card-top)"/><stop offset="1" style="stop-color:var(--dg-card)"/></linearGradient>
+<filter id="pd-sh" x="-8%" y="-12%" width="116%" height="150%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="0.6" result="b1"/><feOffset in="b1" dy="0.6" result="o1"/>
+<feFlood style="flood-color:var(--dg-shadow)" result="c1"/><feComposite in="c1" in2="o1" operator="in" result="s1"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b2"/><feOffset in="b2" dy="4" result="o2"/>
+<feFlood style="flood-color:var(--dg-shadow2)" result="c2"/><feComposite in="c2" in2="o2" operator="in" result="s2"/>
+<feMerge><feMergeNode in="s2"/><feMergeNode in="s1"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs><rect x="0" y="0" width="1120" height="570" fill="var(--bg)"/><title>What is evaluated: 2 host suites (including a 43-page documentation audit) and 5 documentation-lift suites</title><rect class="pd-grid" x="0" y="0" width="1120" height="570" fill="url(#pd-dots)"/><g class="grp c-modes" data-id="h"><rect class="grp-bg" x="16" y="52" width="420" height="400" rx="16"/><rect class="tile" x="30" y="64" width="22" height="22" rx="6"/><g class="ico" transform="translate(33.0,67.0) scale(0.6667)"><rect x="2.8" y="3.8" width="18.4" height="12.4" rx="2.2"/><path d="M8.5 20.5h7M12 16.2v4.3"/></g><text class="zh grp-t" x="60.0" y="79.5" font-size="12.5" font-weight="650">host 评测 · eval:host</text><text class="en grp-t" x="60.0" y="79.5" font-size="12.5" font-weight="650">Host evals · eval:host</text><text class="zh grp-s" x="199.5" y="79.5" font-size="11.5" font-weight="450">本机运行</text><text class="en grp-s" x="199.5" y="79.5" font-size="11.5" font-weight="450">on this machine</text></g><g class="grp c-ext" data-id="d"><rect class="grp-bg" x="452" y="52" width="652" height="400" rx="16"/><rect class="tile" x="466" y="64" width="22" height="22" rx="6"/><g class="ico" transform="translate(469.0,67.0) scale(0.6667)"><path d="M12 2.8l8.2 4.4v9.6L12 21.2l-8.2-4.4V7.2z"/><path d="M3.8 7.2L12 11.6l8.2-4.4M12 11.6v9.6"/></g><text class="zh grp-t" x="496.0" y="79.5" font-size="12.5" font-weight="650">文档提升评测 · eval:docs</text><text class="en grp-t" x="496.0" y="79.5" font-size="12.5" font-weight="650">Documentation-lift evals · eval:docs</text><text class="zh grp-s" x="724.6" y="79.5" font-size="11.5" font-weight="450">每个用例 × 两种镜像</text><text class="en grp-s" x="724.6" y="79.5" font-size="11.5" font-weight="450">each case × both images</text></g><rect class="codebg" x="16" y="468" width="1088" height="30" rx="8"/><g class="chipg c-modes "><rect x="32.0" y="408.0" width="34.4" height="18" rx="6"/><text class="chip-t mono" x="39.0" y="420.1" font-size="8.6" font-weight="550">read</text></g><g class="chipg c-modes "><rect x="70.4" y="408.0" width="34.4" height="18" rx="6"/><text class="chip-t mono" x="77.4" y="420.1" font-size="8.6" font-weight="550">grep</text></g><g class="chipg c-modes "><rect x="108.8" y="408.0" width="34.4" height="18" rx="6"/><text class="chip-t mono" x="115.8" y="420.1" font-size="8.6" font-weight="550">find</text></g><g class="chipg c-modes "><rect x="147.2" y="408.0" width="24.2" height="18" rx="6"/><text class="chip-t mono" x="154.2" y="420.1" font-size="8.6" font-weight="550">ls</text></g><g class="chipg c-modes "><rect x="175.4" y="408.0" width="146.6" height="18" rx="6"/><text class="chip-t mono" x="182.4" y="420.1" font-size="8.6" font-weight="550">submit_documentation_audit</text></g><g class="chipg c-ext "><rect x="966.9" y="99.0" width="121.1" height="17" rx="6"/><text class="chip-t mono" x="973.9" y="110.6" font-size="8.6" font-weight="550">StructuredOutputJudge</text></g><g class="chipg c-ext "><rect x="885.2" y="157.0" width="202.8" height="17" rx="6"/><text class="chip-t mono" x="892.2" y="168.6" font-size="8.6" font-weight="550">StructuredOutputJudge + ToolCallJudge</text></g><g class="chipg c-ext "><rect x="966.9" y="215.0" width="121.1" height="17" rx="6"/><text class="chip-t mono" x="973.9" y="226.6" font-size="8.6" font-weight="550">StructuredOutputJudge</text></g><g class="chipg c-ext "><rect x="966.9" y="273.0" width="121.1" height="17" rx="6"/><text class="chip-t mono" x="973.9" y="284.6" font-size="8.6" font-weight="550">StructuredOutputJudge</text></g><g class="chipg c-ext "><rect x="966.9" y="331.0" width="121.1" height="17" rx="6"/><text class="chip-t mono" x="973.9" y="342.6" font-size="8.6" font-weight="550">StructuredOutputJudge</text></g><g class="chipg c-ext "><rect x="1017.9" y="389.0" width="70.1" height="17" rx="6"/><text class="chip-t mono" x="1024.9" y="400.6" font-size="8.6" font-weight="550">createJudge</text></g><text class="strongt mono" x="32.0" y="112.0" font-size="9.8" font-weight="650">codemode-tools.eval.ts</text><text class="strongt" x="32.0" y="130.0" font-size="9.0" font-weight="600">“codemode-tools.eval”</text><text class="muted mono" x="32.0" y="146.0" font-size="8.8" font-weight="450">&gt; totals paged invoices of an account addressed by slug</text><text class="strongt mono" x="32.0" y="172.0" font-size="9.8" font-weight="650">documentation-audit.eval.ts</text><text class="strongt" x="32.0" y="190.0" font-size="9.0" font-weight="600">“Audit documentation against implementation”</text><text class="muted mono" x="32.0" y="206.0" font-size="8.8" font-weight="450">&gt; $path matches the implementation</text><text class="strongt mono" x="32.0" y="232.0" font-size="9.8" font-weight="650">smoke.eval.ts</text><text class="strongt" x="32.0" y="250.0" font-size="9.0" font-weight="600">“Answer a basic prompt”</text><text class="muted mono" x="32.0" y="266.0" font-size="8.8" font-weight="450">&gt; returns the expected answer</text><text class="zh muted" x="32.0" y="298.0" font-size="8.8" font-weight="450">smoke：没有工具；答案必须正好是 &quot;Paris&quot;，</text><text class="en muted" x="32.0" y="298.0" font-size="8.8" font-weight="450">smoke: no tools; the answer must be exactly &quot;Paris&quot;,</text><text class="zh muted" x="32.0" y="314.0" font-size="8.8" font-weight="450">且 usage 的 provider / model 与环境变量一致。</text><text class="en muted" x="32.0" y="314.0" font-size="8.8" font-weight="450">and usage must match PI_PROVIDER / PI_MODEL.</text><text class="zh muted" x="32.0" y="342.0" font-size="8.8" font-weight="450">documentation-audit：it.for 遍历 coding-agent/docs</text><text class="en muted" x="32.0" y="342.0" font-size="8.8" font-weight="450">documentation-audit: it.for over the 43 pages</text><text class="zh muted" x="32.0" y="358.0" font-size="8.8" font-weight="450">下的 43 页；只读工具 + 一个提交工具，</text><text class="en muted" x="32.0" y="358.0" font-size="8.8" font-weight="450">in coding-agent/docs; read-only tools plus a submit</text><text class="zh muted" x="32.0" y="374.0" font-size="8.8" font-weight="450">verdict 必须是 &quot;match&quot;（mismatch / inconclusive</text><text class="en muted" x="32.0" y="374.0" font-size="8.8" font-weight="450">tool; the verdict must be &quot;match&quot; (mismatch /</text><text class="zh muted" x="32.0" y="390.0" font-size="8.8" font-weight="450">都让用例失败）。</text><text class="en muted" x="32.0" y="390.0" font-size="8.8" font-weight="450">inconclusive fail the case).</text><text class="strongt" x="468.0" y="112.0" font-size="9.8" font-weight="650">Add custom streaming provider</text><text class="muted mono" x="468.0" y="129.0" font-size="8.8" font-weight="450">&gt; implements a provider from an API fixture</text><text class="faint mono" x="468.0" y="145.0" font-size="8.4" font-weight="450">custom-provider.docs.eval.ts</text><text class="strongt" x="468.0" y="170.0" font-size="9.8" font-weight="650">Create and use a tool extension</text><text class="muted mono" x="468.0" y="187.0" font-size="8.8" font-weight="450">&gt; creates, reloads, and invokes the extension</text><text class="faint mono" x="468.0" y="203.0" font-size="8.4" font-weight="450">extensions.docs.eval.ts</text><text class="strongt" x="468.0" y="228.0" font-size="9.8" font-weight="650">Add model to existing provider</text><text class="muted mono" x="468.0" y="245.0" font-size="8.8" font-weight="450">&gt; adds the model without replacing existing models</text><text class="faint mono" x="468.0" y="261.0" font-size="8.4" font-weight="450">models.docs.eval.ts</text><text class="strongt" x="468.0" y="286.0" font-size="9.8" font-weight="650">Add OpenAI-compatible provider</text><text class="muted mono" x="468.0" y="303.0" font-size="8.8" font-weight="450">&gt; configures a provider that works through Pi</text><text class="faint mono" x="468.0" y="319.0" font-size="8.4" font-weight="450">openai-provider.docs.eval.ts</text><text class="strongt" x="468.0" y="344.0" font-size="9.8" font-weight="650">prompt-templates.docs.eval</text><text class="muted mono" x="468.0" y="361.0" font-size="8.8" font-weight="450">&gt; prompt-templates.docs.eval.ts</text><text class="faint mono" x="468.0" y="377.0" font-size="8.4" font-weight="450">prompt-templates.docs.eval.ts</text><text class="strongt" x="468.0" y="402.0" font-size="9.8" font-weight="650">Customize the interactive context footer</text><text class="muted mono" x="468.0" y="419.0" font-size="8.8" font-weight="450">&gt; replaces numeric context usage with a progress bar</text><text class="faint mono" x="468.0" y="435.0" font-size="8.4" font-weight="450">tui.docs.eval.ts</text><text class="zh muted" x="468.0" y="464.0" font-size="8.8" font-weight="450">每个都是 [prompt, reload]：先让 Pi 改配置或写扩展，重载后再检查结果。</text><text class="en muted" x="468.0" y="464.0" font-size="8.8" font-weight="450">Each is [prompt, reload]: Pi changes its config or writes an extension, then reloads and is checked.</text><text class="zh muted" x="468.0" y="480.0" font-size="8.8" font-weight="450">judgeThreshold: null：低分是数据，不是失败；分数参与配对比较。</text><text class="en muted" x="468.0" y="480.0" font-size="8.8" font-weight="450">judgeThreshold: null: a low score is data, not a failure; scores feed the paired comparison.</text><text class="zh muted" x="468.0" y="496.0" font-size="8.8" font-weight="450">acme-server.ts 提供假的 OpenAI 兼容 / NDJSON 流式 API 供 provider 用例调用。</text><text class="en muted" x="468.0" y="496.0" font-size="8.8" font-weight="450">acme-server.ts serves fake OpenAI-compatible / NDJSON streaming APIs for the provider cases.</text><text class="muted mono" x="28.0" y="488.0" font-size="9.0" font-weight="450">vitest.evals.config.ts · projects: docs = evals/**/*.docs.eval.ts · host = evals/**/*.eval.ts minus docs · testTimeout 300_000 · pool forks · maxWorkers 1 · fileParallelism false</text><text class="zh muted" x="16.0" y="520.0" font-size="9.0" font-weight="450">createPiDocumentationEvalHarness() 在容器沙箱外直接抛错，所以 docs 评测只能经 eval:docs 运行。</text><text class="en muted" x="16.0" y="520.0" font-size="9.0" font-weight="450">createPiDocumentationEvalHarness() throws outside the container sandbox, so docs evals only run through eval:docs.</text><g class="lg"><rect class="lg-sw c-modes" x="24.0" y="544" width="14" height="12" rx="3.5"/><text class="zh lg-t" x="44.0" y="554.0" font-size="11" font-weight="500">host 评测</text><text class="en lg-t" x="44.0" y="554.0" font-size="11" font-weight="500">host evals</text><rect class="lg-sw c-ext" x="119.3" y="544" width="14" height="12" rx="3.5"/><text class="zh lg-t" x="139.3" y="554.0" font-size="11" font-weight="500">docs 评测（标签 = 评分器）</text><text class="en lg-t" x="139.3" y="554.0" font-size="11" font-weight="500">docs evals (tag = judge)</text></g></svg>

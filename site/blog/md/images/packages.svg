@@ -1,0 +1,135 @@
+<svg class="pd" id="pd-packages" viewBox="0 0 1120 680" width="1120" height="680" role="img" aria-label="Package dependency graph" xmlns="http://www.w3.org/2000/svg"><style>
+svg.pd{
+  --font:"Inter","Pi CJK","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,"Pi CJK",monospace;
+  --bg:#ffffff;--bg-2:#f7f8fa;--surface:#ffffff;--surface-2:#f9fafb;--border:#e7e9ee;--border-2:#d9dde4;
+  --text:#0b0d12;--text-2:#475061;--text-3:#8a93a3;--accent:#6b4cf6;--accent-2:#8b5cf6;--accent-soft:#f1edff;
+  --code-bg:#f3f4f7;--code-text:#3b2a8a;--shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px -12px rgba(16,24,40,.12);
+  --modes:#f59e0b;--coding:#8b5cf6;--ext:#14b8a6;--agent:#3b82f6;--ai:#10b981;--tui:#ec4899;--infra:#a3adbb;--err:#ef4444;
+  --modes-bg:#fff6e5;--coding-bg:#f2edff;--ext-bg:#e5f8f5;--agent-bg:#e8f0ff;--ai-bg:#e6f7ef;--tui-bg:#fdebf4;--infra-bg:#f3f5f8;
+  --modes-fg:#7a3e06;--coding-fg:#3b1a7a;--ext-fg:#0f4c45;--agent-fg:#1e3a8a;--ai-fg:#064e3b;--tui-fg:#831843;--infra-fg:#334155;
+  color-scheme:light;
+--dg-grid:#e3e7ee;--dg-card:#fbfcfe;--dg-card-top:#ffffff;--dg-card-stroke:#dde2ea;--dg-edge:#97a1b2;--dg-edge-2:#c3cad6;
+  --dg-shadow:rgba(15,23,42,.10);--dg-shadow2:rgba(15,23,42,.07);--dg-step-text:#ffffff;--dg-label:#ffffff;--dg-band:#f6f7f9;--dg-fx:rgba(255,255,255,.95);--accent-c:#6b4cf6--font:"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--mono:ui-monospace,"JetBrains Mono",monospace;}
+svg.pd text.en{display:none!important}
+/* Hand-drawn SVG diagram system: one palette (layer tokens from base.css), light + dark via CSS variables */
+
+:root[data-theme=dark]{--dg-grid:#1b1f29;--dg-card:#131720;--dg-card-top:#181d28;--dg-card-stroke:#2a3141;--dg-edge:#5f6a7e;--dg-edge-2:#3a4252;
+  --dg-shadow:rgba(0,0,0,.55);--dg-shadow2:rgba(0,0,0,.35);--dg-step-text:#0b0d12;--dg-label:#0f1218;--dg-band:#10131a;--dg-fx:rgba(255,255,255,.75);--accent-c:#a78bfa}
+.dg{line-height:1}
+.dg svg.pd{display:block;margin:0 auto;height:auto;max-width:100%}
+.pd{font-family:var(--font);user-select:none;-webkit-user-select:none}
+.pd text{fill:var(--text)}
+.pd .mono{font-family:var(--mono);font-feature-settings:normal}
+.pd .c-modes{--c:var(--modes);--cb:var(--modes-bg);--cf:var(--modes-fg)}
+.pd .c-coding{--c:var(--coding);--cb:var(--coding-bg);--cf:var(--coding-fg)}
+.pd .c-ext{--c:var(--ext);--cb:var(--ext-bg);--cf:var(--ext-fg)}
+.pd .c-agent{--c:var(--agent);--cb:var(--agent-bg);--cf:var(--agent-fg)}
+.pd .c-ai{--c:var(--ai);--cb:var(--ai-bg);--cf:var(--ai-fg)}
+.pd .c-tui{--c:var(--tui);--cb:var(--tui-bg);--cf:var(--tui-fg)}
+.pd .c-infra{--c:#8b95a7;--cb:var(--infra-bg);--cf:var(--infra-fg)}
+:root[data-theme=dark] .pd .c-infra{--c:#7d889c}
+.pd .c-err{--c:var(--err);--cb:color-mix(in srgb,var(--err) 10%,var(--surface));--cf:var(--err)}
+.pd .c-accent{--c:var(--accent-c);--cb:var(--accent-soft);--cf:var(--accent)}
+.pd .c-term{--c:var(--text);--cb:var(--text);--cf:var(--bg)}
+/* containers */
+.pd .grp-bg{fill:color-mix(in srgb,var(--c) 5.5%,var(--surface));stroke:color-mix(in srgb,var(--c) 34%,transparent);stroke-width:1}
+.pd .grp.dash .grp-bg{stroke-dasharray:5 4;fill:color-mix(in srgb,var(--c) 3%,var(--surface))}
+.pd .grp .tile{fill:color-mix(in srgb,var(--c) 16%,transparent)}
+.pd .grp-t{fill:var(--cf)}
+.pd .grp-s{fill:var(--text-3)}
+.pd .band{fill:var(--dg-band);stroke:var(--border);stroke-dasharray:3 4}
+.pd .band-s{fill:color-mix(in srgb,var(--c) 6%,transparent);stroke:none}
+/* nodes */
+.pd .card{fill:url(#pd-card);stroke:var(--dg-card-stroke);stroke-width:1}
+.pd .nd.strong .card{stroke:color-mix(in srgb,var(--c) 60%,var(--dg-card-stroke));stroke-width:1.25}
+.pd .nd .topbar{fill:var(--c)}
+.pd .nd .tile{fill:color-mix(in srgb,var(--c) 15%,transparent)}
+.pd .ico{fill:none;stroke:var(--c);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pd .n-t{fill:var(--text)}
+.pd .n-s{fill:var(--text-2)}
+.pd .nd .tag{fill:color-mix(in srgb,var(--c) 14%,transparent)}
+.pd .tag-t{fill:var(--cf)}
+.pd .k-tint .card{fill:color-mix(in srgb,var(--c) 9%,var(--surface));stroke:color-mix(in srgb,var(--c) 45%,transparent)}
+.pd .k-term .card{fill:var(--c);stroke:none}
+.pd .k-term .n-t,.pd .k-term .n-s{fill:var(--bg)}
+.pd .k-term .tile{fill:color-mix(in srgb,var(--bg) 18%,transparent)}
+.pd .k-term .ico{stroke:var(--bg)}
+.pd .k-pill .card{fill:color-mix(in srgb,var(--c) 10%,var(--surface));stroke:color-mix(in srgb,var(--c) 50%,transparent)}
+.pd .k-pill .n-t{fill:var(--cf)}
+.pd .k-dec .card{fill:var(--surface);stroke:color-mix(in srgb,var(--c) 55%,var(--dg-card-stroke));stroke-dasharray:4 3}
+.pd .decg{fill:color-mix(in srgb,var(--c) 22%,transparent);stroke:var(--c);stroke-width:1.3}
+.pd .k-err .card{fill:color-mix(in srgb,var(--err) 7%,var(--surface));stroke:color-mix(in srgb,var(--err) 55%,transparent)}
+.pd .k-err .n-t{fill:color-mix(in srgb,var(--err) 80%,var(--text))}
+.pd .k-ghost .card{fill:transparent;stroke:var(--dg-card-stroke);stroke-dasharray:4 3;filter:none}
+.pd .k-ghost .n-t{fill:var(--text-3)}
+.pd .k-ghost .n-s{fill:var(--text-3)}
+/* chips */
+.pd .chipg rect{fill:color-mix(in srgb,var(--c) 10%,var(--surface));stroke:color-mix(in srgb,var(--c) 32%,transparent)}
+.pd .chipg .chip-t{fill:var(--cf)}
+.pd .chipg .dot{fill:var(--c)}
+.pd .chipg.plain rect{fill:var(--surface);stroke:var(--dg-card-stroke)}
+.pd .chipg.plain .chip-t{fill:var(--text-2)}
+.pd .chipg.solid rect{fill:var(--c);stroke:none}
+.pd .chipg.solid .chip-t{fill:var(--dg-step-text)}
+/* edges */
+.pd .ed .ln{fill:none;stroke:var(--dg-edge);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pd .ed .ah{fill:var(--dg-edge);stroke:var(--dg-edge);stroke-width:.8;stroke-linejoin:round}
+.pd .ed.k-main .ln,.pd .ed[class*=" c-"] .ln{stroke:var(--c)}
+.pd .ed.k-main .ln{stroke-width:2}
+.pd .ed.k-main .ah,.pd .ed[class*=" c-"] .ah{fill:var(--c);stroke:var(--c)}
+.pd .ed.k-event .ln,.pd .ed.k-dev .ln{stroke-dasharray:5 4}
+.pd .ed.k-ref .ln{stroke-dasharray:1.5 4;stroke-width:1.6}
+.pd .ed.k-err .ln{stroke:var(--err);stroke-dasharray:5 4}
+.pd .ed.k-err .ah{fill:var(--err);stroke:var(--err)}
+.pd .ed.k-faint .ln{stroke:var(--dg-edge-2)}
+.pd .ed.k-faint .ah{fill:var(--dg-edge-2);stroke:var(--dg-edge-2)}
+.pd .ed .fx{fill:none;stroke:var(--dg-fx);stroke-width:1.2;stroke-dasharray:2 14;stroke-linecap:round;animation:pd-flow 1.6s linear infinite;opacity:.9}
+@keyframes pd-flow{to{stroke-dashoffset:-32}}
+.pd .el rect{fill:var(--dg-label);stroke:var(--dg-card-stroke)}
+.pd .el .el-t{fill:var(--text-2)}
+.pd .el[class*=" c-"] rect{fill:color-mix(in srgb,var(--c) 8%,var(--dg-label));stroke:color-mix(in srgb,var(--c) 40%,transparent)}
+.pd .el[class*=" c-"] .el-t{fill:var(--cf)}
+.pd .el.err rect{fill:color-mix(in srgb,var(--err) 7%,var(--dg-label));stroke:color-mix(in srgb,var(--err) 45%,transparent)}
+.pd .el.err .el-t{fill:color-mix(in srgb,var(--err) 85%,var(--text))}
+.pd .ed .mk{stroke:var(--dg-edge);stroke-width:1.3;stroke-linejoin:round}
+.pd .ed .mk.diamond{fill:var(--dg-edge)}
+.pd .ed .mk.odiamond,.pd .ed .mk.tri{fill:var(--surface)}
+.pd .ed[class*=" c-"] .mk{stroke:var(--c)}
+.pd .ed[class*=" c-"] .mk.diamond{fill:var(--c)}
+.pd .stp circle{fill:var(--c);stroke:var(--surface);stroke-width:2}
+.pd .stp text{fill:var(--dg-step-text);font-family:var(--font)}
+.pd .faint{fill:var(--text-3)}
+.pd .muted{fill:var(--text-2)}
+.pd .strongt{fill:var(--text)}
+.pd .cf{fill:var(--cf)}
+.pd .lg-t{fill:var(--text-2)}
+.pd .lg-sw{fill:color-mix(in srgb,var(--c) 18%,var(--surface));stroke:var(--c)}
+.pd .rule{stroke:var(--border);stroke-width:1}
+.pd .rule-d{stroke:var(--border-2);stroke-width:1;stroke-dasharray:3 4}
+.pd .life{stroke:var(--dg-edge-2);stroke-width:1.2;stroke-dasharray:3 4}
+.pd .act{fill:color-mix(in srgb,var(--c) 22%,var(--surface));stroke:color-mix(in srgb,var(--c) 70%,transparent);stroke-width:1}
+.pd .fillc{fill:var(--c)}
+.pd .fillcb{fill:color-mix(in srgb,var(--c) 14%,var(--surface));stroke:color-mix(in srgb,var(--c) 45%,transparent)}
+.pd .codebg{fill:var(--code-bg);stroke:var(--border)}
+.pd .hl-row{fill:color-mix(in srgb,var(--accent-c) 9%,transparent)}
+/* hover focus */
+.pd .nd,.pd .ed,.pd .el,.pd .chipg{transition:opacity .18s ease}
+.pd .nd{cursor:default}
+.pd.focus .nd:not(.on),.pd.focus .ed:not(.on){opacity:.18}
+.pd.focus .nd.on .card{stroke:var(--c);stroke-width:1.6}
+.pd.focus .ed.on .ln{stroke-width:2.2}
+@media (prefers-reduced-motion:reduce){.pd .ed .fx{display:none}}
+
+.pd .uml-h{fill:var(--cb)}
+.pd .k-uml .card{fill:var(--dg-card)}
+</style><defs>
+<pattern id="pd-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" style="fill:var(--dg-grid)"/></pattern>
+<linearGradient id="pd-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--dg-card-top)"/><stop offset="1" style="stop-color:var(--dg-card)"/></linearGradient>
+<filter id="pd-sh" x="-8%" y="-12%" width="116%" height="150%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="0.6" result="b1"/><feOffset in="b1" dy="0.6" result="o1"/>
+<feFlood style="flood-color:var(--dg-shadow)" result="c1"/><feComposite in="c1" in2="o1" operator="in" result="s1"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b2"/><feOffset in="b2" dy="4" result="o2"/>
+<feFlood style="flood-color:var(--dg-shadow2)" result="c2"/><feComposite in="c2" in2="o2" operator="in" result="s2"/>
+<feMerge><feMergeNode in="s2"/><feMergeNode in="s1"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs><rect x="0" y="0" width="1120" height="680" fill="var(--bg)"/><title>Package dependency graph</title><rect class="pd-grid" x="0" y="0" width="1120" height="680" fill="url(#pd-dots)"/><g class="grp c-coding" data-id="cli"><rect class="grp-bg" x="16" y="16" width="640" height="300" rx="16"/><rect class="tile" x="30" y="28" width="22" height="22" rx="6"/><g class="ico" transform="translate(33.0,31.0) scale(0.6667)"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15h4.5"/></g><text class="zh grp-t" x="60.0" y="43.5" font-size="12.5" font-weight="650">CLI · pi 命令</text><text class="en grp-t" x="60.0" y="43.5" font-size="12.5" font-weight="650">CLI · the pi command</text><text class="zh grp-s" x="197.3" y="43.5" font-size="11.5" font-weight="450">不依赖 chord / durable</text><text class="en grp-s" x="197.3" y="43.5" font-size="11.5" font-weight="450">no chord or durable</text></g><g class="grp c-modes" data-id="apps"><rect class="grp-bg" x="672" y="16" width="432" height="300" rx="16"/><rect class="tile" x="686" y="28" width="22" height="22" rx="6"/><g class="ico" transform="translate(689.0,31.0) scale(0.6667)"><path d="M7.2 18.5a4.6 4.6 0 0 1-.6-9.2A6 6 0 0 1 18 9.2a4.7 4.7 0 0 1-.3 9.3z"/></g><text class="grp-t" x="716.0" y="43.5" font-size="12.5" font-weight="650">apps/</text><text class="grp-s" x="760.6" y="43.5" font-size="11.5" font-weight="450">chord + durable</text></g><g class="ed k-main c-coding flow " data-a="ca" data-b="ag"><path class="ln" d="M157.0 120.0L157.0 134.0"/><path class="fx" d="M157.0 120.0L157.0 134.0"/><path class="ah" d="M157.0 140.0L152.8 132.0Q157.0 134.0 161.2 132.0Z"/></g><g class="ed k-main c-agent flow " data-a="ag" data-b="ai"><path class="ln" d="M157.0 188.0L157.0 202.0"/><path class="fx" d="M157.0 188.0L157.0 202.0"/><path class="ah" d="M157.0 208.0L152.8 200.0Q157.0 202.0 161.2 200.0Z"/></g><g class="ed k-dep " data-a="ai" data-b="tel"><path class="ln" d="M157.0 256.0L157.0 262.0"/><path class="ah" d="M157.0 268.0L152.8 260.0Q157.0 262.0 161.2 260.0Z"/></g><g class="ed k-dep " data-a="ca" data-b="tui"><path class="ln" d="M282.0 84.0L314.0 84.0"/><path class="ah" d="M320.0 84.0L312.0 88.2Q314.0 84.0 312.0 79.8Z"/></g><g class="ed k-dep " data-a="ca" data-b="mcp"><path class="ln" d="M282.0 136.0L314.0 136.0"/><path class="ah" d="M320.0 136.0L312.0 140.2Q314.0 136.0 312.0 131.8Z"/></g><g class="ed k-dep " data-a="ca" data-b="cm"><path class="ln" d="M282.0 188.0L314.0 188.0"/><path class="ah" d="M320.0 188.0L312.0 192.2Q314.0 188.0 312.0 183.8Z"/></g><g class="ed k-main c-coding " data-a="ca" data-b="sch"><path class="ln" d="M282.0 244.0L314.0 244.0"/><path class="ah" d="M320.0 244.0L312.0 248.2Q314.0 244.0 312.0 239.8Z"/></g><g class="ed k-main c-modes flow " data-a="p4" data-b="dur"><path class="ln" d="M888.0 116.0L648.0 116.0Q640.0 116.0 640.0 124.0L640.0 198.0Q640.0 206.0 648.0 206.0L682.0 206.0"/><path class="fx" d="M888.0 116.0L648.0 116.0Q640.0 116.0 640.0 124.0L640.0 198.0Q640.0 206.0 648.0 206.0L682.0 206.0"/><path class="ah" d="M688.0 206.0L680.0 210.2Q682.0 206.0 680.0 201.8Z"/></g><g class="ed k-dep " data-a="p4" data-b="env"><path class="ln" d="M980.0 168.0L980.0 174.0"/><path class="ah" d="M980.0 180.0L975.8 172.0Q980.0 174.0 984.2 172.0Z"/></g><g class="ed k-main c-agent " data-a="dur" data-b="ch"><path class="ln" d="M888.0 232.0L888.0 242.0"/><path class="ah" d="M888.0 248.0L883.8 240.0Q888.0 242.0 892.2 240.0Z"/></g><g class="ed k-dep " data-a="env" data-b="ch"><path class="ln" d="M990.0 232.0L990.0 242.0"/><path class="ah" d="M990.0 248.0L985.8 240.0Q990.0 242.0 994.2 240.0Z"/></g><g class="ed k-dep " data-a="ch" data-b="sch"><path class="ln" d="M688.0 274.0L636.0 274.0"/><path class="ah" d="M630.0 274.0L638.0 269.8Q636.0 274.0 638.0 278.2Z"/></g><g class="ed k-dev " data-a="ev" data-b="ai"><path class="ln" d="M172.0 360.0L172.0 310.0"/><path class="ah" d="M172.0 304.0L176.2 312.0Q172.0 310.0 167.8 312.0Z"/></g><g class="nd c-coding k-card strong" data-id="ca"><rect class="card" x="32" y="64" width="250" height="56" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="42" y="79.0" width="26" height="26" rx="7"/><g class="ico" transform="translate(47.0,84.0) scale(0.6667)"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15h4.5"/></g><text class="n-t mono" x="77.0" y="88.1" font-size="13" font-weight="620">pi-coding-agent</text><text class="zh n-s" x="77.0" y="105.2" font-size="11.5" font-weight="450">AgentSession · 8 工具</text><text class="en n-s" x="77.0" y="105.2" font-size="11.5" font-weight="450">AgentSession · 8 tools</text></g><g class="nd c-agent k-card strong" data-id="ag"><rect class="card" x="32" y="140" width="250" height="48" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="42" y="151.0" width="26" height="26" rx="7"/><g class="ico" transform="translate(47.0,156.0) scale(0.6667)"><path d="M19.5 10A7.8 7.8 0 0 0 5.6 7.3L4 9"/><path d="M4 4.5V9h4.5"/><path d="M4.5 14a7.8 7.8 0 0 0 13.9 2.7L20 15"/><path d="M20 19.5V15h-4.5"/></g><text class="n-t mono" x="77.0" y="160.1" font-size="13" font-weight="620">pi-agent-core</text><text class="n-s" x="77.0" y="177.2" font-size="11.5" font-weight="450">Agent · runLoop()</text></g><g class="nd c-ai k-card strong" data-id="ai"><rect class="card" x="32" y="208" width="250" height="48" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="42" y="219.0" width="26" height="26" rx="7"/><g class="ico" transform="translate(47.0,224.0) scale(0.6667)"><path d="M12 3l2.1 5.6L19.7 11l-5.6 2.1L12 18.7l-2.1-5.6L4.3 11l5.6-2.4z"/><path d="M19 17v4M17 19h4"/></g><text class="n-t mono" x="77.0" y="228.1" font-size="13" font-weight="620">pi-ai</text><text class="zh n-s" x="77.0" y="245.2" font-size="11.5" font-weight="450">44 个 provider 模块 · 11 种 API</text><text class="en n-s" x="77.0" y="245.2" font-size="11.5" font-weight="450">44 provider modules · 11 APIs</text></g><g class="nd c-infra k-card" data-id="tel"><rect class="card" x="32" y="268" width="250" height="36" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="42" y="275.0" width="22" height="22" rx="7"/><g class="ico" transform="translate(46.0,279.0) scale(0.5833)"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></g><text class="n-t mono" x="73.0" y="281.9" font-size="12" font-weight="620">pi-telemetry</text><text class="zh n-s" x="73.0" y="297.8" font-size="11.5" font-weight="450">遥测契约</text><text class="en n-s" x="73.0" y="297.8" font-size="11.5" font-weight="450">telemetry contracts</text></g><g class="nd c-tui k-card" data-id="tui"><rect class="card" x="320" y="64" width="310" height="40" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="330" y="73.0" width="22" height="22" rx="7"/><g class="ico" transform="translate(334.0,77.0) scale(0.5833)"><rect x="2.8" y="3.8" width="18.4" height="12.4" rx="2.2"/><path d="M8.5 20.5h7M12 16.2v4.3"/></g><text class="n-t mono" x="361.0" y="79.9" font-size="12" font-weight="620">pi-tui</text><text class="zh n-s" x="361.0" y="95.8" font-size="11.5" font-weight="450">差分渲染 · 无内部依赖</text><text class="en n-s" x="361.0" y="95.8" font-size="11.5" font-weight="450">differential render · no internal deps</text></g><g class="nd c-ext k-card" data-id="mcp"><rect class="card" x="320" y="116" width="310" height="40" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="330" y="125.0" width="22" height="22" rx="7"/><g class="ico" transform="translate(334.0,129.0) scale(0.5833)"><path d="M9 2.5v4.5M15 2.5v4.5"/><path d="M6.5 7h11v3.5a5.5 5.5 0 0 1-11 0z"/><path d="M12 16v5.5"/></g><text class="n-t mono" x="361.0" y="131.9" font-size="12" font-weight="620">pi-mcp</text><text class="zh n-s" x="361.0" y="147.8" font-size="11.5" font-weight="450">MCP 客户端 · 依赖 schema</text><text class="en n-s" x="361.0" y="147.8" font-size="11.5" font-weight="450">MCP client · depends on schema</text></g><g class="nd c-ext k-card" data-id="cm"><rect class="card" x="320" y="168" width="310" height="40" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="330" y="177.0" width="22" height="22" rx="7"/><g class="ico" transform="translate(334.0,181.0) scale(0.5833)"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 5l-3 14"/></g><text class="n-t mono" x="361.0" y="183.9" font-size="12" font-weight="620">pi-codemode</text><text class="zh n-s" x="361.0" y="199.8" font-size="11.5" font-weight="450">沙箱 JS · 无内部依赖</text><text class="en n-s" x="361.0" y="199.8" font-size="11.5" font-weight="450">sandboxed JS · no internal deps</text></g><g class="nd c-infra k-card strong" data-id="sch"><rect class="card" x="320" y="220" width="310" height="48" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="330" y="231.0" width="26" height="26" rx="7"/><g class="ico" transform="translate(335.0,236.0) scale(0.6667)"><path d="M8.5 3.5c-2 0-3 1-3 3v2.3c0 1.4-.8 2.4-2 3.2 1.2.8 2 1.8 2 3.2v2.3c0 2 1 3 3 3M15.5 3.5c2 0 3 1 3 3v2.3c0 1.4.8 2.4 2 3.2-1.2.8-2 1.8-2 3.2v2.3c0 2-1 3-3 3"/></g><text class="n-t mono" x="365.0" y="240.1" font-size="13" font-weight="620">pi-schema</text><text class="zh n-s" x="365.0" y="257.2" font-size="11.5" font-weight="450">JSON Schema · 无内部依赖</text><text class="en n-s" x="365.0" y="257.2" font-size="11.5" font-weight="450">JSON Schema · no internal deps</text></g><g class="nd c-modes k-card strong" data-id="p4"><rect class="card" x="688" y="64" width="400" height="52" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="698" y="77.0" width="26" height="26" rx="7"/><g class="ico" transform="translate(703.0,82.0) scale(0.6667)"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15h4.5"/></g><text class="n-t mono" x="733.0" y="86.1" font-size="13" font-weight="620">p4</text><text class="zh n-s" x="733.0" y="103.2" font-size="11.5" font-weight="450">服务器 + 每会话一个 worker</text><text class="en n-s" x="733.0" y="103.2" font-size="11.5" font-weight="450">server + one worker per session</text></g><g class="nd c-err k-card" data-id="p2"><rect class="card" x="688" y="128" width="400" height="40" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="698" y="137.0" width="22" height="22" rx="7"/><g class="ico" transform="translate(702.0,141.0) scale(0.5833)"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></g><text class="n-t mono" x="729.0" y="143.9" font-size="12" font-weight="620">p2</text><text class="zh n-s" x="729.0" y="159.8" font-size="11.5" font-weight="450">原型，README 写明即将移除</text><text class="en n-s" x="729.0" y="159.8" font-size="11.5" font-weight="450">prototype; README says it will go</text></g><g class="nd c-agent k-card" data-id="dur"><rect class="card" x="688" y="180" width="190" height="52" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="698" y="193.0" width="26" height="26" rx="7"/><g class="ico" transform="translate(703.0,198.0) scale(0.6667)"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v13c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-13"/><path d="M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/></g><text class="n-t mono" x="733.0" y="201.9" font-size="12" font-weight="620">pi-durable</text><text class="zh n-s" x="733.0" y="217.8" font-size="11.5" font-weight="450">分组提交</text><text class="en n-s" x="733.0" y="217.8" font-size="11.5" font-weight="450">group commit</text></g><g class="nd c-infra k-card" data-id="env"><rect class="card" x="892" y="180" width="196" height="52" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="902" y="193.0" width="26" height="26" rx="7"/><g class="ico" transform="translate(907.0,198.0) scale(0.6667)"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15h4.5"/></g><text class="n-t mono" x="937.0" y="201.9" font-size="12" font-weight="620">pi-env</text><text class="zh n-s" x="937.0" y="217.8" font-size="11.5" font-weight="450">SSH 上的执行环境</text><text class="en n-s" x="937.0" y="217.8" font-size="11.5" font-weight="450">exec env over SSH</text></g><g class="nd c-infra k-card strong" data-id="ch"><rect class="card" x="688" y="248" width="400" height="52" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="698" y="261.0" width="26" height="26" rx="7"/><g class="ico" transform="translate(703.0,266.0) scale(0.6667)"><circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5" r="1.8"/><circle cx="19.5" cy="5" r="1.8"/><circle cx="4.5" cy="19" r="1.8"/><circle cx="19.5" cy="19" r="1.8"/><path d="M6 6.4l3.8 3.6M18 6.4l-3.8 3.6M6 17.6l3.8-3.6M18 17.6l-3.8-3.6"/></g><text class="n-t mono" x="733.0" y="270.1" font-size="13" font-weight="620">chord</text><text class="zh n-s" x="733.0" y="287.2" font-size="11.5" font-weight="450">对象 · facet · 插件重载</text><text class="en n-s" x="733.0" y="287.2" font-size="11.5" font-weight="450">objects · facets · plugin reload</text></g><g class="nd c-infra k-card" data-id="ev"><rect class="card" x="32" y="360" width="360" height="48" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="42" y="371.0" width="26" height="26" rx="7"/><g class="ico" transform="translate(47.0,376.0) scale(0.6667)"><path d="M5 12.5l4.5 4.5L19 7.5"/></g><text class="n-t mono" x="77.0" y="379.9" font-size="12" font-weight="620">pi-evals</text><text class="zh n-s" x="77.0" y="395.8" font-size="11.5" font-weight="450">devDependency：coding-agent、pi-ai</text><text class="en n-s" x="77.0" y="395.8" font-size="11.5" font-weight="450">devDependency: coding-agent, pi-ai</text></g><g class="el "><rect x="173.1" y="322.0" width="33.8" height="20.0" rx="10.0"/><text class="el-t mono" x="190.0" y="336.0" font-size="11" font-weight="500" text-anchor="middle">dev</text></g><text class="zh muted" x="32.0" y="440.0" font-size="11" font-weight="450">实线是 package.json 里的 dependencies。coding-agent 依赖 agent-core、pi-ai、tui、mcp、codemode、schema。</text><text class="en muted" x="32.0" y="440.0" font-size="11" font-weight="450">Solid edges are dependencies in package.json. coding-agent depends on agent-core, pi-ai, tui, mcp, codemode and schema.</text><text class="zh strongt" x="32.0" y="468.0" font-size="11" font-weight="450">它不依赖 chord，也不依赖 pi-durable。p4 才依赖这两者，另外还有 pi-ai、pi-env、pi-mcp、pi-codemode、pi-schema。</text><text class="en strongt" x="32.0" y="468.0" font-size="11" font-weight="450">It depends on neither chord nor pi-durable. p4 depends on both, and also on pi-ai, pi-env, pi-mcp, pi-codemode and pi-schema.</text><text class="zh faint" x="32.0" y="496.0" font-size="11" font-weight="450">v1.1.0 的 pi-protocol、pi-client、pi-server 在这个标签里已经没有对应目录。</text><text class="en faint" x="32.0" y="496.0" font-size="11" font-weight="450">pi-protocol, pi-client and pi-server from v1.1.0 have no directory at this tag.</text><text class="zh muted" x="32.0" y="540.0" font-size="11" font-weight="450">pi-ai 还依赖 pi-schema 与 pi-telemetry。chord 依赖 pi-schema 与 pi-telemetry。mcp 依赖 pi-schema。</text><text class="en muted" x="32.0" y="540.0" font-size="11" font-weight="450">pi-ai also depends on pi-schema and pi-telemetry. chord depends on pi-schema and pi-telemetry. mcp depends on pi-schema.</text><g class="lg"><g class="ed k-dep"><path class="ln" d="M24.0 640h22"/><path class="ah" d="M52.0 640l-8 -4.2q2 4.2 0 8.4z"/></g><text class="lg-t" x="60.0" y="644.0" font-size="11" font-weight="500">dependency</text><g class="ed k-dev"><path class="ln" d="M147.5 640h22"/><path class="ah" d="M175.5 640l-8 -4.2q2 4.2 0 8.4z"/></g><text class="lg-t" x="183.5" y="644.0" font-size="11" font-weight="500">devDependency</text><g class="ed k-main c-accent"><path class="ln" d="M291.5 640h22"/><path class="ah" d="M319.5 640l-8 -4.2q2 4.2 0 8.4z"/></g><text class="zh lg-t" x="327.5" y="644.0" font-size="11" font-weight="500">CLI 主路径 / p4 主路径</text><text class="en lg-t" x="327.5" y="644.0" font-size="11" font-weight="500">CLI path / p4 path</text><rect class="lg-sw c-coding" x="462.6" y="634" width="14" height="12" rx="3.5"/><text class="lg-t" x="482.6" y="644.0" font-size="11" font-weight="500">pi-coding-agent</text><rect class="lg-sw c-modes" x="590.3" y="634" width="14" height="12" rx="3.5"/><text class="lg-t" x="610.3" y="644.0" font-size="11" font-weight="500">p4</text><rect class="lg-sw c-infra" x="646.3" y="634" width="14" height="12" rx="3.5"/><text class="lg-t" x="666.3" y="644.0" font-size="11" font-weight="500">chord · schema · telemetry</text></g></svg>

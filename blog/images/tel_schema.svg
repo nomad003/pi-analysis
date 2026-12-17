@@ -1,0 +1,135 @@
+<svg class="pd" id="pd-tel_schema" viewBox="0 0 1120 660" width="1120" height="660" role="img" aria-label="A serializable schema: spans, attributes, events, parent and status rules — all plain JSON data" xmlns="http://www.w3.org/2000/svg"><style>
+svg.pd{
+  --font:"Inter","Pi CJK","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,"Pi CJK",monospace;
+  --bg:#ffffff;--bg-2:#f7f8fa;--surface:#ffffff;--surface-2:#f9fafb;--border:#e7e9ee;--border-2:#d9dde4;
+  --text:#0b0d12;--text-2:#475061;--text-3:#8a93a3;--accent:#6b4cf6;--accent-2:#8b5cf6;--accent-soft:#f1edff;
+  --code-bg:#f3f4f7;--code-text:#3b2a8a;--shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px -12px rgba(16,24,40,.12);
+  --modes:#f59e0b;--coding:#8b5cf6;--ext:#14b8a6;--agent:#3b82f6;--ai:#10b981;--tui:#ec4899;--infra:#a3adbb;--err:#ef4444;
+  --modes-bg:#fff6e5;--coding-bg:#f2edff;--ext-bg:#e5f8f5;--agent-bg:#e8f0ff;--ai-bg:#e6f7ef;--tui-bg:#fdebf4;--infra-bg:#f3f5f8;
+  --modes-fg:#7a3e06;--coding-fg:#3b1a7a;--ext-fg:#0f4c45;--agent-fg:#1e3a8a;--ai-fg:#064e3b;--tui-fg:#831843;--infra-fg:#334155;
+  color-scheme:light;
+--dg-grid:#e3e7ee;--dg-card:#fbfcfe;--dg-card-top:#ffffff;--dg-card-stroke:#dde2ea;--dg-edge:#97a1b2;--dg-edge-2:#c3cad6;
+  --dg-shadow:rgba(15,23,42,.10);--dg-shadow2:rgba(15,23,42,.07);--dg-step-text:#ffffff;--dg-label:#ffffff;--dg-band:#f6f7f9;--dg-fx:rgba(255,255,255,.95);--accent-c:#6b4cf6--font:"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--mono:ui-monospace,"JetBrains Mono",monospace;}
+svg.pd text.en{display:none!important}
+/* Hand-drawn SVG diagram system: one palette (layer tokens from base.css), light + dark via CSS variables */
+
+:root[data-theme=dark]{--dg-grid:#1b1f29;--dg-card:#131720;--dg-card-top:#181d28;--dg-card-stroke:#2a3141;--dg-edge:#5f6a7e;--dg-edge-2:#3a4252;
+  --dg-shadow:rgba(0,0,0,.55);--dg-shadow2:rgba(0,0,0,.35);--dg-step-text:#0b0d12;--dg-label:#0f1218;--dg-band:#10131a;--dg-fx:rgba(255,255,255,.75);--accent-c:#a78bfa}
+.dg{line-height:1}
+.dg svg.pd{display:block;margin:0 auto;height:auto;max-width:100%}
+.pd{font-family:var(--font);user-select:none;-webkit-user-select:none}
+.pd text{fill:var(--text)}
+.pd .mono{font-family:var(--mono);font-feature-settings:normal}
+.pd .c-modes{--c:var(--modes);--cb:var(--modes-bg);--cf:var(--modes-fg)}
+.pd .c-coding{--c:var(--coding);--cb:var(--coding-bg);--cf:var(--coding-fg)}
+.pd .c-ext{--c:var(--ext);--cb:var(--ext-bg);--cf:var(--ext-fg)}
+.pd .c-agent{--c:var(--agent);--cb:var(--agent-bg);--cf:var(--agent-fg)}
+.pd .c-ai{--c:var(--ai);--cb:var(--ai-bg);--cf:var(--ai-fg)}
+.pd .c-tui{--c:var(--tui);--cb:var(--tui-bg);--cf:var(--tui-fg)}
+.pd .c-infra{--c:#8b95a7;--cb:var(--infra-bg);--cf:var(--infra-fg)}
+:root[data-theme=dark] .pd .c-infra{--c:#7d889c}
+.pd .c-err{--c:var(--err);--cb:color-mix(in srgb,var(--err) 10%,var(--surface));--cf:var(--err)}
+.pd .c-accent{--c:var(--accent-c);--cb:var(--accent-soft);--cf:var(--accent)}
+.pd .c-term{--c:var(--text);--cb:var(--text);--cf:var(--bg)}
+/* containers */
+.pd .grp-bg{fill:color-mix(in srgb,var(--c) 5.5%,var(--surface));stroke:color-mix(in srgb,var(--c) 34%,transparent);stroke-width:1}
+.pd .grp.dash .grp-bg{stroke-dasharray:5 4;fill:color-mix(in srgb,var(--c) 3%,var(--surface))}
+.pd .grp .tile{fill:color-mix(in srgb,var(--c) 16%,transparent)}
+.pd .grp-t{fill:var(--cf)}
+.pd .grp-s{fill:var(--text-3)}
+.pd .band{fill:var(--dg-band);stroke:var(--border);stroke-dasharray:3 4}
+.pd .band-s{fill:color-mix(in srgb,var(--c) 6%,transparent);stroke:none}
+/* nodes */
+.pd .card{fill:url(#pd-card);stroke:var(--dg-card-stroke);stroke-width:1}
+.pd .nd.strong .card{stroke:color-mix(in srgb,var(--c) 60%,var(--dg-card-stroke));stroke-width:1.25}
+.pd .nd .topbar{fill:var(--c)}
+.pd .nd .tile{fill:color-mix(in srgb,var(--c) 15%,transparent)}
+.pd .ico{fill:none;stroke:var(--c);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pd .n-t{fill:var(--text)}
+.pd .n-s{fill:var(--text-2)}
+.pd .nd .tag{fill:color-mix(in srgb,var(--c) 14%,transparent)}
+.pd .tag-t{fill:var(--cf)}
+.pd .k-tint .card{fill:color-mix(in srgb,var(--c) 9%,var(--surface));stroke:color-mix(in srgb,var(--c) 45%,transparent)}
+.pd .k-term .card{fill:var(--c);stroke:none}
+.pd .k-term .n-t,.pd .k-term .n-s{fill:var(--bg)}
+.pd .k-term .tile{fill:color-mix(in srgb,var(--bg) 18%,transparent)}
+.pd .k-term .ico{stroke:var(--bg)}
+.pd .k-pill .card{fill:color-mix(in srgb,var(--c) 10%,var(--surface));stroke:color-mix(in srgb,var(--c) 50%,transparent)}
+.pd .k-pill .n-t{fill:var(--cf)}
+.pd .k-dec .card{fill:var(--surface);stroke:color-mix(in srgb,var(--c) 55%,var(--dg-card-stroke));stroke-dasharray:4 3}
+.pd .decg{fill:color-mix(in srgb,var(--c) 22%,transparent);stroke:var(--c);stroke-width:1.3}
+.pd .k-err .card{fill:color-mix(in srgb,var(--err) 7%,var(--surface));stroke:color-mix(in srgb,var(--err) 55%,transparent)}
+.pd .k-err .n-t{fill:color-mix(in srgb,var(--err) 80%,var(--text))}
+.pd .k-ghost .card{fill:transparent;stroke:var(--dg-card-stroke);stroke-dasharray:4 3;filter:none}
+.pd .k-ghost .n-t{fill:var(--text-3)}
+.pd .k-ghost .n-s{fill:var(--text-3)}
+/* chips */
+.pd .chipg rect{fill:color-mix(in srgb,var(--c) 10%,var(--surface));stroke:color-mix(in srgb,var(--c) 32%,transparent)}
+.pd .chipg .chip-t{fill:var(--cf)}
+.pd .chipg .dot{fill:var(--c)}
+.pd .chipg.plain rect{fill:var(--surface);stroke:var(--dg-card-stroke)}
+.pd .chipg.plain .chip-t{fill:var(--text-2)}
+.pd .chipg.solid rect{fill:var(--c);stroke:none}
+.pd .chipg.solid .chip-t{fill:var(--dg-step-text)}
+/* edges */
+.pd .ed .ln{fill:none;stroke:var(--dg-edge);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pd .ed .ah{fill:var(--dg-edge);stroke:var(--dg-edge);stroke-width:.8;stroke-linejoin:round}
+.pd .ed.k-main .ln,.pd .ed[class*=" c-"] .ln{stroke:var(--c)}
+.pd .ed.k-main .ln{stroke-width:2}
+.pd .ed.k-main .ah,.pd .ed[class*=" c-"] .ah{fill:var(--c);stroke:var(--c)}
+.pd .ed.k-event .ln,.pd .ed.k-dev .ln{stroke-dasharray:5 4}
+.pd .ed.k-ref .ln{stroke-dasharray:1.5 4;stroke-width:1.6}
+.pd .ed.k-err .ln{stroke:var(--err);stroke-dasharray:5 4}
+.pd .ed.k-err .ah{fill:var(--err);stroke:var(--err)}
+.pd .ed.k-faint .ln{stroke:var(--dg-edge-2)}
+.pd .ed.k-faint .ah{fill:var(--dg-edge-2);stroke:var(--dg-edge-2)}
+.pd .ed .fx{fill:none;stroke:var(--dg-fx);stroke-width:1.2;stroke-dasharray:2 14;stroke-linecap:round;animation:pd-flow 1.6s linear infinite;opacity:.9}
+@keyframes pd-flow{to{stroke-dashoffset:-32}}
+.pd .el rect{fill:var(--dg-label);stroke:var(--dg-card-stroke)}
+.pd .el .el-t{fill:var(--text-2)}
+.pd .el[class*=" c-"] rect{fill:color-mix(in srgb,var(--c) 8%,var(--dg-label));stroke:color-mix(in srgb,var(--c) 40%,transparent)}
+.pd .el[class*=" c-"] .el-t{fill:var(--cf)}
+.pd .el.err rect{fill:color-mix(in srgb,var(--err) 7%,var(--dg-label));stroke:color-mix(in srgb,var(--err) 45%,transparent)}
+.pd .el.err .el-t{fill:color-mix(in srgb,var(--err) 85%,var(--text))}
+.pd .ed .mk{stroke:var(--dg-edge);stroke-width:1.3;stroke-linejoin:round}
+.pd .ed .mk.diamond{fill:var(--dg-edge)}
+.pd .ed .mk.odiamond,.pd .ed .mk.tri{fill:var(--surface)}
+.pd .ed[class*=" c-"] .mk{stroke:var(--c)}
+.pd .ed[class*=" c-"] .mk.diamond{fill:var(--c)}
+.pd .stp circle{fill:var(--c);stroke:var(--surface);stroke-width:2}
+.pd .stp text{fill:var(--dg-step-text);font-family:var(--font)}
+.pd .faint{fill:var(--text-3)}
+.pd .muted{fill:var(--text-2)}
+.pd .strongt{fill:var(--text)}
+.pd .cf{fill:var(--cf)}
+.pd .lg-t{fill:var(--text-2)}
+.pd .lg-sw{fill:color-mix(in srgb,var(--c) 18%,var(--surface));stroke:var(--c)}
+.pd .rule{stroke:var(--border);stroke-width:1}
+.pd .rule-d{stroke:var(--border-2);stroke-width:1;stroke-dasharray:3 4}
+.pd .life{stroke:var(--dg-edge-2);stroke-width:1.2;stroke-dasharray:3 4}
+.pd .act{fill:color-mix(in srgb,var(--c) 22%,var(--surface));stroke:color-mix(in srgb,var(--c) 70%,transparent);stroke-width:1}
+.pd .fillc{fill:var(--c)}
+.pd .fillcb{fill:color-mix(in srgb,var(--c) 14%,var(--surface));stroke:color-mix(in srgb,var(--c) 45%,transparent)}
+.pd .codebg{fill:var(--code-bg);stroke:var(--border)}
+.pd .hl-row{fill:color-mix(in srgb,var(--accent-c) 9%,transparent)}
+/* hover focus */
+.pd .nd,.pd .ed,.pd .el,.pd .chipg{transition:opacity .18s ease}
+.pd .nd{cursor:default}
+.pd.focus .nd:not(.on),.pd.focus .ed:not(.on){opacity:.18}
+.pd.focus .nd.on .card{stroke:var(--c);stroke-width:1.6}
+.pd.focus .ed.on .ln{stroke-width:2.2}
+@media (prefers-reduced-motion:reduce){.pd .ed .fx{display:none}}
+
+.pd .uml-h{fill:var(--cb)}
+.pd .k-uml .card{fill:var(--dg-card)}
+</style><defs>
+<pattern id="pd-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" style="fill:var(--dg-grid)"/></pattern>
+<linearGradient id="pd-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--dg-card-top)"/><stop offset="1" style="stop-color:var(--dg-card)"/></linearGradient>
+<filter id="pd-sh" x="-8%" y="-12%" width="116%" height="150%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="0.6" result="b1"/><feOffset in="b1" dy="0.6" result="o1"/>
+<feFlood style="flood-color:var(--dg-shadow)" result="c1"/><feComposite in="c1" in2="o1" operator="in" result="s1"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b2"/><feOffset in="b2" dy="4" result="o2"/>
+<feFlood style="flood-color:var(--dg-shadow2)" result="c2"/><feComposite in="c2" in2="o2" operator="in" result="s2"/>
+<feMerge><feMergeNode in="s2"/><feMergeNode in="s1"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs><rect x="0" y="0" width="1120" height="660" fill="var(--bg)"/><title>A serializable schema: spans, attributes, events, parent and status rules — all plain JSON data</title><rect class="pd-grid" x="0" y="0" width="1120" height="660" fill="url(#pd-dots)"/><rect class="codebg" x="628" y="60" width="476" height="372" rx="8"/><g class="ed k-dep c-agent " data-a="sd" data-b="sp"><path class="ln" d="M161.0 153.0L161.0 166.0"/><path class="ah" d="M161.0 172.0L156.8 164.0Q161.0 166.0 165.2 164.0Z"/><path class="mk diamond" d="M161.0 139.0L165.5 146.0L161.0 153.0L156.5 146.0Z"/></g><g class="ed k-dep c-agent " data-a="sp" data-b="ad"><path class="ln" d="M174.0 333.0L174.0 354.0"/><path class="ah" d="M174.0 360.0L169.8 352.0Q174.0 354.0 178.2 352.0Z"/><path class="mk diamond" d="M174.0 319.0L178.5 326.0L174.0 333.0L169.5 326.0Z"/></g><g class="ed k-dep c-agent " data-a="sp" data-b="pa"><path class="ln" d="M474.0 333.0L474.0 354.0"/><path class="ah" d="M474.0 360.0L469.8 352.0Q474.0 354.0 478.2 352.0Z"/><path class="mk diamond" d="M474.0 319.0L478.5 326.0L474.0 333.0L469.5 326.0Z"/></g><g class="ed k-dep c-agent " data-a="sp" data-b="ev"><path class="ln" d="M610.0 290.0L610.0 511.0Q610.0 515.0 606.0 515.0L602.0 515.0"/><path class="ah" d="M596.0 515.0L604.0 510.8Q602.0 515.0 604.0 519.2Z"/><path class="mk diamond" d="M596.0 290.0L603.0 285.5L610.0 290.0L603.0 294.5Z"/></g><g class="nd c-agent k-uml" data-id="sd"><rect class="card" x="16" y="60" width="290" height="79" rx="10" filter="url(#pd-sh)"/><path class="uml-h" d="M16 70a10 10 0 0 1 10-10h270a10 10 0 0 1 10 10v22h-290z"/><text class="cf mono" x="28.0" y="81.0" font-size="12.5" font-weight="680">TelemetrySchemaDefinition</text><text class="faint mono" x="28.0" y="111.0" font-size="10" font-weight="600"></text><text class="strongt mono" x="40.0" y="111.0" font-size="10" font-weight="450">version: number</text><text class="faint mono" x="28.0" y="128.0" font-size="10" font-weight="600"></text><text class="strongt mono" x="40.0" y="128.0" font-size="10" font-weight="450">spans: Record&lt;name, SpanDefinition&gt;</text></g><g class="nd c-agent k-uml" data-id="sp"><rect class="card" x="16" y="172" width="580" height="147" rx="10" filter="url(#pd-sh)"/><path class="uml-h" d="M16 182a10 10 0 0 1 10-10h560a10 10 0 0 1 10 10v22h-580z"/><text class="cf mono" x="28.0" y="193.0" font-size="12.5" font-weight="680">TelemetrySpanDefinition</text><text class="faint mono" x="28.0" y="223.0" font-size="10" font-weight="600"></text><text class="strongt mono" x="40.0" y="223.0" font-size="10" font-weight="450">description: string</text><text class="faint mono" x="28.0" y="240.0" font-size="10" font-weight="600"></text><text class="strongt mono" x="40.0" y="240.0" font-size="10" font-weight="450">parents: TelemetryParentDefinition</text><text class="faint mono" x="28.0" y="257.0" font-size="10" font-weight="600"></text><text class="strongt mono" x="40.0" y="257.0" font-size="10" font-weight="450">startAttributes: Record&lt;name, StartAttributeDefinition&gt;</text><text class="faint mono" x="28.0" y="274.0" font-size="10" font-weight="600"></text><text class="strongt mono" x="40.0" y="274.0" font-size="10" font-weight="450">endAttributes: Record&lt;name, AttributeDefinition&gt;</text><text class="faint mono" x="28.0" y="291.0" font-size="10" font-weight="600"></text><text class="strongt mono" x="40.0" y="291.0" font-size="10" font-weight="450">events?: Record&lt;name, EventDefinition&gt;</text><text class="faint mono" x="28.0" y="308.0" font-size="10" font-weight="600"></text><text class="strongt mono" x="40.0" y="308.0" font-size="10" font-weight="450">status: { default: &quot;ok&quot;; errorWhen: string }</text></g><g class="nd c-agent k-uml" data-id="ad"><rect class="card" x="16" y="360" width="316" height="156" rx="10" filter="url(#pd-sh)"/><path class="uml-h" d="M16 370a10 10 0 0 1 10-10h296a10 10 0 0 1 10 10v22h-316z"/><text class="cf mono" x="28.0" y="381.0" font-size="12.5" font-weight="680">TelemetryAttributeDefinition</text><text class="faint mono" x="28.0" y="411.0" font-size="10" font-weight="600"></text><text class="strongt mono" x="40.0" y="411.0" font-size="10" font-weight="450">description: string</text><text class="faint mono" x="28.0" y="428.0" font-size="10" font-weight="600"></text><text class="strongt mono" x="40.0" y="428.0" font-size="10" font-weight="450">sensitive?: boolean</text><text class="faint mono" x="28.0" y="445.0" font-size="10" font-weight="600"></text><text class="strongt mono" x="40.0" y="445.0" font-size="10" font-weight="450">cardinality?: &quot;low&quot; | &quot;high&quot;</text><line class="rule" x1="17" y1="454" x2="331" y2="454"/><text class="faint mono" x="28.0" y="471.0" font-size="10" font-weight="600"></text><text class="strongt mono" x="40.0" y="471.0" font-size="10" font-weight="450">type: one of 6 (below)</text><text class="faint mono" x="28.0" y="488.0" font-size="10" font-weight="600"></text><text class="strongt mono" x="40.0" y="488.0" font-size="10" font-weight="450">values? · elementValues?</text><text class="faint mono" x="28.0" y="505.0" font-size="10" font-weight="600"></text><text class="strongt mono" x="40.0" y="505.0" font-size="10" font-weight="450">examples?</text></g><g class="nd c-agent k-uml" data-id="pa"><rect class="card" x="352" y="360" width="244" height="96" rx="10" filter="url(#pd-sh)"/><path class="uml-h" d="M352 370a10 10 0 0 1 10-10h224a10 10 0 0 1 10 10v22h-244z"/><text class="cf mono" x="364.0" y="381.0" font-size="12.5" font-weight="680">TelemetryParentDefinition</text><text class="faint mono" x="364.0" y="411.0" font-size="10" font-weight="600"></text><text class="strongt mono" x="376.0" y="411.0" font-size="10" font-weight="450">{ kind: &quot;any&quot; }</text><text class="faint mono" x="364.0" y="428.0" font-size="10" font-weight="600"></text><text class="strongt mono" x="376.0" y="428.0" font-size="10" font-weight="450">{ kind: &quot;root_or_external&quot; }</text><text class="faint mono" x="364.0" y="445.0" font-size="10" font-weight="600"></text><text class="strongt mono" x="376.0" y="445.0" font-size="10" font-weight="450">{ kind: &quot;spans&quot;, spans }</text></g><g class="nd c-agent k-uml" data-id="ev"><rect class="card" x="352" y="476" width="244" height="79" rx="10" filter="url(#pd-sh)"/><path class="uml-h" d="M352 486a10 10 0 0 1 10-10h224a10 10 0 0 1 10 10v22h-244z"/><text class="cf mono" x="364.0" y="497.0" font-size="12.5" font-weight="680">TelemetryEventDefinition</text><text class="faint mono" x="364.0" y="527.0" font-size="10" font-weight="600"></text><text class="strongt mono" x="376.0" y="527.0" font-size="10" font-weight="450">description: string</text><text class="faint mono" x="364.0" y="544.0" font-size="10" font-weight="600"></text><text class="strongt mono" x="376.0" y="544.0" font-size="10" font-weight="450">attributes: Record&lt;…&gt;</text></g><text class="zh strongt mono" x="16.0" y="584.0" font-size="9.0" font-weight="500">type：string · number · boolean · string[] · number[] · boolean[]</text><text class="en strongt mono" x="16.0" y="584.0" font-size="9.0" font-weight="500">type: string · number · boolean · string[] · number[] · boolean[]</text><text class="zh muted" x="16.0" y="602.0" font-size="8.8" font-weight="450">values = 标量的封闭集合；elementValues = 数组元素的封闭集合</text><text class="en muted" x="16.0" y="602.0" font-size="8.8" font-weight="450">values = a closed set for scalars; elementValues = for array elements</text><text class="zh muted" x="16.0" y="620.0" font-size="8.8" font-weight="450">start 与 event 属性另加 required: boolean；end 属性没有，永远可选</text><text class="en muted" x="16.0" y="620.0" font-size="8.8" font-weight="450">start and event attributes add required: boolean; end attributes never do</text><text class="zh faint" x="640.0" y="81.0" font-size="10" font-weight="650" letter-spacing=".04em">README 的例子（description 字段从略）</text><text class="en faint" x="640.0" y="81.0" font-size="10" font-weight="650" letter-spacing=".04em">The README example (descriptions omitted)</text><text class="strongt mono" x="640.0" y="102.0" font-size="9.2" font-weight="600">defineTelemetrySchema({</text><text class="muted mono" x="654.0" y="118.0" font-size="9.2" font-weight="450">version: 1,</text><text class="muted mono" x="654.0" y="134.0" font-size="9.2" font-weight="450">spans: {</text><text class="strongt mono" x="668.0" y="150.0" font-size="9.2" font-weight="600">&#x27;example.read&#x27;: {</text><text class="muted mono" x="682.0" y="166.0" font-size="9.2" font-weight="450">parents: { kind: &#x27;any&#x27; },</text><text class="muted mono" x="682.0" y="182.0" font-size="9.2" font-weight="450">startAttributes: {</text><text class="muted mono" x="696.0" y="198.0" font-size="9.2" font-weight="450">&#x27;example.resource&#x27;: { type: &#x27;string&#x27;,</text><text class="muted mono" x="710.0" y="214.0" font-size="9.2" font-weight="450">required: true, values: [&#x27;account&#x27;, &#x27;project&#x27;] },</text><text class="muted mono" x="682.0" y="230.0" font-size="9.2" font-weight="450">},</text><text class="muted mono" x="682.0" y="246.0" font-size="9.2" font-weight="450">endAttributes: {</text><text class="muted mono" x="696.0" y="262.0" font-size="9.2" font-weight="450">&#x27;example.item_count&#x27;: { type: &#x27;number&#x27; },</text><text class="muted mono" x="682.0" y="278.0" font-size="9.2" font-weight="450">},</text><text class="muted mono" x="682.0" y="294.0" font-size="9.2" font-weight="450">events: {</text><text class="muted mono" x="696.0" y="310.0" font-size="9.2" font-weight="450">&#x27;example.cache&#x27;: { attributes: {</text><text class="muted mono" x="710.0" y="326.0" font-size="9.2" font-weight="450">&#x27;example.cache.hit&#x27;: { type: &#x27;boolean&#x27;,</text><text class="muted mono" x="724.0" y="342.0" font-size="9.2" font-weight="450">required: true } } },</text><text class="muted mono" x="682.0" y="358.0" font-size="9.2" font-weight="450">},</text><text class="muted mono" x="682.0" y="374.0" font-size="9.2" font-weight="450">status: { default: &#x27;ok&#x27;, errorWhen: &#x27;…&#x27; },</text><text class="muted mono" x="668.0" y="390.0" font-size="9.2" font-weight="450">},</text><text class="muted mono" x="654.0" y="406.0" font-size="9.2" font-weight="450">},</text><text class="strongt mono" x="640.0" y="422.0" font-size="9.2" font-weight="600">} as const)</text><text class="zh strongt" x="628.0" y="474.0" font-size="9.6" font-weight="650">何时可知</text><text class="en strongt" x="628.0" y="474.0" font-size="9.6" font-weight="650">When a value is known</text><text class="zh muted" x="628.0" y="492.0" font-size="8.8" font-weight="450">startAttributes：开始时传入 starter 的 attributes 参数</text><text class="en muted" x="628.0" y="492.0" font-size="8.8" font-weight="450">startAttributes: passed to the starter when the span is created</text><text class="zh muted" x="628.0" y="508.0" font-size="8.8" font-weight="450">endAttributes：之后用 span.setAttributes() 补充，可以不调</text><text class="en muted" x="628.0" y="508.0" font-size="8.8" font-weight="450">endAttributes: added later with span.setAttributes(), or not at all</text><text class="zh muted" x="628.0" y="524.0" font-size="8.8" font-weight="450">两者落在同一个后端 span 的同一个属性袋里。</text><text class="en muted" x="628.0" y="524.0" font-size="8.8" font-weight="450">Both land in the same attribute bag of the same backend span.</text><text class="zh strongt" x="628.0" y="556.0" font-size="9.0" font-weight="600">defineTelemetrySchema() 是类型化的恒等函数：</text><text class="en strongt" x="628.0" y="556.0" font-size="9.0" font-weight="600">defineTelemetrySchema() is a typed identity function:</text><text class="zh muted" x="628.0" y="572.0" font-size="8.8" font-weight="450">原样返回参数，运行时不校验、不强制父子规则。</text><text class="en muted" x="628.0" y="572.0" font-size="8.8" font-weight="450">it returns its argument; no runtime validation or parent rules.</text><g class="lg"><rect class="lg-sw c-agent" x="24.0" y="638" width="14" height="12" rx="3.5"/><text class="zh lg-t" x="44.0" y="648.0" font-size="11" font-weight="500">schema 类型</text><text class="en lg-t" x="44.0" y="648.0" font-size="11" font-weight="500">schema types</text><g class="ed k-dep"><path class="ln" d="M139.8 644h22"/><path class="ah" d="M167.8 644l-8 -4.2q2 4.2 0 8.4z"/></g><text class="zh lg-t" x="175.8" y="648.0" font-size="11" font-weight="500">包含（◆）</text><text class="en lg-t" x="175.8" y="648.0" font-size="11" font-weight="500">contains (◆)</text></g></svg>

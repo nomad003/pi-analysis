@@ -8,11 +8,12 @@ fact and link is computed from the source at the release tag `v1.10.0` (`23b38e6
 - Live URL: https://pi-analysis-apv.pages.dev/
 - Plan, information architecture and package status: [PLAN.md](PLAN.md). The rendered version is `roadmap/index.html`.
 - Status: 12 packages plus `apps/p4`, 29 pages, 117 diagrams. `protocol`, `client` and `server` are not in this tag.
-- Build: `PI_OUT=../site python3 build.py`. Verify links: `python3 -c "import shoot2; print(shoot2.link_check())"` after a build into `/workspace/pi-site`, or point `shoot2.SITE` at the built tree.
+- Build: `PI_OUT=../site python3 build.py`. The same run writes the interactive site, `site/blog/` and `../blog/` (Markdown + SVG). Verify links: `python3 -c "import shoot2; print(shoot2.link_check())"` after a build into `/workspace/pi-site`, or point `shoot2.SITE` at the built tree. `pages.json` includes the blog pages, so the link check covers them.
 
 | file | role |
 |---|---|
 | `build.py` | multi-page generator: facts and assertions, chrome (top bar, package switcher, breadcrumbs), all pages and decks, font subsetting |
+| `blog.py` | long-form articles (`site/blog/`) plus Markdown and standalone SVGs (`blog/`), called at the end of `build.py` from the pages just written |
 | `content.py` | the 12 first-edition sections (now spread over the hub and package pages) |
 | `deep_agent.py`, `deep_ai.py`, `deep_ca.py`, `deep_tui.py`, `deep_mcp.py`, `deep_cm.py`, `deep_schema.py`, `deep_chord.py`, `deep_durable.py`, `deep_env.py`, `deep_telemetry.py`, `deep_evals.py`, `deep_p4.py` | deep-dive content for the 12 packages and `apps/p4` |
 | `pkgmeta.py` | package registry: status, grouping, template; the facts come from package.json |

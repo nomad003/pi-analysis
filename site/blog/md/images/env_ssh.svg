@@ -1,0 +1,135 @@
+<svg class="pd" id="pd-env_ssh" viewBox="0 0 1120 650" width="1120" height="650" role="img" aria-label="Reaching a machine over SSH: trust → detect → deploy → start" xmlns="http://www.w3.org/2000/svg"><style>
+svg.pd{
+  --font:"Inter","Pi CJK","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,"Pi CJK",monospace;
+  --bg:#ffffff;--bg-2:#f7f8fa;--surface:#ffffff;--surface-2:#f9fafb;--border:#e7e9ee;--border-2:#d9dde4;
+  --text:#0b0d12;--text-2:#475061;--text-3:#8a93a3;--accent:#6b4cf6;--accent-2:#8b5cf6;--accent-soft:#f1edff;
+  --code-bg:#f3f4f7;--code-text:#3b2a8a;--shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px -12px rgba(16,24,40,.12);
+  --modes:#f59e0b;--coding:#8b5cf6;--ext:#14b8a6;--agent:#3b82f6;--ai:#10b981;--tui:#ec4899;--infra:#a3adbb;--err:#ef4444;
+  --modes-bg:#fff6e5;--coding-bg:#f2edff;--ext-bg:#e5f8f5;--agent-bg:#e8f0ff;--ai-bg:#e6f7ef;--tui-bg:#fdebf4;--infra-bg:#f3f5f8;
+  --modes-fg:#7a3e06;--coding-fg:#3b1a7a;--ext-fg:#0f4c45;--agent-fg:#1e3a8a;--ai-fg:#064e3b;--tui-fg:#831843;--infra-fg:#334155;
+  color-scheme:light;
+--dg-grid:#e3e7ee;--dg-card:#fbfcfe;--dg-card-top:#ffffff;--dg-card-stroke:#dde2ea;--dg-edge:#97a1b2;--dg-edge-2:#c3cad6;
+  --dg-shadow:rgba(15,23,42,.10);--dg-shadow2:rgba(15,23,42,.07);--dg-step-text:#ffffff;--dg-label:#ffffff;--dg-band:#f6f7f9;--dg-fx:rgba(255,255,255,.95);--accent-c:#6b4cf6--font:"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--mono:ui-monospace,"JetBrains Mono",monospace;}
+svg.pd text.en{display:none!important}
+/* Hand-drawn SVG diagram system: one palette (layer tokens from base.css), light + dark via CSS variables */
+
+:root[data-theme=dark]{--dg-grid:#1b1f29;--dg-card:#131720;--dg-card-top:#181d28;--dg-card-stroke:#2a3141;--dg-edge:#5f6a7e;--dg-edge-2:#3a4252;
+  --dg-shadow:rgba(0,0,0,.55);--dg-shadow2:rgba(0,0,0,.35);--dg-step-text:#0b0d12;--dg-label:#0f1218;--dg-band:#10131a;--dg-fx:rgba(255,255,255,.75);--accent-c:#a78bfa}
+.dg{line-height:1}
+.dg svg.pd{display:block;margin:0 auto;height:auto;max-width:100%}
+.pd{font-family:var(--font);user-select:none;-webkit-user-select:none}
+.pd text{fill:var(--text)}
+.pd .mono{font-family:var(--mono);font-feature-settings:normal}
+.pd .c-modes{--c:var(--modes);--cb:var(--modes-bg);--cf:var(--modes-fg)}
+.pd .c-coding{--c:var(--coding);--cb:var(--coding-bg);--cf:var(--coding-fg)}
+.pd .c-ext{--c:var(--ext);--cb:var(--ext-bg);--cf:var(--ext-fg)}
+.pd .c-agent{--c:var(--agent);--cb:var(--agent-bg);--cf:var(--agent-fg)}
+.pd .c-ai{--c:var(--ai);--cb:var(--ai-bg);--cf:var(--ai-fg)}
+.pd .c-tui{--c:var(--tui);--cb:var(--tui-bg);--cf:var(--tui-fg)}
+.pd .c-infra{--c:#8b95a7;--cb:var(--infra-bg);--cf:var(--infra-fg)}
+:root[data-theme=dark] .pd .c-infra{--c:#7d889c}
+.pd .c-err{--c:var(--err);--cb:color-mix(in srgb,var(--err) 10%,var(--surface));--cf:var(--err)}
+.pd .c-accent{--c:var(--accent-c);--cb:var(--accent-soft);--cf:var(--accent)}
+.pd .c-term{--c:var(--text);--cb:var(--text);--cf:var(--bg)}
+/* containers */
+.pd .grp-bg{fill:color-mix(in srgb,var(--c) 5.5%,var(--surface));stroke:color-mix(in srgb,var(--c) 34%,transparent);stroke-width:1}
+.pd .grp.dash .grp-bg{stroke-dasharray:5 4;fill:color-mix(in srgb,var(--c) 3%,var(--surface))}
+.pd .grp .tile{fill:color-mix(in srgb,var(--c) 16%,transparent)}
+.pd .grp-t{fill:var(--cf)}
+.pd .grp-s{fill:var(--text-3)}
+.pd .band{fill:var(--dg-band);stroke:var(--border);stroke-dasharray:3 4}
+.pd .band-s{fill:color-mix(in srgb,var(--c) 6%,transparent);stroke:none}
+/* nodes */
+.pd .card{fill:url(#pd-card);stroke:var(--dg-card-stroke);stroke-width:1}
+.pd .nd.strong .card{stroke:color-mix(in srgb,var(--c) 60%,var(--dg-card-stroke));stroke-width:1.25}
+.pd .nd .topbar{fill:var(--c)}
+.pd .nd .tile{fill:color-mix(in srgb,var(--c) 15%,transparent)}
+.pd .ico{fill:none;stroke:var(--c);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pd .n-t{fill:var(--text)}
+.pd .n-s{fill:var(--text-2)}
+.pd .nd .tag{fill:color-mix(in srgb,var(--c) 14%,transparent)}
+.pd .tag-t{fill:var(--cf)}
+.pd .k-tint .card{fill:color-mix(in srgb,var(--c) 9%,var(--surface));stroke:color-mix(in srgb,var(--c) 45%,transparent)}
+.pd .k-term .card{fill:var(--c);stroke:none}
+.pd .k-term .n-t,.pd .k-term .n-s{fill:var(--bg)}
+.pd .k-term .tile{fill:color-mix(in srgb,var(--bg) 18%,transparent)}
+.pd .k-term .ico{stroke:var(--bg)}
+.pd .k-pill .card{fill:color-mix(in srgb,var(--c) 10%,var(--surface));stroke:color-mix(in srgb,var(--c) 50%,transparent)}
+.pd .k-pill .n-t{fill:var(--cf)}
+.pd .k-dec .card{fill:var(--surface);stroke:color-mix(in srgb,var(--c) 55%,var(--dg-card-stroke));stroke-dasharray:4 3}
+.pd .decg{fill:color-mix(in srgb,var(--c) 22%,transparent);stroke:var(--c);stroke-width:1.3}
+.pd .k-err .card{fill:color-mix(in srgb,var(--err) 7%,var(--surface));stroke:color-mix(in srgb,var(--err) 55%,transparent)}
+.pd .k-err .n-t{fill:color-mix(in srgb,var(--err) 80%,var(--text))}
+.pd .k-ghost .card{fill:transparent;stroke:var(--dg-card-stroke);stroke-dasharray:4 3;filter:none}
+.pd .k-ghost .n-t{fill:var(--text-3)}
+.pd .k-ghost .n-s{fill:var(--text-3)}
+/* chips */
+.pd .chipg rect{fill:color-mix(in srgb,var(--c) 10%,var(--surface));stroke:color-mix(in srgb,var(--c) 32%,transparent)}
+.pd .chipg .chip-t{fill:var(--cf)}
+.pd .chipg .dot{fill:var(--c)}
+.pd .chipg.plain rect{fill:var(--surface);stroke:var(--dg-card-stroke)}
+.pd .chipg.plain .chip-t{fill:var(--text-2)}
+.pd .chipg.solid rect{fill:var(--c);stroke:none}
+.pd .chipg.solid .chip-t{fill:var(--dg-step-text)}
+/* edges */
+.pd .ed .ln{fill:none;stroke:var(--dg-edge);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pd .ed .ah{fill:var(--dg-edge);stroke:var(--dg-edge);stroke-width:.8;stroke-linejoin:round}
+.pd .ed.k-main .ln,.pd .ed[class*=" c-"] .ln{stroke:var(--c)}
+.pd .ed.k-main .ln{stroke-width:2}
+.pd .ed.k-main .ah,.pd .ed[class*=" c-"] .ah{fill:var(--c);stroke:var(--c)}
+.pd .ed.k-event .ln,.pd .ed.k-dev .ln{stroke-dasharray:5 4}
+.pd .ed.k-ref .ln{stroke-dasharray:1.5 4;stroke-width:1.6}
+.pd .ed.k-err .ln{stroke:var(--err);stroke-dasharray:5 4}
+.pd .ed.k-err .ah{fill:var(--err);stroke:var(--err)}
+.pd .ed.k-faint .ln{stroke:var(--dg-edge-2)}
+.pd .ed.k-faint .ah{fill:var(--dg-edge-2);stroke:var(--dg-edge-2)}
+.pd .ed .fx{fill:none;stroke:var(--dg-fx);stroke-width:1.2;stroke-dasharray:2 14;stroke-linecap:round;animation:pd-flow 1.6s linear infinite;opacity:.9}
+@keyframes pd-flow{to{stroke-dashoffset:-32}}
+.pd .el rect{fill:var(--dg-label);stroke:var(--dg-card-stroke)}
+.pd .el .el-t{fill:var(--text-2)}
+.pd .el[class*=" c-"] rect{fill:color-mix(in srgb,var(--c) 8%,var(--dg-label));stroke:color-mix(in srgb,var(--c) 40%,transparent)}
+.pd .el[class*=" c-"] .el-t{fill:var(--cf)}
+.pd .el.err rect{fill:color-mix(in srgb,var(--err) 7%,var(--dg-label));stroke:color-mix(in srgb,var(--err) 45%,transparent)}
+.pd .el.err .el-t{fill:color-mix(in srgb,var(--err) 85%,var(--text))}
+.pd .ed .mk{stroke:var(--dg-edge);stroke-width:1.3;stroke-linejoin:round}
+.pd .ed .mk.diamond{fill:var(--dg-edge)}
+.pd .ed .mk.odiamond,.pd .ed .mk.tri{fill:var(--surface)}
+.pd .ed[class*=" c-"] .mk{stroke:var(--c)}
+.pd .ed[class*=" c-"] .mk.diamond{fill:var(--c)}
+.pd .stp circle{fill:var(--c);stroke:var(--surface);stroke-width:2}
+.pd .stp text{fill:var(--dg-step-text);font-family:var(--font)}
+.pd .faint{fill:var(--text-3)}
+.pd .muted{fill:var(--text-2)}
+.pd .strongt{fill:var(--text)}
+.pd .cf{fill:var(--cf)}
+.pd .lg-t{fill:var(--text-2)}
+.pd .lg-sw{fill:color-mix(in srgb,var(--c) 18%,var(--surface));stroke:var(--c)}
+.pd .rule{stroke:var(--border);stroke-width:1}
+.pd .rule-d{stroke:var(--border-2);stroke-width:1;stroke-dasharray:3 4}
+.pd .life{stroke:var(--dg-edge-2);stroke-width:1.2;stroke-dasharray:3 4}
+.pd .act{fill:color-mix(in srgb,var(--c) 22%,var(--surface));stroke:color-mix(in srgb,var(--c) 70%,transparent);stroke-width:1}
+.pd .fillc{fill:var(--c)}
+.pd .fillcb{fill:color-mix(in srgb,var(--c) 14%,var(--surface));stroke:color-mix(in srgb,var(--c) 45%,transparent)}
+.pd .codebg{fill:var(--code-bg);stroke:var(--border)}
+.pd .hl-row{fill:color-mix(in srgb,var(--accent-c) 9%,transparent)}
+/* hover focus */
+.pd .nd,.pd .ed,.pd .el,.pd .chipg{transition:opacity .18s ease}
+.pd .nd{cursor:default}
+.pd.focus .nd:not(.on),.pd.focus .ed:not(.on){opacity:.18}
+.pd.focus .nd.on .card{stroke:var(--c);stroke-width:1.6}
+.pd.focus .ed.on .ln{stroke-width:2.2}
+@media (prefers-reduced-motion:reduce){.pd .ed .fx{display:none}}
+
+.pd .uml-h{fill:var(--cb)}
+.pd .k-uml .card{fill:var(--dg-card)}
+</style><defs>
+<pattern id="pd-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" style="fill:var(--dg-grid)"/></pattern>
+<linearGradient id="pd-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--dg-card-top)"/><stop offset="1" style="stop-color:var(--dg-card)"/></linearGradient>
+<filter id="pd-sh" x="-8%" y="-12%" width="116%" height="150%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="0.6" result="b1"/><feOffset in="b1" dy="0.6" result="o1"/>
+<feFlood style="flood-color:var(--dg-shadow)" result="c1"/><feComposite in="c1" in2="o1" operator="in" result="s1"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b2"/><feOffset in="b2" dy="4" result="o2"/>
+<feFlood style="flood-color:var(--dg-shadow2)" result="c2"/><feComposite in="c2" in2="o2" operator="in" result="s2"/>
+<feMerge><feMergeNode in="s2"/><feMergeNode in="s1"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs><rect x="0" y="0" width="1120" height="650" fill="var(--bg)"/><title>Reaching a machine over SSH: trust → detect → deploy → start</title><rect class="pd-grid" x="0" y="0" width="1120" height="650" fill="url(#pd-dots)"/><g class="grp c-infra" data-id="dp"><rect class="grp-bg" x="548" y="52" width="556" height="252" rx="16"/><rect class="tile" x="562" y="64" width="22" height="22" rx="6"/><g class="ico" transform="translate(565.0,67.0) scale(0.6667)"><path d="M12 2.8l8.2 4.4v9.6L12 21.2l-8.2-4.4V7.2z"/><path d="M3.8 7.2L12 11.6l8.2-4.4M12 11.6v9.6"/></g><text class="zh grp-t" x="592.0" y="79.5" font-size="12.5" font-weight="650">deployDaemon 的细节（POSIX）</text><text class="en grp-t" x="592.0" y="79.5" font-size="12.5" font-weight="650">deployDaemon in detail (POSIX)</text><text class="grp-s" x="797.7" y="79.5" font-size="11.5" font-weight="450">src/ssh.ts</text></g><rect class="codebg" x="564" y="92" width="524" height="110" rx="8"/><g class="grp c-modes" data-id="ar"><rect class="grp-bg" x="548" y="320" width="556" height="236" rx="16"/><rect class="tile" x="562" y="332" width="22" height="22" rx="6"/><g class="ico" transform="translate(565.0,335.0) scale(0.6667)"><path d="M12 2.8l7.5 2.9v5.6c0 4.6-3.2 8.2-7.5 9.9-4.3-1.7-7.5-5.3-7.5-9.9V5.7z"/><path d="M8.8 12l2.3 2.3 4.2-4.6"/></g><text class="zh grp-t" x="592.0" y="347.5" font-size="12.5" font-weight="650">sshArguments()：每次调用都锁死这些选项</text><text class="en grp-t" x="592.0" y="347.5" font-size="12.5" font-weight="650">sshArguments(): these options on every call</text></g><g class="ed k-main c-infra " data-a="s0" data-b="s1"><path class="ln" d="M287.0 120.0L287.0 130.0"/><path class="ah" d="M287.0 136.0L282.8 128.0Q287.0 130.0 291.2 128.0Z"/></g><g class="ed k-main c-infra " data-a="s1" data-b="s2"><path class="ln" d="M287.0 192.0L287.0 202.0"/><path class="ah" d="M287.0 208.0L282.8 200.0Q287.0 202.0 291.2 200.0Z"/></g><g class="ed k-main c-infra " data-a="s2" data-b="s3"><path class="ln" d="M287.0 264.0L287.0 274.0"/><path class="ah" d="M287.0 280.0L282.8 272.0Q287.0 274.0 291.2 272.0Z"/></g><g class="ed k-main c-infra " data-a="s3" data-b="s4"><path class="ln" d="M287.0 336.0L287.0 346.0"/><path class="ah" d="M287.0 352.0L282.8 344.0Q287.0 346.0 291.2 344.0Z"/></g><g class="nd c-modes k-card" data-id="s0"><rect class="card" x="52" y="64" width="470" height="56" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="62" y="79.0" width="26" height="26" rx="7"/><g class="ico" transform="translate(67.0,84.0) scale(0.6667)"><path d="M12 2.8l7.5 2.9v5.6c0 4.6-3.2 8.2-7.5 9.9-4.3-1.7-7.5-5.3-7.5-9.9V5.7z"/><path d="M8.8 12l2.3 2.3 4.2-4.6"/></g><text class="n-t mono" x="97.0" y="89.0" font-size="11.5" font-weight="620">scanHostKey</text><text class="zh n-s" x="97.0" y="104.2" font-size="9.2" font-weight="450">用临时 known_hosts 抓取主机密钥，给用户比对指纹</text><text class="en n-s" x="97.0" y="104.2" font-size="9.2" font-weight="450">capture the host key with a temp known_hosts; owner checks fingerprints</text></g><g class="nd c-modes k-card" data-id="s1"><rect class="card" x="52" y="136" width="470" height="56" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="62" y="151.0" width="26" height="26" rx="7"/><g class="ico" transform="translate(67.0,156.0) scale(0.6667)"><circle cx="7.5" cy="15.5" r="4"/><path d="M10.5 12.5l9-9M16.5 6.5l2.5 2.5"/></g><text class="n-t mono" x="97.0" y="161.0" font-size="11.5" font-weight="620">acceptHostKey</text><text class="zh n-s" x="97.0" y="176.2" font-size="9.2" font-weight="450">写进应用自己的 known_hosts，固定别名</text><text class="en n-s" x="97.0" y="176.2" font-size="9.2" font-weight="450">store it in the app&#x27;s own known_hosts, under a fixed alias</text></g><g class="nd c-infra k-card" data-id="s2"><rect class="card" x="52" y="208" width="470" height="56" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="62" y="223.0" width="26" height="26" rx="7"/><g class="ico" transform="translate(67.0,228.0) scale(0.6667)"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></g><text class="n-t mono" x="97.0" y="233.0" font-size="11.5" font-weight="620">detectPlatform</text><text class="zh n-s" x="97.0" y="248.2" font-size="9.2" font-weight="450">POSIX：sh -c uname …；Windows：PowerShell</text><text class="en n-s" x="97.0" y="248.2" font-size="9.2" font-weight="450">POSIX: sh -c uname …; Windows: PowerShell</text></g><g class="nd c-infra k-card strong" data-id="s3"><rect class="card" x="52" y="280" width="470" height="56" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="62" y="295.0" width="26" height="26" rx="7"/><g class="ico" transform="translate(67.0,300.0) scale(0.6667)"><path d="M12 2.8l8.2 4.4v9.6L12 21.2l-8.2-4.4V7.2z"/><path d="M3.8 7.2L12 11.6l8.2-4.4M12 11.6v9.6"/></g><text class="n-t mono" x="97.0" y="305.0" font-size="11.5" font-weight="620">deployDaemon</text><text class="zh n-s" x="97.0" y="320.2" font-size="9.2" font-weight="450">按 SHA-256 命名、校验后才放到位</text><text class="en n-s" x="97.0" y="320.2" font-size="9.2" font-weight="450">named by SHA-256, verified before it is put in place</text></g><g class="nd c-infra k-card" data-id="s4"><rect class="card" x="52" y="352" width="470" height="56" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="62" y="367.0" width="26" height="26" rx="7"/><g class="ico" transform="translate(67.0,372.0) scale(0.6667)"><path d="M7.5 4.8v14.4a.8.8 0 0 0 1.2.7l11.4-7.2a.8.8 0 0 0 0-1.4L8.7 4.1a.8.8 0 0 0-1.2.7z"/></g><text class="n-t mono" x="97.0" y="377.0" font-size="11.5" font-weight="620">pi-env serve --token &lt;hex&gt;</text><text class="zh n-s" x="97.0" y="392.2" font-size="9.2" font-weight="450">经 ssh 启动；等到 &quot;PI-ENV &lt;token&gt;&quot; 这一行</text><text class="en n-s" x="97.0" y="392.2" font-size="9.2" font-weight="450">started over ssh; wait for the &quot;PI-ENV &lt;token&gt;&quot; line</text></g><g class="chipg c-modes "><rect x="564.0" y="362.0" width="86.2" height="22" rx="6"/><text class="chip-t mono" x="571.0" y="376.4" font-size="9.4" font-weight="550">BatchMode=yes</text></g><g class="chipg c-modes "><rect x="656.2" y="362.0" width="141.7" height="22" rx="6"/><text class="chip-t mono" x="663.2" y="376.4" font-size="9.4" font-weight="550">ClearAllForwardings=yes</text></g><g class="chipg c-modes "><rect x="803.8" y="362.0" width="97.3" height="22" rx="6"/><text class="chip-t mono" x="810.8" y="376.4" font-size="9.4" font-weight="550">ForwardAgent=no</text></g><g class="chipg c-modes "><rect x="907.1" y="362.0" width="86.2" height="22" rx="6"/><text class="chip-t mono" x="914.1" y="376.4" font-size="9.4" font-weight="550">ForwardX11=no</text></g><g class="chipg c-modes "><rect x="564.0" y="390.0" width="102.8" height="22" rx="6"/><text class="chip-t mono" x="571.0" y="404.4" font-size="9.4" font-weight="550">ControlMaster=no</text></g><g class="chipg c-modes "><rect x="672.8" y="390.0" width="113.9" height="22" rx="6"/><text class="chip-t mono" x="679.8" y="404.4" font-size="9.4" font-weight="550">RemoteCommand=none</text></g><g class="chipg c-modes "><rect x="792.7" y="390.0" width="130.6" height="22" rx="6"/><text class="chip-t mono" x="799.7" y="404.4" font-size="9.4" font-weight="550">PermitLocalCommand=no</text></g><g class="chipg c-modes "><rect x="929.3" y="390.0" width="69.5" height="22" rx="6"/><text class="chip-t mono" x="936.3" y="404.4" font-size="9.4" font-weight="550">SendEnv=-*</text></g><g class="chipg c-modes "><rect x="564.0" y="418.0" width="108.4" height="22" rx="6"/><text class="chip-t mono" x="571.0" y="432.4" font-size="9.4" font-weight="550">ConnectTimeout=15</text></g><g class="chipg c-modes "><rect x="678.4" y="418.0" width="136.1" height="22" rx="6"/><text class="chip-t mono" x="685.4" y="432.4" font-size="9.4" font-weight="550">ServerAliveInterval=15</text></g><g class="chipg c-modes "><rect x="820.5" y="418.0" width="152.8" height="22" rx="6"/><text class="chip-t mono" x="827.5" y="432.4" font-size="9.4" font-weight="550">GlobalKnownHostsFile=none</text></g><g class="chipg c-modes "><rect x="564.0" y="446.0" width="186.1" height="22" rx="6"/><text class="chip-t mono" x="571.0" y="460.4" font-size="9.4" font-weight="550">IgnoreUnknown=KnownHostsCommand</text></g><g class="chipg c-modes "><rect x="756.1" y="446.0" width="136.1" height="22" rx="6"/><text class="chip-t mono" x="763.1" y="460.4" font-size="9.4" font-weight="550">KnownHostsCommand=none</text></g><g class="chipg c-modes "><rect x="898.2" y="446.0" width="119.5" height="22" rx="6"/><text class="chip-t mono" x="905.2" y="460.4" font-size="9.4" font-weight="550">VerifyHostKeyDNS=no</text></g><g class="chipg c-modes "><rect x="564.0" y="474.0" width="108.4" height="22" rx="6"/><text class="chip-t mono" x="571.0" y="488.4" font-size="9.4" font-weight="550">UpdateHostKeys=no</text></g><g class="chipg c-modes "><rect x="678.4" y="474.0" width="108.4" height="22" rx="6"/><text class="chip-t mono" x="685.4" y="488.4" font-size="9.4" font-weight="550">HashKnownHosts=no</text></g><g class="chipg c-modes "><rect x="792.7" y="474.0" width="113.9" height="22" rx="6"/><text class="chip-t mono" x="799.7" y="488.4" font-size="9.4" font-weight="550">IdentitiesOnly=yes</text></g><g class="chipg c-modes "><rect x="564.0" y="502.0" width="202.7" height="22" rx="6"/><text class="chip-t mono" x="571.0" y="516.4" font-size="9.4" font-weight="550">PreferredAuthentications=publickey</text></g><g class="chipg c-modes "><rect x="772.7" y="502.0" width="141.7" height="22" rx="6"/><text class="chip-t mono" x="779.7" y="516.4" font-size="9.4" font-weight="550">GSSAPIAuthentication=no</text></g><g class="chipg c-modes "><rect x="920.4" y="502.0" width="158.3" height="22" rx="6"/><text class="chip-t mono" x="927.4" y="516.4" font-size="9.4" font-weight="550">HostbasedAuthentication=no</text></g><g class="chipg c-modes "><rect x="564.0" y="530.0" width="119.5" height="22" rx="6"/><text class="chip-t mono" x="571.0" y="544.4" font-size="9.4" font-weight="550">PKCS11Provider=none</text></g><g class="chipg c-modes "><rect x="689.5" y="530.0" width="108.4" height="22" rx="6"/><text class="chip-t mono" x="696.5" y="544.4" font-size="9.4" font-weight="550">AddKeysToAgent=no</text></g><g class="chipg c-modes "><rect x="803.8" y="530.0" width="152.8" height="22" rx="6"/><text class="chip-t mono" x="810.8" y="544.4" font-size="9.4" font-weight="550">StrictHostKeyChecking=yes</text></g><g class="chipg c-modes "><rect x="564.0" y="558.0" width="175.0" height="22" rx="6"/><text class="chip-t mono" x="571.0" y="572.4" font-size="9.4" font-weight="550">UserKnownHostsFile=&lt;app file&gt;</text></g><g class="chipg c-modes "><rect x="745.0" y="558.0" width="125.0" height="22" rx="6"/><text class="chip-t mono" x="752.0" y="572.4" font-size="9.4" font-weight="550">HostKeyAlias=&lt;alias&gt;</text></g><text class="zh muted" x="52.0" y="440.0" font-size="9.4" font-weight="450">connectSsh()：立即探测与部署（3–4），守护进程在第一个请求时启动；sshConnection()：全部懒执行，</text><text class="en muted" x="52.0" y="440.0" font-size="9.4" font-weight="450">connectSsh(): detects and deploys now (3–4), the daemon starts on the first request; sshConnection(): all lazily;</text><text class="zh muted" x="52.0" y="458.0" font-size="9.4" font-weight="450">失败就是该操作的错误，下一次操作再试。forgetHostKey() 删除已存的密钥。</text><text class="en muted" x="52.0" y="458.0" font-size="9.4" font-weight="450">a failure is that operation&#x27;s error and the next one retries. forgetHostKey() removes a key.</text><text class="zh strongt mono" x="576.0" y="112.0" font-size="10.5" font-weight="600">f=~/.pi/mobile/tools/pi-env-{sha256 前 32 位}</text><text class="en strongt mono" x="576.0" y="112.0" font-size="10.5" font-weight="600">f=~/.pi/mobile/tools/pi-env-{first 32 of sha256}</text><text class="zh muted mono" x="576.0" y="128.0" font-size="10.5" font-weight="450"># 检查：present → 直接用 · missing → 上传 · nohash → 报错</text><text class="en muted mono" x="576.0" y="128.0" font-size="10.5" font-weight="450"># check: present → use it · missing → upload · nohash → error</text><text class=" mono" x="576.0" y="144.0" font-size="10.5" font-weight="450">t=$(mktemp &quot;$d/.pi-env.XXXXXX&quot;); cat &gt; &quot;$t&quot;</text><text class="zh  mono" x="576.0" y="160.0" font-size="10.5" font-weight="450">[ &quot;$(hash &quot;$t&quot;)&quot; = {sha256} ] || 删除并报 corrupt</text><text class="en  mono" x="576.0" y="160.0" font-size="10.5" font-weight="450">[ &quot;$(hash &quot;$t&quot;)&quot; = {sha256} ] || rm, &quot;upload is corrupt&quot;</text><text class=" mono" x="576.0" y="176.0" font-size="10.5" font-weight="450">chmod 700 &quot;$t&quot;; mv -f &quot;$t&quot; &quot;$f&quot;</text><text class="zh muted mono" x="576.0" y="192.0" font-size="10.5" font-weight="450"># 删除其他 pi-env-*（运行中的保持打开直到退出）</text><text class="en muted mono" x="576.0" y="192.0" font-size="10.5" font-weight="450"># remove other pi-env-* (running ones stay open until exit)</text><text class="zh faint" x="564.0" y="290.0" font-size="9.0" font-weight="450">hash 依次尝试 sha256sum、shasum、openssl；Windows 用 Get-FileHash 与 base64 上传。</text><text class="en faint" x="564.0" y="290.0" font-size="9.0" font-weight="450">hash tries sha256sum, shasum, openssl; Windows uses Get-FileHash and a base64 upload.</text><text class="zh muted" x="564.0" y="606.0" font-size="9.2" font-weight="450">不转发任何东西、不复用连接、不执行配置的命令、不发送本地 locale。</text><text class="en muted" x="564.0" y="606.0" font-size="9.2" font-weight="450">No forwarding of any kind, no shared connections, no configured commands, no local locale.</text><text class="zh muted" x="564.0" y="624.0" font-size="9.2" font-weight="450">accept-new 只在 scanHostKey 的临时文件里使用。</text><text class="en muted" x="564.0" y="624.0" font-size="9.2" font-weight="450">accept-new is used only against scanHostKey&#x27;s temporary file.</text><g class="stp c-modes"><circle cx="30.0" cy="92.0" r="9.5"/><text x="30.0" y="95.6" text-anchor="middle" font-size="10.5" font-weight="700">1</text></g><g class="stp c-modes"><circle cx="30.0" cy="164.0" r="9.5"/><text x="30.0" y="167.6" text-anchor="middle" font-size="10.5" font-weight="700">2</text></g><g class="stp c-infra"><circle cx="30.0" cy="236.0" r="9.5"/><text x="30.0" y="239.6" text-anchor="middle" font-size="10.5" font-weight="700">3</text></g><g class="stp c-infra"><circle cx="30.0" cy="308.0" r="9.5"/><text x="30.0" y="311.6" text-anchor="middle" font-size="10.5" font-weight="700">4</text></g><g class="stp c-infra"><circle cx="30.0" cy="380.0" r="9.5"/><text x="30.0" y="383.6" text-anchor="middle" font-size="10.5" font-weight="700">5</text></g><g class="lg"><rect class="lg-sw c-modes" x="24.0" y="590" width="14" height="12" rx="3.5"/><text class="zh lg-t" x="44.0" y="600.0" font-size="11" font-weight="500">信任</text><text class="en lg-t" x="44.0" y="600.0" font-size="11" font-weight="500">trust</text><rect class="lg-sw c-infra" x="90.3" y="590" width="14" height="12" rx="3.5"/><text class="zh lg-t" x="110.3" y="600.0" font-size="11" font-weight="500">部署与启动</text><text class="en lg-t" x="110.3" y="600.0" font-size="11" font-weight="500">deploy &amp; start</text><g class="ed k-main c-accent"><path class="ln" d="M205.1 596h22"/><path class="ah" d="M233.1 596l-8 -4.2q2 4.2 0 8.4z"/></g><text class="zh lg-t" x="241.1" y="600.0" font-size="11" font-weight="500">顺序</text><text class="en lg-t" x="241.1" y="600.0" font-size="11" font-weight="500">order</text></g></svg>

@@ -27,5 +27,21 @@
  "apps/p4/index.html",
  "slides.html",
  "index.html",
- "roadmap/index.html"
+ "roadmap/index.html",
+ "blog/overview/index.html",
+ "blog/agent-core/index.html",
+ "blog/pi-ai/index.html",
+ "blog/coding-agent/index.html",
+ "blog/tui/index.html",
+ "blog/mcp/index.html",
+ "blog/codemode/index.html",
+ "blog/schema/index.html",
+ "blog/telemetry/index.html",
+ "blog/chord/index.html",
+ "blog/durable/index.html",
+ "blog/env/index.html",
+ "blog/p4/index.html",
+ "blog/evals/index.html",
+ "blog/roadmap/index.html",
+ "blog/index.html"
 ]

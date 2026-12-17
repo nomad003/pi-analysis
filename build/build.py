@@ -395,7 +395,7 @@ def topbar(prefix, active, cur_slug=None, toc=True):
 {f'<button class="iconbtn only-mobile" id="toc-btn" type="button" data-i18n-title="目录|Contents">{ICON["menu"]}</button>' if toc else ''}
 <a class="brand" href="{prefix}index.html"><span class="logo"><span>π</span></span><span class="t">{T(SITE)}</span><small class="ver" title="Pi {REF}">{REF}</small></a>
 <details class="pkgsw{' on' if active == 'pkg' else ''}"><summary>{T(("包", "Packages"))}{cur}{ICON["down"]}</summary><nav class="pkgmenu" aria-label="Packages">{"".join(menu)}</nav></details>
-<nav class="topnav">{nav("hub", prefix + "index.html", ("总览", "Overview"))}{nav("roadmap", prefix + "roadmap/index.html", ("路线图", "Roadmap"))}</nav>
+<nav class="topnav">{nav("hub", prefix + "index.html", ("总览", "Overview"))}{nav("blog", prefix + "blog/index.html", ("长文版", "Blog"))}{nav("roadmap", prefix + "roadmap/index.html", ("路线图", "Roadmap"))}</nav>
 <span class="spacer"></span>
 <div class="tools">
 <a class="btn sm" href="{prefix}slides.html">{ICON["play"].replace("<svg", "<svg width=14 height=14")}<span class="t2">{T(("演示", "Slides"))}</span></a>
@@ -434,13 +434,14 @@ def HEAD(prefix, title_pair, css, extra='', desc=None, path=''):
 <link rel="stylesheet" href="{prefix}assets/base.css">{''.join(f'<link rel="stylesheet" href="{prefix}assets/{c}">' for c in css)}
 </head>'''
 
-def page(relpath, title_pair, body_html, active, toc_html=None, cur_slug=None, hero='', body_attrs=''):
+def page(relpath, title_pair, body_html, active, toc_html=None, cur_slug=None, hero='', body_attrs='', extra_css=(), desc=None, rewrite_prefix=True):
     depth = relpath.count('/')
     prefix = '../' * depth
-    body_html = body_html.replace('{P}', prefix)
-    hero = hero.replace('{P}', prefix)
-    toc_html = (toc_html or '').replace('{P}', prefix)
-    out = HEAD(prefix, title_pair, ['site.css', 'dg.css'], path=relpath) + f'''
+    if rewrite_prefix:
+        body_html = body_html.replace('{P}', prefix)
+        hero = hero.replace('{P}', prefix)
+        toc_html = (toc_html or '').replace('{P}', prefix)
+    out = HEAD(prefix, title_pair, ['site.css', 'dg.css', *extra_css], desc=desc, path=relpath) + f'''
 <body data-title-zh="{esc(title_pair[0])}" data-title-en="{esc(title_pair[1])}"{body_attrs}>
 {topbar(prefix, active, cur_slug, toc=bool(toc_html))}
 {hero}
@@ -488,6 +489,7 @@ def pkg_hero(p, lead=None):
 <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="chip L-{p["layer"]}">{LAYER_NAME.get(p["layer"], p["layer"])}</span>{status_dot(p["status"])}<a class="chip L-infra" href="{gh(pkg_tree(p))}" target="_blank" rel="noopener">{pkg_tree(p)} · {REF}</a></div>
 <h1>{p["slug"]}<span class="npm">{p["npm"]}{" · private" if p["private"] else ""}</span></h1>
 <p class="lead">{T(lead or (p["desc"][0] + "。", p["desc"][1] + "."))}</p>
+<div class="cta blog-cta"><a class="btn sm" href="{prefix}blog/{p["slug"]}/index.html">{T(("长文版", "Blog"))}</a></div>
 {facts_row(p)}{deps_row(prefix, p)}
 </div></section>'''
 
@@ -1188,7 +1190,7 @@ def build_hub(n_slides):
 <a class="eyebrow" href="{GH}/releases/tag/{REF}" target="_blank" rel="noopener"><b>{REF}</b>{T(SUBTITLE)} · {COMMIT_DATE[:10]}</a>
 <h1>{T(("图解 <grad>Pi Agent</grad>", "<grad>Pi Agent</grad>,<br>Illustrated"), cls="h1")}</h1>
 <p class="lead">{T((f"基于 Pi v{VERSION} 源码逐行核对的架构导读。总览页给出全局；{FACTS['packages']} 个包和 `apps/p4` 各有深挖子页面。CLI 是 `coding-agent`、`agent-core`、`pi-ai`、`tui`。`schema` 是新的共享底层。`chord`、`durable`、`env` 支撑 `apps/p4`（以及仍标为原型的 `apps/p2`）。v1.1.0 的 `protocol`、`client`、`server` 已从仓库删除。共 {len(FIGS)} 张手绘架构图，每个结论都链接到 `{REF}` 标签中的具体代码行。", f"An architecture walkthrough checked line by line against the Pi v{VERSION} source. This overview gives the big picture. All {FACTS['packages']} packages and `apps/p4` have a deep-dive page. The CLI is `coding-agent`, `agent-core`, `pi-ai` and `tui`. `schema` is the new shared base. `chord`, `durable` and `env` support `apps/p4` (and `apps/p2`, still marked as a prototype). `protocol`, `client` and `server` from v1.1.0 are gone from the tree. {len(FIGS)} hand-laid diagrams, and every claim links to the exact lines at tag `{REF}`."))}</p>
-<div class="cta"><a class="btn primary" href="#pkgs">{T((f"浏览 {n_pkg} 个包", f"Browse the {n_pkg} packages"))} →</a><a class="btn" href="{P}slides.html">{ICON["play"].replace("<svg", "<svg width=15 height=15")}{T((f"演示模式 · {n_slides} 页", f"Presentation · {n_slides} slides"))}</a></div>
+<div class="cta"><a class="btn primary" href="#pkgs">{T((f"浏览 {n_pkg} 个包", f"Browse the {n_pkg} packages"))} →</a><a class="btn" href="{P}blog/overview/index.html">{T(("长文版", "Blog"))}</a><a class="btn" href="{P}slides.html">{ICON["play"].replace("<svg", "<svg width=15 height=15")}{T((f"演示模式 · {n_slides} 页", f"Presentation · {n_slides} slides"))}</a></div>
 <div class="stats">{stats}</div></div>
 {stack}
 </div></section>'''
@@ -1276,7 +1278,8 @@ def build_roadmap():
     toc = toc_build([(('路线图', 'Roadmap'), items[:3]), (('变更日志', 'Changelog'), items[3:])], [f'<a href="{P}index.html">{T(("← 返回总览", "← Back to overview"))}</a>'])
     hero = f'''<section class="phero L-coding"><div class="wrap">{crumbs(P, [(None, ("路线图", "Roadmap"))])}
 <h1>{T(("路线图与变更日志", "Roadmap & changelog"))}<span class="npm">{SITE[1]} · Pi {REF}</span></h1>
-<p class="lead">{T(("站点如何组织、每个包的进度，以及这一版相对 v1.1.0 标签的变化。", "How the site is organised, where each package stands, and what changed relative to the v1.1.0 tag."))}</p></div></section>'''
+<p class="lead">{T(("站点如何组织、每个包的进度，以及这一版相对 v1.1.0 标签的变化。", "How the site is organised, where each package stands, and what changed relative to the v1.1.0 tag."))}</p>
+<div class="cta blog-cta"><a class="btn sm" href="{P}blog/roadmap/index.html">{T(("长文版", "Blog"))}</a></div></div></section>'''
     page('roadmap/index.html', (f'路线图 · {SITE[0]}', f'Roadmap · {SITE[1]}'), ''.join(body), 'roadmap', toc, hero=hero)
 
 # ---------------------------------------------------------------- slides
@@ -1392,6 +1395,8 @@ def main():
         if p['status'] == 'planned': build_stub(p['slug'])
     render_deck('slides.html')
     build_hub(len(SLIDES)); build_roadmap()
+    import blog
+    blog.generate(sys.modules[__name__])
     text = ''.join((OUT / r).read_text() for r in PAGES) + ''.join(p.read_text() for p in (OUT / 'assets').glob('*.js'))
     assert 'v1.10.0' in text
     for gone in ('packages/protocol/', 'packages/client/', 'packages/server/'):

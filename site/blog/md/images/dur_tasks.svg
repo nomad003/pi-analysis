@@ -1,0 +1,135 @@
+<svg class="pd" id="pd-dur_tasks" viewBox="0 0 1120 600" width="1120" height="600" role="img" aria-label="Tasks: a resumable state machine with ownership" xmlns="http://www.w3.org/2000/svg"><style>
+svg.pd{
+  --font:"Inter","Pi CJK","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,"Pi CJK",monospace;
+  --bg:#ffffff;--bg-2:#f7f8fa;--surface:#ffffff;--surface-2:#f9fafb;--border:#e7e9ee;--border-2:#d9dde4;
+  --text:#0b0d12;--text-2:#475061;--text-3:#8a93a3;--accent:#6b4cf6;--accent-2:#8b5cf6;--accent-soft:#f1edff;
+  --code-bg:#f3f4f7;--code-text:#3b2a8a;--shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px -12px rgba(16,24,40,.12);
+  --modes:#f59e0b;--coding:#8b5cf6;--ext:#14b8a6;--agent:#3b82f6;--ai:#10b981;--tui:#ec4899;--infra:#a3adbb;--err:#ef4444;
+  --modes-bg:#fff6e5;--coding-bg:#f2edff;--ext-bg:#e5f8f5;--agent-bg:#e8f0ff;--ai-bg:#e6f7ef;--tui-bg:#fdebf4;--infra-bg:#f3f5f8;
+  --modes-fg:#7a3e06;--coding-fg:#3b1a7a;--ext-fg:#0f4c45;--agent-fg:#1e3a8a;--ai-fg:#064e3b;--tui-fg:#831843;--infra-fg:#334155;
+  color-scheme:light;
+--dg-grid:#e3e7ee;--dg-card:#fbfcfe;--dg-card-top:#ffffff;--dg-card-stroke:#dde2ea;--dg-edge:#97a1b2;--dg-edge-2:#c3cad6;
+  --dg-shadow:rgba(15,23,42,.10);--dg-shadow2:rgba(15,23,42,.07);--dg-step-text:#ffffff;--dg-label:#ffffff;--dg-band:#f6f7f9;--dg-fx:rgba(255,255,255,.95);--accent-c:#6b4cf6--font:"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--mono:ui-monospace,"JetBrains Mono",monospace;}
+svg.pd text.en{display:none!important}
+/* Hand-drawn SVG diagram system: one palette (layer tokens from base.css), light + dark via CSS variables */
+
+:root[data-theme=dark]{--dg-grid:#1b1f29;--dg-card:#131720;--dg-card-top:#181d28;--dg-card-stroke:#2a3141;--dg-edge:#5f6a7e;--dg-edge-2:#3a4252;
+  --dg-shadow:rgba(0,0,0,.55);--dg-shadow2:rgba(0,0,0,.35);--dg-step-text:#0b0d12;--dg-label:#0f1218;--dg-band:#10131a;--dg-fx:rgba(255,255,255,.75);--accent-c:#a78bfa}
+.dg{line-height:1}
+.dg svg.pd{display:block;margin:0 auto;height:auto;max-width:100%}
+.pd{font-family:var(--font);user-select:none;-webkit-user-select:none}
+.pd text{fill:var(--text)}
+.pd .mono{font-family:var(--mono);font-feature-settings:normal}
+.pd .c-modes{--c:var(--modes);--cb:var(--modes-bg);--cf:var(--modes-fg)}
+.pd .c-coding{--c:var(--coding);--cb:var(--coding-bg);--cf:var(--coding-fg)}
+.pd .c-ext{--c:var(--ext);--cb:var(--ext-bg);--cf:var(--ext-fg)}
+.pd .c-agent{--c:var(--agent);--cb:var(--agent-bg);--cf:var(--agent-fg)}
+.pd .c-ai{--c:var(--ai);--cb:var(--ai-bg);--cf:var(--ai-fg)}
+.pd .c-tui{--c:var(--tui);--cb:var(--tui-bg);--cf:var(--tui-fg)}
+.pd .c-infra{--c:#8b95a7;--cb:var(--infra-bg);--cf:var(--infra-fg)}
+:root[data-theme=dark] .pd .c-infra{--c:#7d889c}
+.pd .c-err{--c:var(--err);--cb:color-mix(in srgb,var(--err) 10%,var(--surface));--cf:var(--err)}
+.pd .c-accent{--c:var(--accent-c);--cb:var(--accent-soft);--cf:var(--accent)}
+.pd .c-term{--c:var(--text);--cb:var(--text);--cf:var(--bg)}
+/* containers */
+.pd .grp-bg{fill:color-mix(in srgb,var(--c) 5.5%,var(--surface));stroke:color-mix(in srgb,var(--c) 34%,transparent);stroke-width:1}
+.pd .grp.dash .grp-bg{stroke-dasharray:5 4;fill:color-mix(in srgb,var(--c) 3%,var(--surface))}
+.pd .grp .tile{fill:color-mix(in srgb,var(--c) 16%,transparent)}
+.pd .grp-t{fill:var(--cf)}
+.pd .grp-s{fill:var(--text-3)}
+.pd .band{fill:var(--dg-band);stroke:var(--border);stroke-dasharray:3 4}
+.pd .band-s{fill:color-mix(in srgb,var(--c) 6%,transparent);stroke:none}
+/* nodes */
+.pd .card{fill:url(#pd-card);stroke:var(--dg-card-stroke);stroke-width:1}
+.pd .nd.strong .card{stroke:color-mix(in srgb,var(--c) 60%,var(--dg-card-stroke));stroke-width:1.25}
+.pd .nd .topbar{fill:var(--c)}
+.pd .nd .tile{fill:color-mix(in srgb,var(--c) 15%,transparent)}
+.pd .ico{fill:none;stroke:var(--c);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pd .n-t{fill:var(--text)}
+.pd .n-s{fill:var(--text-2)}
+.pd .nd .tag{fill:color-mix(in srgb,var(--c) 14%,transparent)}
+.pd .tag-t{fill:var(--cf)}
+.pd .k-tint .card{fill:color-mix(in srgb,var(--c) 9%,var(--surface));stroke:color-mix(in srgb,var(--c) 45%,transparent)}
+.pd .k-term .card{fill:var(--c);stroke:none}
+.pd .k-term .n-t,.pd .k-term .n-s{fill:var(--bg)}
+.pd .k-term .tile{fill:color-mix(in srgb,var(--bg) 18%,transparent)}
+.pd .k-term .ico{stroke:var(--bg)}
+.pd .k-pill .card{fill:color-mix(in srgb,var(--c) 10%,var(--surface));stroke:color-mix(in srgb,var(--c) 50%,transparent)}
+.pd .k-pill .n-t{fill:var(--cf)}
+.pd .k-dec .card{fill:var(--surface);stroke:color-mix(in srgb,var(--c) 55%,var(--dg-card-stroke));stroke-dasharray:4 3}
+.pd .decg{fill:color-mix(in srgb,var(--c) 22%,transparent);stroke:var(--c);stroke-width:1.3}
+.pd .k-err .card{fill:color-mix(in srgb,var(--err) 7%,var(--surface));stroke:color-mix(in srgb,var(--err) 55%,transparent)}
+.pd .k-err .n-t{fill:color-mix(in srgb,var(--err) 80%,var(--text))}
+.pd .k-ghost .card{fill:transparent;stroke:var(--dg-card-stroke);stroke-dasharray:4 3;filter:none}
+.pd .k-ghost .n-t{fill:var(--text-3)}
+.pd .k-ghost .n-s{fill:var(--text-3)}
+/* chips */
+.pd .chipg rect{fill:color-mix(in srgb,var(--c) 10%,var(--surface));stroke:color-mix(in srgb,var(--c) 32%,transparent)}
+.pd .chipg .chip-t{fill:var(--cf)}
+.pd .chipg .dot{fill:var(--c)}
+.pd .chipg.plain rect{fill:var(--surface);stroke:var(--dg-card-stroke)}
+.pd .chipg.plain .chip-t{fill:var(--text-2)}
+.pd .chipg.solid rect{fill:var(--c);stroke:none}
+.pd .chipg.solid .chip-t{fill:var(--dg-step-text)}
+/* edges */
+.pd .ed .ln{fill:none;stroke:var(--dg-edge);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pd .ed .ah{fill:var(--dg-edge);stroke:var(--dg-edge);stroke-width:.8;stroke-linejoin:round}
+.pd .ed.k-main .ln,.pd .ed[class*=" c-"] .ln{stroke:var(--c)}
+.pd .ed.k-main .ln{stroke-width:2}
+.pd .ed.k-main .ah,.pd .ed[class*=" c-"] .ah{fill:var(--c);stroke:var(--c)}
+.pd .ed.k-event .ln,.pd .ed.k-dev .ln{stroke-dasharray:5 4}
+.pd .ed.k-ref .ln{stroke-dasharray:1.5 4;stroke-width:1.6}
+.pd .ed.k-err .ln{stroke:var(--err);stroke-dasharray:5 4}
+.pd .ed.k-err .ah{fill:var(--err);stroke:var(--err)}
+.pd .ed.k-faint .ln{stroke:var(--dg-edge-2)}
+.pd .ed.k-faint .ah{fill:var(--dg-edge-2);stroke:var(--dg-edge-2)}
+.pd .ed .fx{fill:none;stroke:var(--dg-fx);stroke-width:1.2;stroke-dasharray:2 14;stroke-linecap:round;animation:pd-flow 1.6s linear infinite;opacity:.9}
+@keyframes pd-flow{to{stroke-dashoffset:-32}}
+.pd .el rect{fill:var(--dg-label);stroke:var(--dg-card-stroke)}
+.pd .el .el-t{fill:var(--text-2)}
+.pd .el[class*=" c-"] rect{fill:color-mix(in srgb,var(--c) 8%,var(--dg-label));stroke:color-mix(in srgb,var(--c) 40%,transparent)}
+.pd .el[class*=" c-"] .el-t{fill:var(--cf)}
+.pd .el.err rect{fill:color-mix(in srgb,var(--err) 7%,var(--dg-label));stroke:color-mix(in srgb,var(--err) 45%,transparent)}
+.pd .el.err .el-t{fill:color-mix(in srgb,var(--err) 85%,var(--text))}
+.pd .ed .mk{stroke:var(--dg-edge);stroke-width:1.3;stroke-linejoin:round}
+.pd .ed .mk.diamond{fill:var(--dg-edge)}
+.pd .ed .mk.odiamond,.pd .ed .mk.tri{fill:var(--surface)}
+.pd .ed[class*=" c-"] .mk{stroke:var(--c)}
+.pd .ed[class*=" c-"] .mk.diamond{fill:var(--c)}
+.pd .stp circle{fill:var(--c);stroke:var(--surface);stroke-width:2}
+.pd .stp text{fill:var(--dg-step-text);font-family:var(--font)}
+.pd .faint{fill:var(--text-3)}
+.pd .muted{fill:var(--text-2)}
+.pd .strongt{fill:var(--text)}
+.pd .cf{fill:var(--cf)}
+.pd .lg-t{fill:var(--text-2)}
+.pd .lg-sw{fill:color-mix(in srgb,var(--c) 18%,var(--surface));stroke:var(--c)}
+.pd .rule{stroke:var(--border);stroke-width:1}
+.pd .rule-d{stroke:var(--border-2);stroke-width:1;stroke-dasharray:3 4}
+.pd .life{stroke:var(--dg-edge-2);stroke-width:1.2;stroke-dasharray:3 4}
+.pd .act{fill:color-mix(in srgb,var(--c) 22%,var(--surface));stroke:color-mix(in srgb,var(--c) 70%,transparent);stroke-width:1}
+.pd .fillc{fill:var(--c)}
+.pd .fillcb{fill:color-mix(in srgb,var(--c) 14%,var(--surface));stroke:color-mix(in srgb,var(--c) 45%,transparent)}
+.pd .codebg{fill:var(--code-bg);stroke:var(--border)}
+.pd .hl-row{fill:color-mix(in srgb,var(--accent-c) 9%,transparent)}
+/* hover focus */
+.pd .nd,.pd .ed,.pd .el,.pd .chipg{transition:opacity .18s ease}
+.pd .nd{cursor:default}
+.pd.focus .nd:not(.on),.pd.focus .ed:not(.on){opacity:.18}
+.pd.focus .nd.on .card{stroke:var(--c);stroke-width:1.6}
+.pd.focus .ed.on .ln{stroke-width:2.2}
+@media (prefers-reduced-motion:reduce){.pd .ed .fx{display:none}}
+
+.pd .uml-h{fill:var(--cb)}
+.pd .k-uml .card{fill:var(--dg-card)}
+</style><defs>
+<pattern id="pd-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" style="fill:var(--dg-grid)"/></pattern>
+<linearGradient id="pd-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--dg-card-top)"/><stop offset="1" style="stop-color:var(--dg-card)"/></linearGradient>
+<filter id="pd-sh" x="-8%" y="-12%" width="116%" height="150%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="0.6" result="b1"/><feOffset in="b1" dy="0.6" result="o1"/>
+<feFlood style="flood-color:var(--dg-shadow)" result="c1"/><feComposite in="c1" in2="o1" operator="in" result="s1"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b2"/><feOffset in="b2" dy="4" result="o2"/>
+<feFlood style="flood-color:var(--dg-shadow2)" result="c2"/><feComposite in="c2" in2="o2" operator="in" result="s2"/>
+<feMerge><feMergeNode in="s2"/><feMergeNode in="s1"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs><rect x="0" y="0" width="1120" height="600" fill="var(--bg)"/><title>Tasks: a resumable state machine with ownership</title><rect class="pd-grid" x="0" y="0" width="1120" height="600" fill="url(#pd-dots)"/><g class="grp c-infra" data-id="oc"><rect class="grp-bg" x="864" y="52" width="240" height="248" rx="16"/><rect class="tile" x="878" y="64" width="22" height="22" rx="6"/><g class="ico" transform="translate(881.0,67.0) scale(0.6667)"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></g><text class="grp-t" x="908.0" y="79.5" font-size="12.5" font-weight="650">TaskOutcome</text></g><g class="grp c-agent" data-id="own"><rect class="grp-bg" x="16" y="316" width="640" height="240" rx="16"/><rect class="tile" x="30" y="328" width="22" height="22" rx="6"/><g class="ico" transform="translate(33.0,331.0) scale(0.6667)"><rect x="9" y="2.8" width="6" height="5" rx="1.2"/><rect x="2.8" y="16.2" width="6" height="5" rx="1.2"/><rect x="15.2" y="16.2" width="6" height="5" rx="1.2"/><path d="M12 7.8v4.2M5.8 16.2V12h12.4v4.2"/></g><text class="zh grp-t" x="60.0" y="343.5" font-size="12.5" font-weight="650">所有权：每个任务都有主人</text><text class="en grp-t" x="60.0" y="343.5" font-size="12.5" font-weight="650">Ownership: every task has an owner</text></g><rect class="codebg" x="672" y="316" width="432" height="180" rx="8"/><g class="ed k-main c-coding " data-a="pe" data-b="ru"><path class="ln" d="M182.0 128.0L246.0 128.0"/><path class="ah" d="M252.0 128.0L244.0 132.2Q246.0 128.0 244.0 123.8Z"/></g><g class="ed k-main c-coding " data-a="ru" data-b="wa"><path class="ln" d="M312.0 156.0L312.0 218.0"/><path class="ah" d="M312.0 224.0L307.8 216.0Q312.0 218.0 316.2 216.0Z"/></g><g class="ed k-dep c-agent " data-a="wa" data-b="ru"><path class="ln" d="M342.0 224.0L342.0 162.0"/><path class="ah" d="M342.0 156.0L346.2 164.0Q342.0 162.0 337.8 164.0Z"/></g><g class="ed k-main c-coding " data-a="ru" data-b="co"><path class="ln" d="M402.0 128.0L466.0 128.0"/><path class="ah" d="M472.0 128.0L464.0 132.2Q466.0 128.0 464.0 123.8Z"/></g><g class="ed k-main c-modes " data-a="co" data-b="te"><path class="ln" d="M622.0 128.0L686.0 128.0"/><path class="ah" d="M692.0 128.0L684.0 132.2Q686.0 128.0 684.0 123.8Z"/></g><g class="ed k-dep c-coding " data-a="ru" data-b="te"><path class="ln" d="M402.0 112.0L431.0 112.0Q437.0 112.0 437.0 106.0L437.0 82.0Q437.0 76.0 443.0 76.0L721.0 76.0Q727.0 76.0 727.0 82.0L727.0 94.0"/><path class="ah" d="M727.0 100.0L722.8 92.0Q727.0 94.0 731.2 92.0Z"/></g><g class="ed k-event c-err " data-a="ru" data-b="pe"><path class="ln" d="M252.0 140.0L221.0 140.0Q217.0 140.0 217.0 144.0L217.0 146.0Q217.0 150.0 213.0 150.0L188.0 150.0"/><path class="ah" d="M182.0 150.0L190.0 145.8Q188.0 150.0 190.0 154.2Z"/></g><g class="ed k-main c-agent " data-a="cv" data-b="gen"><path class="ln" d="M182.0 380.0L210.0 380.0"/><path class="ah" d="M216.0 380.0L208.0 384.2Q210.0 380.0 208.0 375.8Z"/></g><g class="ed k-main c-coding " data-a="gen" data-b="tl"><path class="ln" d="M366.0 380.0L394.0 380.0"/><path class="ah" d="M400.0 380.0L392.0 384.2Q394.0 380.0 392.0 375.8Z"/></g><g class="ed k-main c-coding " data-a="tl" data-b="ch"><path class="ln" d="M510.0 380.0L538.0 380.0"/><path class="ah" d="M544.0 380.0L536.0 384.2Q538.0 380.0 536.0 375.8Z"/></g><g class="nd c-coding k-card" data-id="pe"><rect class="card" x="32" y="100" width="150" height="56" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="44.0" y="125.1" font-size="12" font-weight="620">pending</text><text class="zh n-s" x="44.0" y="140.9" font-size="9.2" font-weight="450">可被调度</text><text class="en n-s" x="44.0" y="140.9" font-size="9.2" font-weight="450">eligible to run</text></g><g class="nd c-coding k-card strong" data-id="ru"><rect class="card" x="252" y="100" width="150" height="56" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="264.0" y="125.1" font-size="12" font-weight="620">running</text><text class="zh n-s" x="264.0" y="140.9" font-size="9.2" font-weight="450">一次内存中的调用</text><text class="en n-s" x="264.0" y="140.9" font-size="9.2" font-weight="450">one in-memory invocation</text></g><g class="nd c-agent k-card" data-id="wa"><rect class="card" x="252" y="224" width="150" height="56" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="264.0" y="249.1" font-size="12" font-weight="620">waiting</text><text class="n-s" x="264.0" y="264.9" font-size="9.2" font-weight="450">on: [...] · policy</text></g><g class="nd c-modes k-card" data-id="co"><rect class="card" x="472" y="100" width="150" height="56" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="484.0" y="125.1" font-size="12" font-weight="620">completing</text><text class="zh n-s" x="484.0" y="140.9" font-size="9.2" font-weight="450">结果已定，等下属工作</text><text class="en n-s" x="484.0" y="140.9" font-size="9.2" font-weight="450">outcome held</text></g><g class="nd c-infra k-card strong" data-id="te"><rect class="card" x="692" y="100" width="150" height="56" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="704.0" y="125.1" font-size="12" font-weight="620">terminal</text><text class="zh n-s" x="704.0" y="140.9" font-size="9.2" font-weight="450">永久结果</text><text class="en n-s" x="704.0" y="140.9" font-size="9.2" font-weight="450">permanent receipt</text></g><g class="nd c-agent k-card" data-id="cv"><rect class="card" x="32" y="360" width="150" height="40" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="42" y="369.0" width="22" height="22" rx="7"/><g class="ico" transform="translate(46.0,373.0) scale(0.5833)"><path d="M4 4.5h16a1.5 1.5 0 0 1 1.5 1.5v9.5a1.5 1.5 0 0 1-1.5 1.5H10l-5.5 4v-4H4a1.5 1.5 0 0 1-1.5-1.5V6A1.5 1.5 0 0 1 4 4.5z"/></g><text class="zh n-t" x="73.0" y="383.1" font-size="10.5" font-weight="620">会话</text><text class="en n-t" x="73.0" y="383.1" font-size="10.5" font-weight="620">conversation</text></g><g class="nd c-coding k-card" data-id="gen"><rect class="card" x="216" y="360" width="150" height="40" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="228.0" y="383.1" font-size="10.5" font-weight="620">pi.generation</text></g><g class="nd c-coding k-card" data-id="tl"><rect class="card" x="400" y="360" width="110" height="40" rx="10" filter="url(#pd-sh)"/><text class="n-t mono" x="412.0" y="377.1" font-size="10.5" font-weight="620">pi.tool</text><text class="n-s" x="412.0" y="390.9" font-size="8.8" font-weight="450">subagent</text></g><g class="nd c-agent k-card" data-id="ch"><rect class="card" x="544" y="360" width="100" height="40" rx="10" filter="url(#pd-sh)"/><text class="zh n-t" x="556.0" y="383.1" font-size="10.5" font-weight="620">子会话</text><text class="en n-t" x="556.0" y="383.1" font-size="10.5" font-weight="620">child conv</text></g><g class="el c-coding "><rect x="216.8" y="182.0" width="106.4" height="20.0" rx="10.0"/><text class="zh el-t mono" x="270.0" y="196.0" font-size="11" font-weight="500" text-anchor="middle">提交 waiting</text><text class="en el-t mono" x="270.0" y="196.0" font-size="11" font-weight="500" text-anchor="middle">commit waiting</text></g><g class="el c-agent "><rect x="336.8" y="182.0" width="106.4" height="20.0" rx="10.0"/><text class="zh el-t mono" x="390.0" y="196.0" font-size="11" font-weight="500" text-anchor="middle">on 都结束</text><text class="en el-t mono" x="390.0" y="196.0" font-size="11" font-weight="500" text-anchor="middle">all of on done</text></g><g class="el c-coding "><rect x="419.9" y="58.0" width="324.3" height="20.0" rx="10.0"/><text class="zh el-t mono" x="582.0" y="72.0" font-size="11" font-weight="500" text-anchor="middle">没有下属工作时直接结束</text><text class="en el-t mono" x="582.0" y="72.0" font-size="11" font-weight="500" text-anchor="middle">straight to terminal when nothing below is live</text></g><text class="zh err" x="32.0" y="186.0" font-size="9.2" font-weight="450">重启后，running</text><text class="en err" x="32.0" y="186.0" font-size="9.2" font-weight="450">After a restart, running</text><text class="zh err" x="32.0" y="202.0" font-size="9.2" font-weight="450">显示为 pending</text><text class="en err" x="32.0" y="202.0" font-size="9.2" font-weight="450">shows as pending</text><text class="zh muted" x="472.0" y="192.0" font-size="9.3" font-weight="450">每次状态转换都在 Session 的</text><text class="en muted" x="472.0" y="192.0" font-size="9.3" font-weight="450">Every transition is serialized</text><text class="zh muted" x="472.0" y="209.0" font-size="9.3" font-weight="450">提交线上串行完成。</text><text class="en muted" x="472.0" y="209.0" font-size="9.3" font-weight="450">on the Session&#x27;s commit line.</text><text class="zh faint" x="472.0" y="240.0" font-size="9.3" font-weight="600">活状态：pending · running ·</text><text class="en faint" x="472.0" y="240.0" font-size="9.3" font-weight="600">Live: pending · running ·</text><text class="faint" x="472.0" y="257.0" font-size="9.3" font-weight="600">waiting · completing</text><text class="strongt mono" x="880.0" y="100.0" font-size="10.3" font-weight="650">completed</text><text class="zh muted" x="880.0" y="117.0" font-size="9.2" font-weight="450">带 result</text><text class="en muted" x="880.0" y="117.0" font-size="9.2" font-weight="450">carries result</text><text class="strongt mono" x="880.0" y="140.0" font-size="10.3" font-weight="650">failed</text><text class="zh muted" x="880.0" y="157.0" font-size="9.2" font-weight="450">实现主动提交的失败</text><text class="en muted" x="880.0" y="157.0" font-size="9.2" font-weight="450">failure the task committed</text><text class="strongt mono" x="880.0" y="180.0" font-size="10.3" font-weight="650">aborted</text><text class="zh muted" x="880.0" y="197.0" font-size="9.2" font-weight="450">走了 abort 协议</text><text class="en muted" x="880.0" y="197.0" font-size="9.2" font-weight="450">handled abort</text><text class="err mono" x="880.0" y="220.0" font-size="10.3" font-weight="650">orphaned</text><text class="zh muted" x="880.0" y="237.0" font-size="9.2" font-weight="450">定义或迁移不可用</text><text class="en muted" x="880.0" y="237.0" font-size="9.2" font-weight="450">definition / migration missing</text><text class="err mono" x="880.0" y="260.0" font-size="10.3" font-weight="650">faulted</text><text class="zh muted" x="880.0" y="277.0" font-size="9.2" font-weight="450">运行时检测到违约</text><text class="en muted" x="880.0" y="277.0" font-size="9.2" font-weight="450">runtime contract failure</text><text class="zh muted" x="32.0" y="428.0" font-size="9.4" font-weight="450">· 中止调用会中止子会话；父会话要等子会话空闲才算空闲。</text><text class="en muted" x="32.0" y="428.0" font-size="9.4" font-weight="450">· Aborting the call aborts the child; the parent is idle only once the child is.</text><text class="zh muted" x="32.0" y="452.0" font-size="9.4" font-weight="450">· 中止自下而上：先中止它拥有的工作，再运行它自己的 abort 处理。</text><text class="en muted" x="32.0" y="452.0" font-size="9.4" font-weight="450">· Abort runs bottom-up: owned work first, then the task&#x27;s own abort handler.</text><text class="zh muted" x="32.0" y="476.0" font-size="9.4" font-weight="450">· { background: true } 的任务是边界：它拥有的工作不受父中止影响，也不让父忙碌。</text><text class="en muted" x="32.0" y="476.0" font-size="9.4" font-weight="450">· A { background: true } task is a boundary: its work survives the parent&#x27;s abort and keeps it idle.</text><text class="zh muted" x="32.0" y="500.0" font-size="9.4" font-weight="450">· 等待策略：failFast（第一个失败就中止其余）或 allSettled。</text><text class="en muted" x="32.0" y="500.0" font-size="9.4" font-weight="450">· Join policy: failFast (the first failure aborts the rest) or allSettled.</text><text class="zh faint" x="32.0" y="532.0" font-size="9.3" font-weight="600">harness.taskGraph() 把所有活任务显示为一个 Chord state（例：24-child-tasks.ts）</text><text class="en faint" x="32.0" y="532.0" font-size="9.3" font-weight="600">harness.taskGraph() shows every live task as one Chord state (example: 24-child-tasks.ts)</text><text class="zh faint" x="684.0" y="337.0" font-size="10" font-weight="650" letter-spacing=".04em">README：子任务</text><text class="en faint" x="684.0" y="337.0" font-size="10" font-weight="650" letter-spacing=".04em">README: child tasks</text><text class="zh muted mono" x="684.0" y="358.0" font-size="10.5" font-weight="450">// 子任务：创建后进入 waiting</text><text class="en muted mono" x="684.0" y="358.0" font-size="10.5" font-weight="450">// child tasks: create, then wait</text><text class=" mono" x="684.0" y="374.0" font-size="10.5" font-weight="450">pay: async (task, runtime, ctx) =&gt; {</text><text class=" mono" x="698.0" y="390.0" font-size="10.5" font-weight="450">await runtime.commit(async tx =&gt; {</text><text class=" mono" x="712.0" y="406.0" font-size="10.5" font-weight="450">const ids = [...] // tx.createTask(…)</text><text class="strongt mono" x="712.0" y="422.0" font-size="10.5" font-weight="600">return { status: &quot;waiting&quot;,</text><text class=" mono" x="726.0" y="438.0" font-size="10.5" font-weight="450">checkpoint: { phase: &quot;decide&quot;, ids },</text><text class="strongt mono" x="726.0" y="454.0" font-size="10.5" font-weight="600">on: ids, policy: &quot;failFast&quot; };</text><text class=" mono" x="698.0" y="470.0" font-size="10.5" font-weight="450">}, ctx);</text><text class=" mono" x="684.0" y="486.0" font-size="10.5" font-weight="450">},</text><g class="lg"><g class="ed k-main c-accent"><path class="ln" d="M24.0 580h22"/><path class="ah" d="M52.0 580l-8 -4.2q2 4.2 0 8.4z"/></g><text class="zh lg-t" x="60.0" y="584.0" font-size="11" font-weight="500">转换</text><text class="en lg-t" x="60.0" y="584.0" font-size="11" font-weight="500">transition</text><g class="ed k-dep"><path class="ln" d="M131.3 580h22"/><path class="ah" d="M159.3 580l-8 -4.2q2 4.2 0 8.4z"/></g><text class="zh lg-t" x="167.3" y="584.0" font-size="11" font-weight="500">恢复 / 捷径</text><text class="en lg-t" x="167.3" y="584.0" font-size="11" font-weight="500">resume / shortcut</text><g class="ed k-event"><path class="ln" d="M282.5 580h22"/><path class="ah" d="M310.5 580l-8 -4.2q2 4.2 0 8.4z"/></g><text class="zh lg-t" x="318.5" y="584.0" font-size="11" font-weight="500">重启</text><text class="en lg-t" x="318.5" y="584.0" font-size="11" font-weight="500">restart</text><rect class="lg-sw c-modes" x="375.1" y="574" width="14" height="12" rx="3.5"/><text class="lg-t" x="395.1" y="584.0" font-size="11" font-weight="500">completing</text></g></svg>
