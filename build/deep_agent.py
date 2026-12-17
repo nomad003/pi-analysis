@@ -5,7 +5,7 @@ SLIDE_KEYS = ['ac_arch', 'ac_state', 'ac_turn', 'ac_events', 'ac_queues', 'ac_pa
 INTRO = dict(
  takeaway=("`pi-agent-core` 是一个与“编码”无关的通用 Agent 内核：一个 `Agent` 类管状态和队列，一个 `runLoop()` 驱动“请求 → 工具 → 下一轮”，所有策略（上下文变换、权限、压缩、何时停）都通过 `AgentLoopConfig` 钩子注入。",
            "`pi-agent-core` is a general agent kernel that knows nothing about coding: an `Agent` class owns state and queues, `runLoop()` drives request → tools → next turn, and every policy (context transforms, permissions, compaction, when to stop) is injected through `AgentLoopConfig` hooks."),
- role=("位于 `pi-ai`（模型与流）之上、`pi-coding-agent`（产品）之下。只有一个运行时依赖：`pi-ai`。", "Sits above `pi-ai` (models and streams) and below `pi-coding-agent` (the product). One runtime dependency: `pi-ai`."),
+ role=("位于 `pi-ai`（模型与流）之上、`pi-coding-agent`（CLI）之下。运行时依赖是 `pi-ai` 和 `pi-schema`。", "Sits above `pi-ai` (models and streams) and below `pi-coding-agent` (the CLI). Runtime dependencies: `pi-ai` and `pi-schema`."),
 )
 
 SECTIONS = [

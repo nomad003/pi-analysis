@@ -84,7 +84,7 @@ def tui_arch():
 @reg
 def tui_component():
     f = Fig('tui_component', 1120, 596, ('组件模型：render(width) 返回字符串行', 'The component model: render(width) returns lines'))
-    has('tui.ts', 'render(width: number): string[];', 'wantsKeyRelease?: boolean;', 'export const CURSOR_MARKER = "\\x1b_pi:c\\x07";', 'const SEGMENT_RESET = "\\x1b[0m\\x1b]8;;\\x07";')
+    has('tui.ts', 'render(width: number): readonly string[];', 'wantsKeyRelease?: boolean;', 'export const CURSOR_MARKER = "\\x1b_pi:c\\x07";', 'const SEGMENT_RESET = "\\x1b[0m\\x1b]8;;\\x07";')
     h1 = uml(f, 'cmp', 16, 52, 330, 'tui', 'Component', '«interface»', [
         ['+render(width): string[]', '+handleInput?(data): void', '+handleMouse?(event)', '+wantsKeyRelease?: boolean', '+invalidate(): void']])
     h2 = uml(f, 'foc', 16, 52 + h1 + 24, 330, 'tui', 'Focusable', '«interface»', [['+focused: boolean']])
@@ -198,7 +198,7 @@ def tui_render():
 @reg
 def tui_screens():
     has('tui-alt-screen.ts', 'const ENTER_ALT_SCREEN = "\\x1b[?1049h";', 'compositeScrollToEndIndicator', 'compositeFlashes', 'applySearchHighlights', 'applySelection', 'OSC 52')
-    has('../../coding-agent/src/core/settings-manager.ts', 'return this.settings.tuiMode === "regular" ? "regular" : "fullscreen";')
+    has('../../coding-agent/src/core/settings-manager.ts', 'return this.settings.tuiMode === "regular" ? "regular" : SETTINGS_DEFAULTS.tuiMode;')
     f = Fig('tui_screens', 1120, 640, ('两种屏幕：regular（主屏）与 fullscreen（备用屏）', 'Two screens: regular (main) and fullscreen (alternate)'))
     E = f.edge
     f.group(16, 52, 400, 538, 'infra', 'TuiMainScreen', ('mode = "regular"', 'mode = "regular"'), 'terminal', gid='main')
@@ -409,8 +409,8 @@ def tui_overlay():
 # ============================================================== tui_terminal
 @reg
 def tui_terminal():
-    has('terminal.ts', 'const TERMINAL_PROGRESS_ACTIVE_SEQUENCE = "\\x1b]9;4;3\\x07";', 'process.stdout.write(`\\x1b]0;${title}\\x07`);', 'const DEVICE_ATTRIBUTES_QUERY = "\\x1b[c";', 'OSC 7501')
-    has('terminal-image.ts', 'process.env.KITTY_WINDOW_ID', 'termProgram === "ghostty"', 'process.env.WEZTERM_PANE', 'termProgram === "warpterminal"', 'process.env.ITERM_SESSION_ID', 'process.env.TMUX', 'term.startsWith("screen")', 'process.env.WT_SESSION', 'termProgram === "alacritty" || termProgram === "vscode" || termProgram === "zed"', 'terminalEmulator === "jetbrains-jediterm"')
+    has('terminal.ts', 'const TERMINAL_PROGRESS_ACTIVE_SEQUENCE = "\\x1b]9;4;3\\x07";', 'process.stdout.write(`\\x1b]0;${replaceControlCharacters(title)}\\x07`);', 'const DEVICE_ATTRIBUTES_QUERY = "\\x1b[c";', 'OSC 7501')
+    has('terminal-image.ts', 'process.env.KITTY_WINDOW_ID', 'termProgram === "ghostty"', 'const isAlacritty')
     tm = iface('Terminal', 'terminal.ts')
     f = Fig('tui_terminal', 1120, 656, ('终端能力：协商、输出序列与图片支持', 'Terminal capabilities: negotiation, output sequences, images'))
     E = f.edge

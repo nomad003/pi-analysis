@@ -3,9 +3,9 @@ S = 'packages/ai/src/'
 SLIDE_KEYS = ['ai_entry', 'ai_registry', 'ai_pipeline', 'ai_events', 'ai_convert', 'ai_anthropic', 'ai_budget', 'ai_oneshot']
 
 INTRO = dict(
- takeaway=("`pi-ai` 把 42 个 provider 统一成一个 `Models` 集合与一种事件流：provider 负责目录与认证，10 种对话 API 实现负责协议，二者都按需懒加载；任何失败都编码成流中的 `error` 事件，而不是异常。",
-           "`pi-ai` unifies 42 providers behind one `Models` collection and one event stream: providers own catalogs and auth, 10 chat API implementations own the wire protocol, both load lazily, and every failure is an `error` event in the stream rather than an exception."),
- role=("整个栈的最底层（仅依赖 `pi-telemetry`）。被 `pi-agent-core`、`pi-coding-agent`、`pi-durable` 使用。", "The bottom of the stack (depends only on `pi-telemetry`). Used by `pi-agent-core`, `pi-coding-agent` and `pi-durable`."),
+ takeaway=("`pi-ai` 把 provider 统一成一个 `Models` 集合与一种事件流：`providers/all.ts` 引入 44 个工厂，`builtinProviders()` 注册 43 个，`googleAiUltraProvider` 单独导出。`KnownApi` 有 11 种对话 API。失败编码成流里的 `error` 事件，而不是异常。",
+           "`pi-ai` unifies providers behind one `Models` collection and one event stream: `providers/all.ts` imports 44 factories, `builtinProviders()` registers 43, and `googleAiUltraProvider` is exported on its own. `KnownApi` lists 11 chat APIs. Failures are an `error` event in the stream, not an exception."),
+ role=("依赖 `pi-telemetry` 和 `pi-schema`。被 `pi-agent-core`、`pi-coding-agent` 和 `pi-durable` 使用。", "Depends on `pi-telemetry` and `pi-schema`. Used by `pi-agent-core`, `pi-coding-agent` and `pi-durable`."),
 )
 
 SECTIONS = [

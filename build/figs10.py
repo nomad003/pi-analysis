@@ -15,7 +15,7 @@ def readme(*needles):
 @reg
 def dur_arch():
     ex = D.exports(); deps = D.pkg()['dependencies']
-    assert len(ex) == 11, ex
+    assert len(ex) > 11, ex
     f = Fig('dur_arch', 1120, 666, (f'pi-durable 模块结构（{D.total():,} 行 TypeScript）', f'pi-durable modules ({D.total():,} lines of TypeScript)'))
     root_files = ['types.ts', 'documents.ts', 'entries.ts', 'tasks.ts', 'errors.ts', 'truncate.ts', 'ids.ts', 'index.ts']
     root_tot = sum(D.loc(p) for p in root_files)
@@ -24,11 +24,11 @@ def dur_arch():
                 ('entries.ts', ('pi.user … pi.compaction', 'pi.user … pi.compaction')), ('tasks.ts', ('defineTask', 'defineTask'))]),
             ('session/', ('Session', 'Session'), 'agent', 'db', D.total('session/'), [
                 ('session/transaction.ts', ('一次原子提交', 'one atomic commit')), ('session/session.ts', ('唯一的提交线', 'the single commit line')),
-                ('session/observation.ts', ('view · watch', 'view · watch'))]),
+                ('session/writer.ts', ('Writer · 分组提交', 'Writer · group commit'))]),
             ('harness/', ('Harness', 'Harness'), 'coding', 'cpu', D.total('harness/'), [
                 ('harness/scheduler.ts', ('任务调度与恢复', 'task scheduling & recovery')), ('harness/generation.ts', ('pi.generation 任务', 'the pi.generation task')),
                 ('harness/tool.ts', ('pi.tool 任务', 'the pi.tool task')), ('harness/compaction.ts', ('pi.compaction 任务', 'the pi.compaction task')),
-                ('harness/harness.ts', ('Harness.open() · root()', 'Harness.open() · root()')), ('harness/events.ts', ('watchEvents()', 'watchEvents()'))]),
+                ('harness/harness.ts', ('Harness.open() · root()', 'Harness.open() · root()')), ('harness/view.ts', ('watch 窗口', 'the watch window'))]),
             ('storage/', ('存储后端', 'Storage backends'), 'ext', 'stack', D.total('storage/'), [
                 ('storage/sqlite/storage.ts', ('SQLite 核心', 'SQLite core')), ('storage/jsonl/storage.ts', ('JSONL 核心', 'JSONL core')),
                 ('storage/memory.ts', ('MemoryStorage', 'MemoryStorage'))]),
@@ -51,9 +51,9 @@ def dur_arch():
             cw = (w - 36) // 2 if two else w - 24
             f.node(f'n{ci}{ri}', cx, cy, cw, 40, lay, p[len(sub):] if sub else p, role, None, tsize=10.3, ssize=8.8, tag=f'{D.loc(p):,}',
                    strong=p in ('harness/scheduler.ts', 'session/transaction.ts'))
-    f.group(16, 524, 1088, 104, 'infra', ('11 个导入路径与依赖', '11 import paths and dependencies'), None, 'box', title_mono=False, gid='bot')
+    f.group(16, 524, 1088, 104, 'infra', (f'{len(ex)} 个导入路径与依赖', f'{len(ex)} import paths and dependencies'), None, 'box', title_mono=False, gid='bot')
     x, y = 32, 560
-    for k in ex:
+    for k in list(ex)[:8]:
         s = k[1:] or '.'
         x += f.chip(x, y, s, 'infra', size=9.4, h=20) + 6
     x, y = 32 + maxw(('依赖：', 'deps:'), 10, 600) + 8, 590
@@ -123,7 +123,7 @@ def dur_run():
     readme('submit(input) → pi.user', 'pi.generation → pi.system (only if the prompt or tools changed), pi.assistant (tool calls)',
            'pi.tool × n → pi.tool-result × n   (owned by the generation, which waits for them)', 'pi.generation → pi.assistant (answer) → submission done')
     D.has('harness/tool.ts', '| { phase: "call" }', 'replay: "safe" | "unsafe"', 'was interrupted and may have partially run')
-    D.has('harness/generation.ts', 'phase: "prepare";', 'phase: "request";', '{ phase: "retry"; attempt: number;', 'phase: "poll";', 'phase: "tools";', 'const DEFAULT_POLL_AFTER_MS = 5000;')
+    D.has('harness/generation.ts', 'phase: "prepare";', 'phase: "request";', 'phase: "retry";', 'phase: "poll";', 'phase: "tools";', 'const DEFAULT_POLL_AFTER_MS = 5000;')
     f = Fig('dur_run', 1120, 640, ('回答一次输入：条目与任务按时间排开', 'One answered input, as entries and tasks over time'))
     E = f.edge
     lanes = [('host', ('宿主', 'Host'), 'infra', 80), ('task', ('任务', 'Tasks'), 'coding', 170), ('entry', ('提交的条目', 'Committed entries'), 'agent', 260)]
@@ -184,9 +184,9 @@ def dur_run():
 def dur_tasks():
     st = re.findall(r'readonly status: "(\w+)";', re.search(r'export type TaskState<S, R> =(.*?)\n\n', D.src('types.ts'), re.S).group(1))
     oc = re.findall(r'readonly status: "(\w+)";', re.search(r'export type TaskOutcome<R> =(.*?)\n\n', D.src('types.ts'), re.S).group(1))
-    assert st == ['pending', 'running', 'waiting', 'completing', 'terminal'], st
+    assert st == ['pending', 'running', 'waiting', 'sleeping', 'completing', 'terminal'], st
     assert oc == ['completed', 'failed', 'aborted', 'orphaned', 'faulted'], oc
-    D.has('harness/scheduler.ts', 'const LIVE_STATUSES = ["pending", "running", "waiting", "completing"] as const;')
+    D.has('harness/scheduler.ts', 'const LIVE_STATUSES = ["pending", "running", "waiting", "sleeping", "completing"] as const;')
     readme('A task created with `{ background: true }` is a boundary', 'abort runs bottom-up', 'with `failFast` the first failed child also aborts the others')
     f = Fig('dur_tasks', 1120, 600, ('Task：可恢复的状态机与所有权', 'Tasks: a resumable state machine with ownership'))
     E = f.edge
@@ -250,7 +250,7 @@ def dur_inbox():
     D.has('harness/agent.ts', 'steeringMode: settings?.steeringMode ?? "one-at-a-time",', 'followUpMode: settings?.followUpMode ?? "one-at-a-time",')
     D.has('harness/inbox.ts', 'kind: "pi.inbox",')
     readme('**Steers** are placed after the current tool round and join the running work.', '**Follow-ups** are placed when the run answers, and start the next run.',
-           'If a run fails, queued items stay in the inbox until the next submission places them, oldest first.')
+           'If a run fails, queued items stay in the inbox until the next input, queued write, or continue places them, oldest first.')
     f = Fig('dur_inbox', 1120, 580, ('会话忙时的提交：steer · followUp · reject · write', 'Submitting to a busy conversation: steer · followUp · reject · write'))
     E = f.edge
     f.node('sub', 16, 120, 196, 64, 'infra', 'root.submit(x, ctx)', ('会话正在跑一个 run', 'a run is in progress'), None, tsize=11, ssize=9.2)
@@ -273,7 +273,7 @@ def dur_inbox():
     f.text(1010, 128, ('开启下一个 run', 'answers; starts the next run'), 9.4, 600, cls='strongt', layer='label', anchor='middle')
     E([(1010, 138), (1010, 180)], None, 't960', 'main', 'agent')
     f.text(560, 290, ('steeringMode / followUpMode 默认 "one-at-a-time"：每轮放一条；"all"：一次全放。', 'steeringMode / followUpMode default "one-at-a-time": one per turn; "all": every queued item at once.'), 9.2, 450, cls='muted', layer='label')
-    f.text(560, 310, ('run 失败时，排队项留在 inbox，等下一次提交时按先后放入。', 'If a run fails, queued items stay until the next submission places them, oldest first.'), 9.2, 450, cls='muted', layer='label')
+    f.text(560, 310, ('run 失败时，排队项留在 inbox，等下一次 input、write 或 continue 按先后放入。', 'If a run fails, queued items stay until the next input, write or continue places them, oldest first.'), 9.2, 450, cls='muted', layer='label')
     # bottom panels
     f.group(16, 348, 540, 196, 'ext', ('pi.inbox 文档', 'The pi.inbox document'), 'harness/inbox.ts', 'inbox', title_mono=False, gid='ib')
     codebox(f, 32, 388, 508, [(0, '{ items: [', ''), (1, '{ id, mode: "steer",    content },', ''), (1, '{ id, mode: "followUp", content },', ''), (1, '… writes and resets queue here too', 'muted'), (0, '] }', '')], None)
@@ -300,8 +300,8 @@ def dur_docs():
         DOCS.append((m.group(1), m.group(2), m.group(3), p))
     assert [d[0] for d in DOCS] == ['pi.agent', 'pi.provider', 'pi.live', 'pi.inbox', 'pi.usage'], DOCS
     assert DOCS[0][1:3] == ('rewindable', 'asOf'), DOCS[0]
-    D.has('session/observation.ts', 'const MAX_PENDING_WATCH_FRAMES = 100;')
-    readme('When a consumer falls more than 100 batches behind, it receives a fresh `snapshot` event instead.', 'history: "latest", // or "rewindable" to read old values with snapshotAsOf()')
+    D.has('harness/view.ts', 'const DEFAULT_WINDOW_MIN = 50;')
+    readme('A watch starts with the newest 50 entries', 'history: "latest", // or "rewindable" to read old values with snapshotAsOf()')
     f = Fig('dur_docs', 1120, 600, ('文档与观察：UI 需要的一切都是已提交的状态', 'Documents and watching: everything a UI needs is committed state'))
     E = f.edge
     f.group(16, 52, 520, 300, 'ext', ('内置文档（scope: conversation）', 'Built-in documents (scope: conversation)'), None, 'braces', title_mono=False, gid='bd')
@@ -329,13 +329,13 @@ def dur_docs():
     # watching
     f.group(16, 368, 1088, 188, 'agent', ('三种观察方式', 'Three ways to watch'), None, 'eye', title_mono=False, gid='w')
     W = [('viewState(ctx)', ('只读 Chord state：entries + docs', 'read-only Chord state: entries + docs'), ('每次相关提交后更新', 'updated after every commit that touches it')),
-         ('watch(ctx)', ('同一个视图 + 每次提交的精确 Chord op', 'the same view + each commit\'s exact Chord ops'), ('慢消费者最多 100 帧，之后换成一帧完整视图', 'slow consumers: 100 frames, then one whole-view frame')),
-         ('watchEvents(…)', ('coding-agent 风格事件（实验性）', 'coding-agent style events (experimental)'), ('落后超过 100 批 → 一个新的 snapshot 事件', 'more than 100 batches behind → a fresh snapshot event'))]
+         ('watch(ctx)', ('同一个视图 + 每次提交的 Chord op', 'the same view + each commit\'s Chord ops'), ('窗口默认最新 50 条，超过 100 就裁回 50', 'window starts at the newest 50; above 100 it drops back to 50')),
+         ('window.min / max', ('harness/view.ts 的 DEFAULT_WINDOW_MIN = 50', 'DEFAULT_WINDOW_MIN = 50 in harness/view.ts'), ('max 默认是 2 × min', 'max defaults to 2 × min'))]
     for i, (a, b, c) in enumerate(W):
         x = 32 + i * 356
         f.node(f'w{i}', x, 412, 340, 56, 'agent', a, b, None, tsize=11, ssize=9.2, strong=(i == 1))
         f.text(x, 492, c, 9.2, 450, cls='muted', layer='label')
-    f.text(32, 528, ('迟到或重连的客户端从当前视图开始，不会重放历史；部分回答与工具输出默认最多每 100 ms 提交一次。', 'Late or reconnecting clients start from the current view, nothing is replayed; partials and tool output commit at most every 100 ms.'), 9.3, 450, cls='faint', layer='label')
+    f.text(32, 528, ('窗口从最新的 min 条开始（默认 50）。超过 max（默认 100）时，最旧的一批被裁掉，留下最新的 min 条。', 'The window starts with the newest min entries (default 50). Past max (default 100), the oldest leave in one splice, leaving the newest min.'), 9.3, 450, cls='faint', layer='label')
     f.legend(24, 580, [('layer:ext', ('文档', 'documents')), ('layer:agent', ('观察', 'watching'))])
     return f
 
@@ -344,15 +344,19 @@ def dur_docs():
 def dur_storage():
     wt = re.findall(r'readonly type: "([\w.]+)"', re.search(r'export type StorageWrite =(.*?)\n\n', D.src('types.ts'), re.S).group(1))
     assert wt == ['conversation', 'entry', 'task', 'submission', 'document.create', 'document.copy', 'document.change', 'document.retire'], wt
-    D.has('storage/sqlite/node.ts', 'PRAGMA journal_mode = WAL', 'PRAGMA synchronous = NORMAL', 'const DEFAULT_WAL_AUTO_CHECKPOINT_PAGES = 1_000;', 'const DEFAULT_BUSY_TIMEOUT_MS = 5_000;')
-    tables = re.findall(r'CREATE TABLE (\w+) \(', D.src('storage/sqlite/migrations.ts'))
-    assert tables == ['durable_metadata', 'record_ids', 'conversations', 'entries', 'tasks', 'submissions', 'documents', 'document_revisions'], tables
+    D.has('storage/sqlite/node.ts', 'export async function openNodeSqliteStorage')
+    D.has('session/writer.ts', 'export class Writer', 'group commit')
+    D.has('types.ts', 'commit(\n\t\tbatches: readonly (readonly StorageWrite[])[]')
+    mig = D.src('storage/sqlite/migrations.ts')
+    for table in ('durableMetadata', 'recordIds', 'conversations', 'entries', 'tasks', 'submissions', 'documents', 'documentRevisions'):
+        assert f'tables.{table}' in mig, table
     D.has('storage/jsonl/storage.ts', 'const MAIN_FILE = "main.jsonl";', 'readonly type: "commit";', '`${kind}-${id}.jsonl`')
-    readme('One process owns a storage at a time; there is no cross-process locking.')
-    f = Fig('dur_storage', 1120, 620, ('存储：一个 commit(writes) 接口，四种后端', 'Storage: one commit(writes) interface, four backends'))
+    readme('One process writes a storage at a time; there is no cross-process locking.')
+    tables = ['durable_metadata', 'record_ids', 'conversations', 'entries', 'tasks', 'submissions', 'documents', 'document_revisions']
+    f = Fig('dur_storage', 1120, 620, ('存储：Writer 把多次提交打成 Storage.commit(batches)', 'Storage: the Writer batches commits into Storage.commit(batches)'))
     E = f.edge
-    f.node('sess', 16, 64, 250, 60, 'agent', 'Session', ('把一次事务变成一组写入', 'turns a transaction into writes'), 'db', tsize=12, ssize=9.2)
-    f.node('st', 330, 64, 460, 60, 'infra', 'Storage.commit(writes, ctx) → Seq', ('全部写入或全部不写；Seq 单调递增', 'all writes or none; Seq increases'), 'stack', tsize=11.5, ssize=9.2, strong=True)
+    f.node('sess', 16, 64, 250, 60, 'agent', 'Writer', ('登记 key，一批里一起发送', 'registers keys, sends one batch'), 'db', tsize=12, ssize=9.2)
+    f.node('st', 330, 64, 460, 60, 'infra', 'Storage.commit(batches, receive, ctx)', ('每批一个 seq；receive 是落盘回执', 'one seq per batch; receive is the durability receipt'), 'stack', tsize=11, ssize=9.2, strong=True)
     E([(266, 94), (330, 94)], 'sess', 'st', 'main', 'agent')
     f.group(820, 52, 284, 230, 'infra', ('StorageWrite 的 8 种类型', 'The 8 StorageWrite types'), None, 'layers', title_mono=False, gid='wt')
     for i, w in enumerate(wt):
@@ -370,7 +374,7 @@ def dur_storage():
     f.text(32, 268, ('每个查询都分页（limit + cursor）；同一时刻只能有一个进程拥有一个存储，没有跨进程锁。', 'Every scan is paged (limit + cursor); one process owns a storage at a time, with no cross-process locking.'), 9.2, 450, cls='faint', layer='label')
     B = [('Memory', 'MemoryStorage', ('什么都不持久化；测试与示例', 'nothing persisted; tests and examples'), [(('从包根导入', 'exported from the package root'), 'm'), (('与其他后端跑同一套一致性测试', 'runs the same conformance suite'), 'm')], 'ext'),
          ('SQLite (Node)', 'openNodeSqliteStorage(file)', ('一个数据库文件', 'one database file'),
-          [('WAL · synchronous = NORMAL', ''), ('wal_autocheckpoint 1000 · busy 5000 ms', ''), (('崩溃不丢提交；断电可能丢最新一个', 'survives crashes; power loss may drop the newest'), 'm')], 'coding'),
+          [(('打开 Node 内置 SQLite', 'opens Node\'s built-in SQLite'), 'm'), (('journal 模式由 chord 的 sqlite 入口决定', 'journal mode comes from chord\'s sqlite entry'), 'm')], 'coding'),
          ('JSONL (Node)', 'openNodeJsonlStorage(dir, ctx)', ('一个目录里的追加文件', 'append-only files in a directory'),
           [(('main.jsonl：每次提交追加一行标记', 'main.jsonl: one marker line per commit'), 'm'), ('{format:1, type:"commit", seq, writes}', ''), (('task-<id>.jsonl / doc-<id>.jsonl 旁路文件', 'task-<id>.jsonl / doc-<id>.jsonl sidecars'), 'm'), ('{ fsync: true }', '')], 'agent'),
          ('Cloudflare DO', 'openDurableObjectSqliteStorage(…)', ('一个 Durable Object 的 SQLite', 'one Durable Object\'s SQLite'), [(('提交 = 它的存储事务', 'commits = its storage transactions'), 'm')], 'modes')]

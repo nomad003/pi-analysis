@@ -15,8 +15,8 @@ for _k, _f in FIGS.items():
     assert not _f.lint(), (_k, _f.lint())
 from slides import SLIDES  # noqa
 
-# The analysed source is the Pi release tag v1.1.0. Every GitHub link points at the tag.
-VERSION = '1.1.0'
+# The analysed source is the Pi release tag v1.10.0. Every GitHub link points at the tag.
+VERSION = '1.10.0'
 REF = 'v' + VERSION
 SHA = subprocess.check_output(['git', '-C', str(SRC), 'rev-parse', 'HEAD'], text=True).strip()
 TAG_SHA = subprocess.check_output(['git', '-C', str(SRC), 'rev-parse', REF + '^{commit}'], text=True).strip()
@@ -56,7 +56,9 @@ entry_types = sorted(set(re.findall(r'^\ttype: "([a-z_]+)";', read('packages/cod
 known_api = re.findall(r'\| "([a-z-]+)"', re.search(r'export type KnownApi =(.*?);', read('packages/ai/src/types.ts'), re.S).group(1))
 FACTS = dict(apis=len(known_api), packages=len(pkgs), providers=providers, ext_events=len(ext_events), rpc=len(rpc_cmds), tools=len(tools),
              ai_events=len(ai_events), entries=len(entry_types), modes=4)
-EXPECT = dict(apis=10, packages=14, providers=42, ext_events=41, rpc=33, tools=8, ai_events=12, entries=11, modes=4)
+# providers = provider factories imported by providers/all.ts (44). builtinProviders() returns 43;
+# googleAiUltraProvider is exported separately and is not in that list. KnownApi is 11.
+EXPECT = dict(apis=11, packages=12, providers=44, ext_events=41, rpc=33, tools=8, ai_events=12, entries=11, modes=4)
 assert FACTS == EXPECT, (FACTS, EXPECT)
 
 # repo stats (same method as the original analysis)
@@ -80,10 +82,25 @@ SRC_LOC = sum(s['src_loc'] for s in STATS); TEST_LOC = sum(s['test_loc'] for s i
 PKG_LAYER = {'coding-agent': 'coding', 'agent': 'agent', 'ai': 'ai', 'tui': 'tui'}
 
 # ---------------------------------------------------------------- package registry + version check
-import pkgmeta, deep_agent, deep_ai, deep_ca, deep_tui, deep_mcp, deep_cm, deep_chord, deep_durable, deep_env, deep_protocol, deep_client, deep_server, deep_telemetry, deep_evals  # noqa
+import pkgmeta, deep_agent, deep_ai, deep_ca, deep_tui, deep_mcp, deep_cm, deep_chord, deep_durable, deep_env, deep_telemetry, deep_evals, deep_schema, deep_p4  # noqa
 PK = pkgmeta.load()
 PBY = {p['slug']: p for p in PK}
-assert {p['version'] for p in PK} == {VERSION}, ('package versions differ from', VERSION, {p['slug']: p['version'] for p in PK})
+pkg_versions = {p['slug']: p['version'] for p in PK if p.get('root', 'packages') == 'packages'}
+assert set(pkg_versions.values()) == {VERSION}, ('package versions differ from', VERSION, pkg_versions)
+for _p in PK:
+    if _p.get('root') == 'apps':
+        root = SRC / 'apps' / _p['dir']
+        sf = sl = tf = tl = al = 0
+        for dp, dns, fns in os.walk(root):
+            dns[:] = [x for x in dns if x not in ('node_modules', 'dist')]
+            for f in fns:
+                if not f.endswith('.ts') or f.endswith('.d.ts'): continue
+                fp = Path(dp) / f; rel = fp.relative_to(root).as_posix(); al += 1
+                n = sum(1 for _ in open(fp, errors='ignore'))
+                if re.match(r'test[^/]*/', rel) or '.test.' in f: tf += 1; tl += n
+                elif rel.startswith('src/'): sf += 1; sl += n
+        STATS.append(dict(pkg=_p['dir'], src_files=sf, src_loc=sl, test_files=tf, test_loc=tl, all_ts_files=al))
+SRC_LOC = sum(s['src_loc'] for s in STATS); TEST_LOC = sum(s['test_loc'] for s in STATS)
 STATS_BY = {s['pkg']: s for s in STATS}
 V1 = {s['id']: s for s in SECTIONS}
 
@@ -180,21 +197,21 @@ CAPTION = {
  'cm_types': ('公共类型与 @options 源码格式', 'Public types and the @options source format'),
  'cm_decl': ('从 JSON Schema 到 TypeScript 声明', 'From JSON Schema to TypeScript declarations'),
  'cm_pi': ('codemode 工具：嵌套调用、globals 与 store 条目', 'The codemode tool: nested calls, globals and store entries'),
- 'chord_arch': ('chord 的模块、导入路径与 pi 中的使用者', 'chord modules, import paths and the user inside pi'),
- 'chord_facets': ('一个 facet 代：setup、校验、连接、激活与释放', 'One facet generation: setup, validation, wiring, activation and release'),
- 'chord_reload': ('reload(facets)：句柄不断开地替换实现', 'reload(facets): replacing implementations without breaking handles'),
- 'chord_services': ('服务令牌、模式、稳定句柄与 Context', 'Service tokens, modes, stable handles and Context'),
- 'chord_remote': ('跨进程服务：provider、transport 与 binding', 'Services across processes: provider, transport and binding'),
- 'chord_state': ('复制状态：一次 change() 如何变成远端的新值', 'Replicated state: how one change() becomes a new value on the other side'),
+ 'chord_arch': ('chord v2 的源码目录，以及 src 里谁 import 了它', 'chord v2 source directories, and who imports it under src'),
+ 'chord_facets': ('defineFacet 只声明，createHost 再 load 才激活', 'defineFacet only declares; createHost then load activates'),
+ 'chord_reload': ('createPlugins 的 rollout：没改的 facet 留着，构建失败留下上一次', 'createPlugins rollout: an unchanged facet stays, a failed build keeps the last one'),
+ 'chord_services': ('契约、引用、principal 与 Context', 'Contracts, references, principals and Context'),
+ 'chord_remote': ('memoryLinkPair、ipcLink、webSocketLink 与 worker', 'memoryLinkPair, ipcLink, webSocketLink and workers'),
+ 'chord_state': ('defineDocument 与 self.tx', 'defineDocument and self.tx'),
  'chord_delta': ('Delta 的 7 种 op 与线上压缩', 'The seven delta ops and on-the-wire compression'),
- 'chord_bundle': ('esbuild 打包、清单与校验后在 node:vm 中加载', 'Bundling with esbuild, the manifest, and verified loading in node:vm'),
+ 'chord_bundle': ('buildFacet 与 createPluginRuntime', 'buildFacet and createPluginRuntime'),
  'dur_arch': ('durable 的模块、子路径与使用者', 'durable modules, subpaths and users'),
  'dur_model': ('概念模型：一切都是提交到存储里的记录', 'The model: everything is a record committed to storage'),
  'dur_run': ('回答一次输入：条目与任务按时间排开', 'One answered input, as entries and tasks over time'),
  'dur_tasks': ('Task：可恢复的状态机与所有权', 'Tasks: a resumable state machine with ownership'),
  'dur_inbox': ('会话忙时的提交：steer、followUp、reject 与 write', 'Submitting to a busy conversation: steer, followUp, reject and write'),
  'dur_docs': ('文档与观察：UI 需要的都是已提交的状态', 'Documents and watching: everything a UI needs is committed state'),
- 'dur_storage': ('一个 commit(writes) 接口，四种存储后端', 'One commit(writes) interface, four storage backends'),
+ 'dur_storage': ('Writer 把多次提交打成 Storage.commit(batches)', 'The Writer batches commits into Storage.commit(batches)'),
  'dur_ext': ('扩展：工具、提示词段、钩子、包装器与任务', 'Extensions: tools, sections, hooks, wraps and tasks'),
  'env_arch': ('TypeScript 客户端与 Rust 守护进程的模块', 'The modules of the TypeScript client and the Rust daemon'),
  'env_split': ('分工：结果要与远端的 NodeExecutionEnv 一致', 'The split of work: results must match NodeExecutionEnv on the remote machine'),
@@ -202,32 +219,8 @@ CAPTION = {
  'env_frames': ('线上格式：同步行之后只有帧', 'The wire format: after the sync line, only frames'),
  'env_session': ('一条连接的一生：懒启动、心跳与丢失后重启', 'The life of a connection: lazy start, heartbeats and restart after loss'),
  'env_exec': ('exec：命令、输出窗口、溢出文件与取消', 'exec: commands, output windows, spill files and cancellation'),
- 'env_files': ('ExecutionEnv 的文件方法与守护进程的 17 个文件 op', "ExecutionEnv file methods and the daemon's 17 file ops"),
+ 'env_files': ('ExecutionEnv 的文件方法与守护进程的 21 个文件 op', "ExecutionEnv file methods and the daemon's 21 file ops"),
  'env_watch': ('文件监视：在文件旁边运行的 NodeFileWatcher', 'Watching: NodeFileWatcher running next to the files'),
- 'proto_arch': ('pi-protocol 的三层：信封 schema、编解码与分帧', 'pi-protocol in three layers: envelope schemas, codec and framing'),
- 'proto_pipe': ('一条消息的往返：校验、CBOR、分帧与反向解码', 'One message there and back: validation, CBOR, framing and decoding'),
- 'proto_messages': ('协议版本 8 的 3 种客户端消息与 5 种服务端消息', 'Protocol version 8: 3 client messages and 5 server messages'),
- 'proto_targets': ('RpcTarget：逻辑服务器、持久 Session 与实时附着', 'RpcTarget: logical server, durable Session and live attachment'),
- 'proto_handshake': ('一条连接上的消息顺序：握手、请求、附着、订阅与取消', 'Message order on one connection: handshake, requests, attachment, subscriptions, cancellation'),
- 'proto_frame': ('4 字节长度前缀与 FrameDecoder 的状态', 'The 4-byte length prefix and FrameDecoder states'),
- 'proto_cbor': ('严格的 CBOR 子集：主类型、上限与一个编码例子', 'The strict CBOR subset: major types, limits and a worked encoding'),
- 'proto_chord': ('分界：信封归 protocol，调用归 chord，数据归应用', 'The boundary: envelope for protocol, call for chord, data for the application'),
- 'cli_arch': ('pi-client 的结构：Client、Connection 与可替换的字节传输', 'pi-client: Client, Connection and a pluggable byte transport'),
- 'cli_lifecycle': ('Connection 的三个状态与握手失败', 'Connection in three states, and handshake failures'),
- 'cli_request': ('一个请求：守卫、登记、编码、发送与按 id 结算', 'One request: guards, registration, encoding, sending and settlement by id'),
- 'cli_subscribe': ('一个服务订阅：快照之前缓冲，start() 之后按序交付', 'One service subscription: buffered before the snapshot, ordered after start()'),
- 'cli_attach': ('带外附着与 createClientServiceTransport', 'Out-of-band attachments and createClientServiceTransport'),
- 'cli_transport': ('ByteTransport 契约与 Unix 写队列', 'The ByteTransport contract and the Unix write queue'),
- 'cli_discover': ('discoverUnixServers：目录、过滤与并发握手探测', 'discoverUnixServers: directory, filtering and concurrent handshake probes'),
- 'cli_errors': ('五种错误与断开之后的恢复', 'Five errors and recovery after a disconnect'),
- 'srv_arch': ('pi-server 的结构：Server、SessionRouter、监听器与测试工具', 'pi-server: Server, SessionRouter, listeners and the testing kit'),
- 'srv_host': ('ServerHost：应用交给 Server 的能力', 'ServerHost: the capabilities the app hands to the Server'),
- 'srv_conn': ('一条服务器连接的五个阶段与握手', 'Five stages of a server connection, and the handshake'),
- 'srv_request': ('handleRequest：核对、路由、订阅与错误映射', 'handleRequest: checks, routing, subscriptions and error mapping'),
- 'srv_router': ('SessionRouter：按连接串行的 attach 与调用准入', 'SessionRouter: per-connection attach and call admission'),
- 'srv_release': ('附着结束的六种方式与唯一的释放路径', 'Six ways an attachment ends, and the one release path'),
- 'srv_unix': ('Unix 监听器：私有绑定、硬链接发布、按身份清理', 'The Unix listener: private bind, hard-link publish, identity-checked cleanup'),
- 'srv_errors': ('ServerError 的五个子类与 ./testing 工具', 'The five ServerError subclasses and the ./testing kit'),
  'tel_arch': ('pi-telemetry 的结构：契约、两个参考上下文与 ./testing', 'pi-telemetry: the contract, two reference contexts and ./testing'),
  'tel_model': ('span、属性、事件、状态，以及作为上下文的 TelemetrySpan', 'Spans, attributes, events, status, and TelemetrySpan as the context'),
  'tel_lifecycle': ('一次 startSpan()：进入回调、自动与显式状态、结束', 'One startSpan(): admission, automatic and explicit status, settlement'),
@@ -244,6 +237,22 @@ CAPTION = {
  'ev_sandbox': ('三层防护：只读容器、root 自检、降权到 UID 65532', 'Three guards: a read-only container, root self-checks, a drop to UID 65532'),
  'ev_harness': ('runPiCodingAgent：一个用例的一次运行与两种变体的差别', 'runPiCodingAgent: one run of one case, and how the variants differ'),
  'ev_report': ('报告：结果分类、配对、比较与一个算出来的 report.txt', 'The report: outcomes, pairing, comparison and a computed report.txt'),
+ 'sch_arch': ('pi-schema 的源文件，以及谁 import 了它', 'pi-schema source files, and who imports it'),
+ 'sch_compile': ('compile 一次，check / errors / validate 三条查询', 'compile once, then check / errors / validate'),
+ 'sch_builders': ('构建器返回普通 JSON Schema', 'Builders return plain JSON Schema'),
+ 'sch_errors': ('错误是 JSON Pointer，报在字段上', 'Errors are JSON Pointers, reported on the field'),
+ 'sch_drafts': ('草案 2020-12 与 7；format 默认只是注解', 'Drafts 2020-12 and 7; format is an annotation by default'),
+ 'sch_types': ('Static 从构建器推出类型', 'Static infers a type from the builders'),
+ 'sch_refs': ('$ref 在 compile 时解析', '$ref is resolved at compile time'),
+ 'sch_pi': ('它在依赖图的底层', 'It sits at the bottom of the dependency graph'),
+ 'p4_arch': ('命令、supervisor、服务器、会话 worker', 'The command, the supervisor, the server, a session worker'),
+ 'p4_cmd': ('p4 的子命令', 'Subcommands of p4'),
+ 'p4_worker': ('一个会话 worker 的启动顺序', 'Start order of one session worker'),
+ 'p4_plugins': ('插件只从 @earendil-works/p4/v1 导入', 'Plugins import p4 only through @earendil-works/p4/v1'),
+ 'p4_paths': ('配置、数据、日志、缓存分开放', 'Config, data, log and cache live apart'),
+ 'p4_stack': ('依赖 chord 与 durable，不依赖 coding-agent', 'Depends on chord and durable, not on coding-agent'),
+ 'p4_apps': ('p2 原型，以及 macOS / Windows 包壳', 'The p2 prototype, and the macOS / Windows shells'),
+ 'p4_trust': ('socket 的信任边界是操作系统用户', 'The socket trust boundary is the OS user'),
 }
 assert set(CAPTION) == set(FIGS), set(FIGS) ^ set(CAPTION)
 
@@ -278,7 +287,7 @@ def section(i, s, moved_from=None):
     L = s['layer']
     pts = ''.join(f'<li>{T(p)}</li>' for p in s['points'])
     how = ''.join(f'<li>{T(p)}</li>' for p in s['how'])
-    mv = (f'<p class="note">{T(("本节沿用第一版的图（原位于总览页），已按 v1.1.0 重新核对。", "This section keeps its first-edition diagram (formerly on the overview page), re-checked against v1.1.0."))}</p>') if moved_from else ''
+    mv = (f'<p class="note">{T(("本节沿用第一版的图（原位于总览页），已按 v1.10.0 重新核对。", "This section keeps its first-edition diagram (formerly on the overview page), re-checked against v1.10.0."))}</p>') if moved_from else ''
     return sec_open(i, s['id'], L, s['title']) + f'''
 <p class="takeaway"><span class="tl">{T(("一句话结论", "Takeaway"))}</span>{T(s["takeaway"])}</p>{mv}
 {figure(s["diagram"], s["title"])}
@@ -288,8 +297,16 @@ def section(i, s, moved_from=None):
 </section>'''
 
 # ---------------------------------------------------------------- source scanners (all mechanical)
+def pkg_dir(pdir):
+    """packages/<name> or, for an app that is not also a package, apps/<name>."""
+    pkg = SRC / 'packages' / pdir
+    app = SRC / 'apps' / pdir
+    if (pkg / 'package.json').exists(): return pkg
+    if (app / 'package.json').exists(): return app
+    return pkg
+
 def ts_files(pdir, sub='src'):
-    root = SRC / 'packages' / pdir
+    root = pkg_dir(pdir)
     out = []
     for dp, dns, fns in os.walk(root / sub):
         dns[:] = [x for x in dns if x not in ('node_modules', 'dist')]
@@ -304,7 +321,7 @@ def largest(pdir, n=10):
 
 TEST_RE = re.compile(r'^\s*(?:it|test)(?:\.each\([^)]*\))?\(\s*["\'`]', re.M)
 def tests_of(pdir):
-    root = SRC / 'packages' / pdir
+    root = pkg_dir(pdir)
     out = []
     for dp, dns, fns in os.walk(root):
         dns[:] = [x for x in dns if x not in ('node_modules', 'dist')]
@@ -323,7 +340,7 @@ def exports_of(path):
     return out
 
 def changelog(pdir):
-    p = SRC / 'packages' / pdir / 'CHANGELOG.md'
+    p = pkg_dir(pdir) / 'CHANGELOG.md'
     if not p.exists(): return None
     lines = p.read_text().splitlines()
     try: start = next(i for i, l in enumerate(lines) if l.startswith(f'## [{VERSION}]'))
@@ -334,7 +351,8 @@ def changelog(pdir):
         if l.startswith('### '): cur = l[4:].strip(); secs[cur] = []
         elif l.startswith('- ') and cur: secs[cur].append(l[2:].strip())
     date = re.search(r'\d{4}-\d{2}-\d{2}', lines[start])
-    return dict(line=start + 1, path=f'packages/{pdir}/CHANGELOG.md', secs=secs, date=date.group(0) if date else '')
+    rel = p.relative_to(SRC).as_posix()
+    return dict(line=start + 1, path=rel, secs=secs, date=date.group(0) if date else '')
 
 def clean_bullet(b, n=210):
     b = re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', b)
@@ -352,7 +370,13 @@ def rel(prefix, path):  # path relative to site root
 
 def status_dot(st): return f'<span class="sd s-{st}">{T(pkgmeta.STATUS_NAME[st])}</span>'
 
-def pkg_href(prefix, slug): return f'{prefix}packages/{slug}/index.html'
+def pkg_folder(slug):
+    return 'apps' if PBY[slug].get('root') == 'apps' else 'packages'
+
+def pkg_tree(p):
+    return f'{p["root"]}/{p["dir"]}'
+
+def pkg_href(prefix, slug): return f'{prefix}{pkg_folder(slug)}/{slug}/index.html'
 
 def topbar(prefix, active, cur_slug=None, toc=True):
     menu = []
@@ -363,7 +387,8 @@ def topbar(prefix, active, cur_slug=None, toc=True):
         for p in items:
             on = ' on' if p['slug'] == cur_slug else ''
             menu.append(f'<a class="L-{p["layer"]}{on}" href="{pkg_href(prefix, p["slug"])}"><span class="dotL"></span><span class="nm">{p["slug"]}</span>{status_dot(p["status"])}</a>')
-    menu.append(f'<a class="all" href="{prefix}index.html#pkgs">{T(("全部 14 个包 →", "All 14 packages →"))}</a>')
+    n_pkg = sum(1 for p in PK if p.get('root', 'packages') == 'packages')
+    menu.append(f'<a class="all" href="{prefix}index.html#pkgs">{T((f"全部 {n_pkg} 个包 →", f"All {n_pkg} packages →"))}</a>')
     cur = f'<span class="cur">· {cur_slug}</span>' if cur_slug else ''
     nav = lambda key, href, lab: f'<a href="{href}"{" class=on" if active == key else ""}>{T(lab)}</a>'
     return f'''<header class="topbar"><div class="wrap">
@@ -390,15 +415,19 @@ def footer():
     return (f'<footer class="foot"><span>{T((f"{SITE[0]} · {SUBTITLE[0]}：内容依据 earendil-works/pi 发布标签 `{REF}`（`{SHORT}`，{COMMIT_DATE[:10]}）生成，所有源码链接指向该标签。", f"{SITE[1]} · {SUBTITLE[1]}: generated from the earendil-works/pi release tag `{REF}` (`{SHORT}`, {COMMIT_DATE[:10]}); every source link points at that tag."))}</span>'
             f'<span>{T(("离线可用 · 无 CDN 依赖", "Works offline · no CDN"))}</span></footer>')
 
-def HEAD(prefix, title_pair, css, extra='', desc=None):
+LIVE = 'https://pi-analysis-apv.pages.dev/'
+def HEAD(prefix, title_pair, css, extra='', desc=None, path=''):
     d = desc or f'{SITE[1]} — a source-grounded architecture walkthrough of earendil-works/pi, analysis of Pi {REF} (tag {REF}, {SHORT}).'
+    canon = LIVE if path in ('', 'index.html') else LIVE + path
     return f'''<!doctype html>
 <html lang="zh-CN" data-theme="light" data-lang="zh"{extra}><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{esc(title_pair[0])}</title>
 <meta name="description" content="{esc(d)}">
+<link rel="canonical" href="{canon}">
 <meta name="pi-version" content="{VERSION}"><meta name="pi-ref" content="{REF} {SHA}">
 <meta property="og:title" content="{esc(title_pair[1])}"><meta property="og:description" content="{esc(d)}">
+<meta property="og:url" content="{canon}">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0d12'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23a78bfa' font-family='serif'%3E%CF%80%3C/text%3E%3C/svg%3E">
 <script src="{prefix}assets/prefs.js"></script>
@@ -411,7 +440,7 @@ def page(relpath, title_pair, body_html, active, toc_html=None, cur_slug=None, h
     body_html = body_html.replace('{P}', prefix)
     hero = hero.replace('{P}', prefix)
     toc_html = (toc_html or '').replace('{P}', prefix)
-    out = HEAD(prefix, title_pair, ['site.css', 'dg.css']) + f'''
+    out = HEAD(prefix, title_pair, ['site.css', 'dg.css'], path=relpath) + f'''
 <body data-title-zh="{esc(title_pair[0])}" data-title-en="{esc(title_pair[1])}"{body_attrs}>
 {topbar(prefix, active, cur_slug, toc=bool(toc_html))}
 {hero}
@@ -456,7 +485,7 @@ def pkg_hero(p, lead=None):
     prefix = '{P}'
     return f'''<section class="phero L-{p["layer"]}"><div class="wrap">
 {crumbs(prefix, [(prefix + "index.html#pkgs", ("包", "Packages")), (None, (p["slug"], p["slug"]))])}
-<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="chip L-{p["layer"]}">{LAYER_NAME.get(p["layer"], p["layer"])}</span>{status_dot(p["status"])}<a class="chip L-infra" href="{gh("packages/" + p["dir"])}" target="_blank" rel="noopener">packages/{p["dir"]} · {REF}</a></div>
+<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="chip L-{p["layer"]}">{LAYER_NAME.get(p["layer"], p["layer"])}</span>{status_dot(p["status"])}<a class="chip L-infra" href="{gh(pkg_tree(p))}" target="_blank" rel="noopener">{pkg_tree(p)} · {REF}</a></div>
 <h1>{p["slug"]}<span class="npm">{p["npm"]}{" · private" if p["private"] else ""}</span></h1>
 <p class="lead">{T(lead or (p["desc"][0] + "。", p["desc"][1] + "."))}</p>
 {facts_row(p)}{deps_row(prefix, p)}
@@ -482,9 +511,10 @@ def largest_table(p, n=10):
     return f'<div class="tbl"><table><thead><tr><th>{T(("源文件（按行数）", "Source file (by lines)"))}</th><th class="num">{T(("行", "lines"))}</th></tr></thead><tbody>{trs}</tbody></table></div>'
 
 def exports_paths_table(p, notes=None):
-    j = json.loads(read(f'packages/{p["dir"]}/package.json'))
+    pj = f'{p.get("root", "packages")}/{p["dir"]}/package.json'
+    j = json.loads(read(pj))
     ex = j.get('exports') or {}
-    ln = line_of(f'packages/{p["dir"]}/package.json', r'"exports"') if ex else None
+    ln = line_of(pj, r'"exports"') if ex else None
     rows = []
     for k, v in ex.items():
         if k == './package.json': continue
@@ -493,7 +523,7 @@ def exports_paths_table(p, notes=None):
         rows.append(f'<tr><td><code>{esc(p["npm"] + k[1:])}</code></td><td class="sym"><code>{esc(str(tgt))}</code></td><td class="col-role">{T(note) if note else ""}</td></tr>')
     if not rows: return f'<p class="note">{T(("package.json 没有 exports 字段（使用 main / types）。", "package.json has no exports map (uses main / types)."))}</p>'
     return (f'<div class="tbl"><table><thead><tr><th>{T(("导入路径", "Import path"))}</th><th>{T(("目标", "Target"))}</th><th class="col-role">{T(("说明", "Notes"))}</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
-            f'<p class="note">{flink(f"packages/{p["dir"]}/package.json", ln, "package.json · exports")}</p>')
+            f'<p class="note">{flink(pj, ln, "package.json · exports")}</p>')
 # ---------------------------------------------------------------- package pages
 GROUP_TOC = {'arch': ('架构', 'Architecture'), 'flows': ('关键流程', 'Key flows'), 'types': ('数据类型', 'Data types'), 'ref': ('参考', 'Reference'), 'v1': ('第一版章节', 'First-edition sections')}
 
@@ -513,12 +543,13 @@ def api_section_agent(i, p):
     return sec_open(i, 'api', 'agent', ('公共 API', 'Public API')) + f'''
 <p class="takeaway"><span class="tl">{T(("一句话结论", "Takeaway"))}</span>{T(("只有一个导入路径 `@earendil-works/pi-agent-core`。日常只需要 `Agent`；需要自己管理状态时直接用 `agentLoop()` / `runAgentLoop()`；`runToolCall()` 让宿主在循环之外复用同一套工具管道。", "There is a single import path, `@earendil-works/pi-agent-core`. Day to day you only need `Agent`; manage state yourself with `agentLoop()` / `runAgentLoop()`; `runToolCall()` lets a host reuse the same tool pipeline outside the loop."))}</p>
 <div class="tbl"><table><thead><tr><th>{T(("文件", "File"))}</th><th>{T(("值导出", "Value exports"))}</th><th class="col-role">{T(("类型导出", "Type exports"))}</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
-<p class="note">{T(("由构建脚本扫描 `export` 声明生成，每个符号都链接到 v1.1.0 中的定义行。`getDefaultStreamFn` 未从 index.ts 导出。", "Generated by scanning `export` declarations at build time; each symbol links to its definition at v1.1.0. `getDefaultStreamFn` is not re-exported from index.ts."))}</p>
+<p class="note">{T(("由构建脚本扫描 `export` 声明生成，每个符号都链接到 v1.10.0 中的定义行。`getDefaultStreamFn` 未从 index.ts 导出。", "Generated by scanning `export` declarations at build time; each symbol links to its definition at v1.10.0. `getDefaultStreamFn` is not re-exported from index.ts."))}</p>
 </section>'''
 
 AI_EXPORT_NOTES = {
  '.': ('核心：类型、`Type`、`createModels`、`createProvider`、事件流、工具函数', 'core: types, `Type`, `createModels`, `createProvider`, event streams, helpers'),
  './models': ('只有 Models 运行时', 'Models runtime only'),
+ './session-resources': ('会话级资源', 'session-scoped resources'),
  './compat': ('旧全局 API（已弃用）', 'old global API (deprecated)'),
  './providers/*': ('每个 provider 一个文件；`all` = 全部', 'one file per provider; `all` = everything'),
  './api/*': ('直接使用某个 API 实现（立即加载 SDK）', 'one API implementation directly (eager SDK)'),
@@ -526,6 +557,8 @@ AI_EXPORT_NOTES = {
  './oauth': ('OAuth 登录辅助', 'OAuth login helpers'),
  './bedrock-provider': ('Amazon Bedrock（单独入口，依赖 AWS SDK）', 'Amazon Bedrock (separate entry, AWS SDK)'),
  './bun-oauth': ('Bun 运行时的 OAuth 辅助', 'OAuth helpers for Bun'),
+ './lazy-bedrock-provider': ('Bedrock 的懒加载入口', 'lazy Bedrock entry'),
+ './lazy-oauth': ('OAuth 的懒加载入口', 'lazy OAuth entry'),
 }
 def api_section_ai(i, p):
     idx = read('packages/ai/src/index.ts')
@@ -533,7 +566,7 @@ def api_section_ai(i, p):
     key = ['createModels', 'createProvider', 'calculateCost', 'Type', 'validateToolArguments', 'isContextOverflow', 'AssistantMessageEventStream', 'createAssistantMessageEventStream', 'normalizeContext', 'getSupportedThinkingLevels', 'clampThinkingLevel']
     present = [k for k in key if re.search(rf'\b{k}\b', idx)]
     return sec_open(i, 'api', 'ai', ('公共 API', 'Public API')) + f'''
-<p class="takeaway"><span class="tl">{T(("一句话结论", "Takeaway"))}</span>{T((f"9 个导出路径。根入口 `src/index.ts` 有 {n_lines} 条 export 语句；其中最常用的是 " + "、".join(f"`{k}`" for k in present[:8]) + "。", f"Nine export paths. The root entry `src/index.ts` has {n_lines} export statements; the most used are " + ", ".join(f"`{k}`" for k in present[:8]) + "."))}</p>
+<p class="takeaway"><span class="tl">{T(("一句话结论", "Takeaway"))}</span>{T((f"{len(p['exports'])} 个导出路径。根入口 `src/index.ts` 有 {n_lines} 条 export 语句；其中最常用的是 " + "、".join(f"`{k}`" for k in present[:8]) + "。", f"{len(p['exports'])} export paths. The root entry `src/index.ts` has {n_lines} export statements; the most used are " + ", ".join(f"`{k}`" for k in present[:8]) + "."))}</p>
 {exports_paths_table(p, AI_EXPORT_NOTES)}
 </section>'''
 
@@ -647,14 +680,19 @@ CM_KEY = [('runtime/host.ts', ['CodemodeSandbox'], ('沙箱：execute(code)', 't
           ('types.ts', ['CodemodeTool', 'CodemodeResult'], ('工具与结果', 'tools and results')),
           ('declarations.ts', ['renderDeclarations', 'renderToolSignature', 'schemaToType'], ('给模型的 TypeScript', 'TypeScript for the model')),
           ('source.ts', ['parseCodemodeSource', 'CODEMODE_SOURCE_GRAMMAR'], ('@options 与 Lark 语法', '@options and the Lark grammar')),
-          ('identifier.ts', ['toCodemodeIdentifier'], ('工具名 → 标识符', 'tool name → identifier')),
+          ('names.ts', ['toCodemodeIdentifier'], ('工具名 → 标识符', 'tool name → identifier')),
           ('runtime/prelude-source.ts', ['MAX_OUTPUT_CHARS', 'MAX_STORE_VALUE_CHARS'], ('脚本限额', 'script limits'))]
 MCP_EXPORT_NOTES = {'.': ('客户端、传输、协议类型、内容转换与错误', 'client, transports, protocol types, content conversion and errors'),
+                    './config-schema': ('MCP 配置的 schema', 'the schema for MCP config'),
                     './oauth': ('OAuth：发现、注册、授权流程、回调服务器与 provider', 'OAuth: discovery, registration, the flow, callback server and provider'),
                     './testing': ('测试用：内存传输对', 'for tests: an in-memory transport pair')}
 CM_EXPORT_NOTES = {'.': ('沙箱、类型、声明渲染、源码解析与限额', 'the sandbox, types, declaration rendering, source parsing and limits'),
                    './declarations': ('只有声明渲染，不加载 wasm', 'declaration rendering only, no wasm'),
+                   './names': ('工具名变成合法标识符', 'tool names as legal identifiers'),
+                   './discovery': ('按名字找到工具', 'find a tool by name'),
                    './source': ('只有源码解析与语法', 'source parsing and grammar only'),
+                   './portable': ('可移植的再导出', 'the portable re-exports'),
+                   './cloudflare': ('Cloudflare 上的运行时', 'the Cloudflare runtime'),
                    './worker': ('worker 入口，供打包时单独引用', 'the worker entry, referenced separately when bundling')}
 def _exports_rows(dir_, p, notes):
     j = json.loads(read(f'packages/{dir_}/package.json'))
@@ -688,12 +726,12 @@ def api_section_cm(i, p):
 <p class="note">{T(("由构建脚本解析 `export { … } from` 语句生成。", "Generated by parsing the `export { … } from` statements at build time."))}</p>
 </section>'''
 
-CHORD_KEY = [('api.ts', ['createFacetHost'], ('启动宿主：加载 facet、激活、提供服务', 'start a host: load facets, activate, provide services')),
-             ('api.ts', ['defineFacet', 'defineService'], ('声明插件与服务令牌', 'declare plugins and service tokens')),
-             ('api.ts', ['replicatedState'], ('跨边界复制的状态', 'state replicated across the boundary')),
-             ('api.ts', ['createStaticFacetLoader', 'combineFacetLoaders'], ('组合 facet 来源', 'compose facet sources')),
-             ('api.ts', ['createRemoteServiceBinding'], ('把远端服务接进宿主', 'bind a remote service into a host')),
-             ('services/provider.ts', ['RemoteServiceProvider', 'createRemoteServiceEndpoint'], ('把本地服务暴露给远端', 'expose local services to a remote side'))]
+CHORD_KEY = [('host/host.ts', ['createHost'], ('创建一个宿主', 'create a host')),
+             ('host/facet.ts', ['defineFacet'], ('声明一个 facet', 'declare a facet')),
+             ('contracts/declare.ts', ['local'], ('声明本地对象契约', 'declare a local object contract')),
+             ('documents/definition.ts', ['defineDocument'], ('对象拥有的 JSON 文档', 'JSON a object owns')),
+             ('link/link.ts', ['memoryLinkPair'], ('同进程的一对链接', 'an in-process link pair')),
+             ('node/plugins/plugins.ts', ['createPlugins'], ('发现、构建、rollout', 'discover, build, roll out'))]
 DUR_KEY = [('session/session.ts', ['createSession'], ('在 Storage 之上打开会话', 'open a session over a Storage')),
            ('harness/harness.ts', ['Harness'], ('带模型、工具与扩展的会话', 'a session with model, tools and extensions')),
            ('tasks.ts', ['defineTask'], ('可恢复的分阶段任务', 'resumable, phased tasks')),
@@ -707,11 +745,13 @@ ENV_KEY = [('ssh.ts', ['connectSsh'], ('探测、部署并连接', 'detect, depl
            ('connection.ts', ['Connection'], ('分帧请求 / 回复连接', 'the framed request / reply connection')),
            ('remote-env.ts', ['RemoteExecutionEnv'], ('远端的 ExecutionEnv', 'an ExecutionEnv on the remote host')),
            ('watch.ts', ['RemoteWatcher'], ('远端文件监视', 'remote file watching'))]
-CHORD_EXPORT_NOTES = {'.': ('facet 宿主、服务、复制状态、RPC 线格式与类型', 'the facet host, services, replicated state, the RPC wire format and types'),
-                      './context': ('上下文与取消', 'context and cancellation'),
+CHORD_EXPORT_NOTES = {'.': ('契约、宿主、文档、链接、store（v2 根入口）', 'contracts, hosts, documents, links, the store (the v2 root)'),
+                      './context': ('取消、telemetry span、调用范围的值', 'cancellation, the telemetry span, call-scoped values'),
                       './delta': ('JSON 草稿与增量', 'JSON drafts and deltas'),
-                      './bundler': ('把 facet 包打成可校验的 bundle', 'bundle a facet package with integrity data'),
-                      './node': ('Node 专用：从磁盘加载 bundle', 'Node only: load bundles from disk'),
+                      './plugins': ('发现、esbuild 构建、rollout', 'discovery, the esbuild build, rollout'),
+                      './plugins/runtime': ('只加载已构建的插件（worker 用）', 'load already-built plugins (what a worker uses)'),
+                      './workers': ('按地址 fork worker', 'fork a worker per address'),
+                      './http': ('HTTP 路由与 WebSocket 链接', 'HTTP routes and the WebSocket link'),
                       './package.json': ('包元数据', 'package metadata')}
 DUR_EXPORT_NOTES = {'.': ('会话、Harness、任务、文档、扩展与类型', 'sessions, the Harness, tasks, documents, extensions and types'),
                     './env': ('ExecutionEnv 接口（env 包实现它）', 'the ExecutionEnv interface (implemented by env)'),
@@ -738,10 +778,61 @@ def _api_generic(i, p, dir_, notes, keys, take):
 <p class="note">{T(("由构建脚本解析 `export { … } from` 语句生成。", "Generated by parsing the `export { … } from` statements at build time."))}</p>
 </section>'''
 
+SCHEMA_EXPORT_NOTES = {'.': ('构建器、compile、Validator 与 Static', 'builders, compile, Validator and Static'),
+                        './formats': ('可选的 format 检查；不导入则 format 只是注解', 'optional format checks; without this import, format is only an annotation')}
+SCHEMA_KEY = [('validator.ts', ['compile', 'Validator'], ('编译成闭包', 'compile to a closure')),
+              ('builders.ts', ['obj', 'str', 'union'], ('带类型的 JSON Schema', 'typed JSON Schema'))]
+def api_section_schema(i, p):
+    return _api_generic(i, p, 'schema', SCHEMA_EXPORT_NOTES, SCHEMA_KEY, lambda r, nm, nv, nt: (
+        f"{r} 个导入路径。根入口从 {nm} 个模块导出 {nv} 个值和 {nt} 个类型：构建器、`compile` / `Validator`，以及 `Static`。`./formats` 单独放，避免没人检查 format 时也把检查打进包里。",
+        f"{r} import paths. The root exports {nv} values and {nt} types from {nm} modules: the builders, `compile` / `Validator`, and `Static`. `./formats` is separate so format checks stay out of the bundle when nobody asks for them."))
+
+def api_section_p4(i, p):
+    j = json.loads(read('apps/p4/package.json'))
+    ln = line_of('apps/p4/package.json', r'"exports"')
+    rows = []
+    notes = {'./v1': ('每种宿主都能用的 API', 'the API every host kind can use'),
+             './v1/server': ('只在服务器上用', 'server only'),
+             './v1/worker': ('只在会话 worker 上用', 'session worker only'),
+             './v1/web': ('只在页面上用', 'the page only'),
+             './v1/testing': ('testPlugin 与 testServer', 'testPlugin and testServer')}
+    for k, v in j['exports'].items():
+        if '*' in k: continue
+        tgt = v.get('source') if isinstance(v, dict) else v
+        rows.append(f'<tr><td><code>{esc(p["npm"] + k[1:])}</code></td><td class="sym"><code>{esc(str(tgt))}</code></td><td class="col-role">{T(notes.get(k, ("", "")))}</td></tr>')
+    stars = [k for k in j['exports'] if '*' in k]
+    tbl = f'<div class="tbl"><table><thead><tr><th>{T(("导入路径", "Import path"))}</th><th>{T(("源文件", "Source"))}</th><th class="col-role">{T(("谁用", "Who"))}</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+    star = ' '.join(f'<code>{esc(s)}</code>' for s in stars)
+    return sec_open(i, 'api', p['layer'], ('公共 API', 'Public API')) + f'''
+<p class="takeaway"><span class="tl">{T(("一句话结论", "Takeaway"))}</span>{T(("插件只从这些入口导入。带 `*` 的路径把 `plugins/<name>/contract*.ts` 暴露成 `@earendil-works/p4/v1/…/<plugin>`，每个导入方拿到自己的一份打包副本。", "Plugins import only through these entries. The `*` paths expose `plugins/<name>/contract*.ts` as `@earendil-works/p4/v1/…/<plugin>`. Each importer gets its own bundled copy."))}</p>
+{tbl}
+<p class="note">{flink("apps/p4/package.json", ln, "package.json · exports")} · {T(("通配：", "Patterns:"))} {star}</p>
+<h3 class="subh">{T(("进程入口", "Process entries"))}</h3>
+<div class="tbl"><table><thead><tr><th>{T(("文件", "File"))}</th><th>{T(("符号", "Symbol"))}</th><th class="col-role">{T(("作用", "Role"))}</th></tr></thead><tbody>
+<tr><td>{flink("apps/p4/src/bin.ts", line_of("apps/p4/src/bin.ts", r"The `p4` command"))}</td><td class="sym"><code>p4</code></td><td class="col-role">{T(("命令", "the command"))}</td></tr>
+<tr><td>{flink("apps/p4/src/server.ts", line_of("apps/p4/src/server.ts", r"^import \{"))}</td><td class="sym"><code>server.ts</code></td><td class="col-role">{T(("服务器引导", "server bootstrap"))}</td></tr>
+<tr><td>{flink("apps/p4/src/worker.ts", line_of("apps/p4/src/worker.ts", r"function runWorker"))}</td><td class="sym"><code>runWorker</code></td><td class="col-role">{T(("会话进程", "the session process"))}</td></tr>
+</tbody></table></div>
+</section>'''
+
 def api_section_chord(i, p):
-    return _api_generic(i, p, 'chord', CHORD_EXPORT_NOTES, CHORD_KEY, lambda r, nm, nv, nt: (
-        f"{r} 个导入路径（另有 `./package.json`）。根入口从 {nm} 个模块重新导出 {nv} 个值和 {nt} 个类型：`createFacetHost`、`defineFacet` / `defineService`、`replicatedState` 与远程服务的线格式；打包与磁盘加载分别在 `./bundler` 与 `./node`。",
-        f"{r} import paths (plus `./package.json`). The root re-exports {nv} values and {nt} types from {nm} modules: `createFacetHost`, `defineFacet` / `defineService`, `replicatedState` and the remote-service wire format; bundling and loading from disk live in `./bundler` and `./node`."))
+    """v2's root is `export *`, so names are not written in index.ts. Link each symbol at its declaring file."""
+    rows, etbl = _exports_rows('chord', p, CHORD_EXPORT_NOTES)
+    links = []
+    for mod, names, note in CHORD_KEY:
+        path = 'packages/chord/src/' + mod
+        src = read(path)
+        for n in names:
+            assert re.search(r'\b' + re.escape(n) + r'\b', src), (path, n)
+        linked = ' '.join(f'<a href="{gh(path, line_of(path, rf"^export (?:async )?function {n}"))}" target="_blank" rel="noopener"><code>{esc(n)}</code></a>' for n in names)
+        links.append(f'<tr><td>{flink(path)}</td><td>{linked}</td><td class="col-role">{T(note)}</td></tr>')
+    ktbl = f'<div class="tbl"><table><thead><tr><th>{T(("模块", "Module"))}</th><th>{T(("常用导出", "Key exports"))}</th><th class="col-role">{T(("用途", "Use"))}</th></tr></thead><tbody>{"".join(links)}</tbody></table></div>'
+    return sec_open(i, 'api', p['layer'], ('公共 API', 'Public API')) + f'''
+<p class="takeaway"><span class="tl">{T(("一句话结论", "Takeaway"))}</span>{T((f"{len(rows)} 个导入路径。根入口用 `export *` 公开契约、宿主、文档、作业、链接和 store；HTTP、worker、插件构建和网页在各自的子路径，避免把 esbuild 打进浏览器包。", f"{len(rows)} import paths. The root uses `export *` for contracts, the host, documents, jobs, links and the store; HTTP, workers, plugin builds and the web live on their own subpaths so esbuild stays out of a browser bundle."))}</p>
+{etbl}
+<h3 class="subh">{T(("常用导出", "Key exports"))}</h3>{ktbl}
+<p class="note">{T(("根入口是 `export *`，符号定义在各自的模块里；上表链接到 v1.10.0 的声明行。", "The root is `export *`, so each symbol is declared in its own module; the table links to that line at v1.10.0."))}</p>
+</section>'''
 
 def api_section_durable(i, p):
     return _api_generic(i, p, 'durable', DUR_EXPORT_NOTES, DUR_KEY, lambda r, nm, nv, nt: (
@@ -826,7 +917,7 @@ def api_section_star(i, p, dir_, notes, picks, take, extra=''):
 {etbl}
 <h3 class="subh">{T(("常用导出", "Key exports"))}</h3>{public_key_table(mods, picks)}{extra}
 <h3 class="subh">{T(("根入口的全部导出（按声明所在模块，逐行链接）", "Every root export, by declaring module (line-linked)"))}</h3>{tbl}
-<p class="note">{T(("由构建脚本展开 index.ts 的 `export *` 与 `export { … } from` 并扫描声明生成；每个符号链接到 v1.1.0 中的定义行。", "Generated at build time by expanding the `export *` and `export { … } from` statements in index.ts and scanning the declarations; each symbol links to its definition at v1.1.0."))}</p>
+<p class="note">{T(("由构建脚本展开 index.ts 的 `export *` 与 `export { … } from` 并扫描声明生成；每个符号链接到 v1.10.0 中的定义行。", "Generated at build time by expanding the `export *` and `export { … } from` statements in index.ts and scanning the declarations; each symbol links to its definition at v1.10.0."))}</p>
 </section>"""
 
 PROTO_EXPORT_NOTES = {'.': ('信封类型、校验与编码、增量解码、分帧与 CBOR', 'envelope types, validation and encoding, incremental decoding, framing and CBOR')}
@@ -865,6 +956,7 @@ def api_section_server(i, p):
         f"{r} import paths. The root index.ts uses `export *` to publish {nv} values and {nt} types from {nm} modules: `Server`, six error classes and `INTERNAL_SERVER_ERROR_MESSAGE`, the rest host and listener contracts; `SessionRouter` and `ByteConnection` stay private. The Unix transport lives in `./unix`, the testing kit in `./testing`."), extra)
 
 TEL_EXPORT_NOTES = {'.': ('契约类型、no-op 与内存上下文、schema 定义与类型化启动器', 'contract types, the no-op and in-memory contexts, schema definitions and typed starters'),
+                    './render': ('把记录渲染成文本', 'render recorded spans as text'),
                     './testing': ('与测试框架无关的适配器一致性套件（使用 node:assert）', 'the runner-independent adapter conformance suite (uses node:assert)')}
 TEL_KEY = [(['TelemetryContext', 'TelemetrySpan', 'SpanOptions', 'SpanStatus'], ('回调式的 span 契约', 'the callback span contract')),
            (['NOOP_TELEMETRY_CONTEXT'], ('遥测关闭时的默认上下文', 'the default context when telemetry is off')),
@@ -888,7 +980,7 @@ def api_section_telemetry(i, p):
 {etbl}
 <h3 class="subh">{T(("常用导出", "Key exports"))}</h3>{public_key_table(mods, TEL_KEY)}{extra}
 <h3 class="subh">{T(("根入口的全部导出（按声明所在模块，逐行链接）", "Every root export, by declaring module (line-linked)"))}</h3>{tbl}
-<p class="note">{T(("由构建脚本扫描 index.ts 自身的 `export` 声明并展开 `export { … } from` 生成；每个符号链接到 v1.1.0 中的定义行。", "Generated at build time by scanning index.ts's own `export` declarations and expanding its `export { … } from` statements; each symbol links to its defining line at v1.1.0."))}</p>
+<p class="note">{T(("由构建脚本扫描 index.ts 自身的 `export` 声明并展开 `export { … } from` 生成；每个符号链接到 v1.10.0 中的定义行。", "Generated at build time by scanning index.ts's own `export` declarations and expanding its `export { … } from` statements; each symbol links to its defining line at v1.10.0."))}</p>
 </section>"""
 
 EV_MODS = [('cli.ts', ('eval:docs 主程序（没有导出）', 'the eval:docs main program (no exports)')), ('plan.ts', ('任务计划', 'the task plan')), ('docker.ts', ('镜像与运行', 'images and runs')),
@@ -896,6 +988,7 @@ EV_MODS = [('cli.ts', ('eval:docs 主程序（没有导出）', 'the eval:docs m
 EV_SCRIPT_NOTES = {'clean': ('删除 .eval/ 下的产物', 'delete the artifacts under .eval/'),
                    'test': ('运行器自身的单元测试（vitest.test.config.ts）', "the runner's own unit tests (vitest.test.config.ts)"),
                    'eval:host': ('在本机跑 host 评测', 'run host evals on this machine'),
+                   'eval:audit': ('跑 documentation-audit 项目', 'run the documentation-audit project'),
                    'eval:docs': ('在两个容器变体里成对运行 docs 评测并报告提升', 'run docs evals in pairs in both container variants and report lift'),
                    'eval': ('先 eval:host，再 eval:docs；-- 之后的参数只给 eval:docs', 'eval:host, then eval:docs; flags after -- go to eval:docs only')}
 def api_section_evals(i, p):
@@ -908,8 +1001,8 @@ def api_section_evals(i, p):
     stbl = f'<div class="tbl"><table><thead><tr><th>{T(("脚本", "Script"))}</th><th>{T(("命令", "Command"))}</th><th class="col-role">{T(("用途", "Use"))}</th></tr></thead><tbody>{srows}</tbody></table></div><p class="note">{flink(pj, line_of(pj, r'"scripts"'), "package.json · scripts")}</p>'
     mods = [('packages/evals/src/' + m, exports_of('packages/evals/src/' + m)) for m, _ in EV_MODS]
     tbl, nm, nv, nt = public_table(mods)
-    take = (f"pi-evals 是私有包（`private: true`），没有 `exports`，不能被别的包导入；它的“API”是 5 个 npm 脚本。`src/` 的 {nm} 个模块之间共有 {nv} 个值导出和 {nt} 个类型导出，只给评测文件与运行器内部使用；评测文件只用 `createPiCodingAgentHarness`、`createPiDocumentationEvalHarness` 与 `DOCUMENTATION_EVAL_TOOLS`。",
-            f"pi-evals is a private package (`private: true`) with no `exports`, so nothing else can import it; its \"API\" is five npm scripts. Between them the {nm} modules in `src/` have {nv} value exports and {nt} type exports, used only by eval files and the runner itself; eval files use just `createPiCodingAgentHarness`, `createPiDocumentationEvalHarness` and `DOCUMENTATION_EVAL_TOOLS`.")
+    take = (f"pi-evals 是私有包（`private: true`），没有 `exports`，不能被别的包导入；它的“API”是 {len(j['scripts'])} 个 npm 脚本。`src/` 的 {nm} 个模块之间共有 {nv} 个值导出和 {nt} 个类型导出，只给评测文件与运行器内部使用；评测文件只用 `createPiCodingAgentHarness`、`createPiDocumentationEvalHarness` 与 `DOCUMENTATION_EVAL_TOOLS`。",
+            f"pi-evals is a private package (`private: true`) with no `exports`, so nothing else can import it; its \"API\" is {len(j['scripts'])} npm scripts. Between them the {nm} modules in `src/` have {nv} value exports and {nt} type exports, used only by eval files and the runner itself; eval files use just `createPiCodingAgentHarness`, `createPiDocumentationEvalHarness` and `DOCUMENTATION_EVAL_TOOLS`.")
     env = [('PI_PROVIDER / PI_MODEL', ('被测模型（也可用 --provider / --model）', 'the model under test (or --provider / --model)')),
            ('PI_EVAL_RUNS_PER_VARIANT', ('每种变体的重复次数（或 --runs-per-variant）', 'repetitions per variant (or --runs-per-variant)')),
            ('-t / --testNamePattern', ('按名字选用例', 'select cases by name')),
@@ -922,7 +1015,7 @@ def api_section_evals(i, p):
 <h3 class="subh">{T(("npm 脚本", "npm scripts"))}</h3>{stbl}
 <h3 class="subh">{T(("参数与环境变量", "Flags and environment"))}</h3>{etbl}
 <h3 class="subh">{T(("src/ 各模块的导出（逐行链接）", "Exports of each src/ module (line-linked)"))}</h3>{tbl}
-<p class="note">{T(("由构建脚本扫描 src/ 下每个模块的 `export` 声明生成；每个符号链接到 v1.1.0 中的定义行。", "Generated at build time by scanning each src/ module's `export` declarations; each symbol links to its defining line at v1.1.0."))}</p>
+<p class="note">{T(("由构建脚本扫描 src/ 下每个模块的 `export` 声明生成；每个符号链接到 v1.10.0 中的定义行。", "Generated at build time by scanning each src/ module's `export` declarations; each symbol links to its defining line at v1.10.0."))}</p>
 </section>"""
 
 def ext_section(i, layer, items):
@@ -938,7 +1031,7 @@ def xref_section(i, p, items, extra=''):
     return sec_open(i, 'xref', p['layer'], ('交叉链接', 'Cross-links')) + f'<div class="pkgcards">{cards}</div>{extra}</section>'
 
 def deck_link(slug, n):
-    return f'<a href="{{P}}packages/{slug}/slides.html">▶ {T((f"本包演示（{n} 页）", f"Package slides ({n})"))}</a>'
+    return f'<a href="{{P}}{pkg_folder(slug)}/{slug}/slides.html">▶ {T((f"本包演示（{n} 页）", f"Package slides ({n})"))}</a>'
 
 def build_deep(slug, mod, order, api_fn, test_lead, slides_n):
     p = PBY[slug]
@@ -960,9 +1053,9 @@ def build_deep(slug, mod, order, api_fn, test_lead, slides_n):
             body.append(xref_section(i, p, mod.XREF)); g = 'ref'; title, layer = ('交叉链接', 'Cross-links'), p['layer']
         toc_groups.setdefault(g, []).append((i, sid if kind in ('sec', 'v1') else kind, title, layer))
     toc = toc_build([(GROUP_TOC[g], toc_groups[g]) for g in ('arch', 'flows', 'types', 'ref') if g in toc_groups],
-                    [deck_link(slug, slides_n), f'<a href="{gh("packages/" + p["dir"])}" target="_blank" rel="noopener">GitHub · packages/{p["dir"]} · {REF}</a>'])
+                    [deck_link(slug, slides_n), f'<a href="{gh(p.get("root", "packages") + "/" + p["dir"])}" target="_blank" rel="noopener">GitHub · {p.get("root", "packages")}/{p["dir"]} · {REF}</a>'])
     intro = f'<p class="takeaway L-{p["layer"]}" style="--l:var(--{p["layer"]})"><span class="tl">{T(("这个包是什么", "What this package is"))}</span>{T(mod.INTRO["takeaway"])}</p><p class="note">{T(mod.INTRO["role"])}</p>'
-    page(f'packages/{slug}/index.html', (f'{slug} · {SITE[0]}', f'{slug} · {SITE[1]}'), intro + ''.join(body), 'pkg', toc, slug, hero=pkg_hero(p))
+    page(f'{pkg_folder(slug)}/{slug}/index.html', (f'{slug} · {SITE[0]}', f'{slug} · {SITE[1]}'), intro + ''.join(body), 'pkg', toc, slug, hero=pkg_hero(p))
     return [s for k, s in order if k == 'sec']
 
 PARTIAL = {
@@ -988,9 +1081,9 @@ def build_partial(slug):
     i += 1; body.append(sec_open(i, 'plan', 'infra', ('深挖计划', 'Deep-dive plan'), 'Roadmap') + f'<p class="note">{T(("按包模板的进度（绿 = 完成，半 = 已有第一版内容）：", "Progress against the package template (green = done, half = first-edition content exists):"))}</p>' + checklist(cfg['done'], cfg['half']) + f'<p class="note"><a href="{{P}}roadmap/index.html">{T(("查看完整路线图 →", "See the full roadmap →"))}</a></p></section>')
     items.append((i, 'plan', ('深挖计划', 'Deep-dive plan'), 'infra'))
     toc = toc_build([(GROUP_TOC['v1'], items[:len(cfg['v1'])]), (GROUP_TOC['ref'], items[len(cfg['v1']):])],
-                    [f'<a href="{gh("packages/" + p["dir"])}" target="_blank" rel="noopener">GitHub · packages/{p["dir"]} · {REF}</a>'])
+                    [f'<a href="{gh(pkg_tree(p))}" target="_blank" rel="noopener">GitHub · {pkg_tree(p)} · {REF}</a>'])
     intro = f'<p class="takeaway" style="--l:var(--{p["layer"]})"><span class="tl">{T(("状态：部分完成", "Status: partial"))}</span>{T(cfg["lead"])}</p>'
-    page(f'packages/{slug}/index.html', (f'{slug} · {SITE[0]}', f'{slug} · {SITE[1]}'), intro + ''.join(body), 'pkg', toc, slug, hero=pkg_hero(p))
+    page(f'{pkg_folder(slug)}/{slug}/index.html', (f'{slug} · {SITE[0]}', f'{slug} · {SITE[1]}'), intro + ''.join(body), 'pkg', toc, slug, hero=pkg_hero(p))
 
 def build_stub(slug):
     p = PBY[slug]
@@ -999,8 +1092,8 @@ def build_stub(slug):
     def add(sid, title, html_, layer=None):
         nonlocal i; i += 1; layer = layer or p['layer']
         body.append(sec_open(i, sid, layer, title) + html_ + '</section>'); items.append((i, sid, title, layer))
-    lead = (f'本页是自动生成的占位页：以下事实全部来自 v1.1.0 的 package.json 与源码扫描；人工撰写的架构图与流程分析尚未开始（见下方模板清单）。',
-            'This is a generated placeholder: every fact below comes from package.json and a source scan at v1.1.0; the hand-written diagrams and flow analysis have not started yet (see the template checklist below).')
+    lead = (f'本页是自动生成的占位页：以下事实全部来自 v1.10.0 的 package.json 与源码扫描；人工撰写的架构图与流程分析尚未开始（见下方模板清单）。',
+            'This is a generated placeholder: every fact below comes from package.json and a source scan at v1.10.0; the hand-written diagrams and flow analysis have not started yet (see the template checklist below).')
     body.append(f'<p class="takeaway" style="--l:var(--infra)"><span class="tl">{T(("状态：计划中", "Status: planned"))}</span>{T(lead)}</p>')
     add('api', ('导出路径', 'Export paths'), exports_paths_table(p))
     ext = ''.join(f'<code>{esc(d)}</code> ' for d in p['ext_deps']) or '—'
@@ -1013,8 +1106,8 @@ def build_stub(slug):
         cnt = ' · '.join(f'{k} {v}' for k, v in n.items())
         add('changes', (f'{VERSION} 变更', f'Changes in {VERSION}'), f'<p class="note">{flink(cl["path"], cl["line"], f"CHANGELOG.md · [{VERSION}] · {cl["date"]}")} · {esc(cnt) or "—"}</p>')
     add('plan', ('模板清单', 'Template checklist'), checklist(set()) + f'<p class="note"><a href="{{P}}roadmap/index.html">{T(("查看完整路线图 →", "See the full roadmap →"))}</a></p>', 'infra')
-    toc = toc_build([(('占位页', 'Placeholder'), items)], [f'<a href="{gh("packages/" + p["dir"])}" target="_blank" rel="noopener">GitHub · packages/{p["dir"]} · {REF}</a>'])
-    page(f'packages/{slug}/index.html', (f'{slug} · {SITE[0]}', f'{slug} · {SITE[1]}'), ''.join(body), 'pkg', toc, slug, hero=pkg_hero(p))
+    toc = toc_build([(('占位页', 'Placeholder'), items)], [f'<a href="{gh(pkg_tree(p))}" target="_blank" rel="noopener">GitHub · {pkg_tree(p)} · {REF}</a>'])
+    page(f'{pkg_folder(slug)}/{slug}/index.html', (f'{slug} · {SITE[0]}', f'{slug} · {SITE[1]}'), ''.join(body), 'pkg', toc, slug, hero=pkg_hero(p))
 
 # ---------------------------------------------------------------- hub
 MOVED = {'loop': 'agent-core', 'toolexec': 'agent-core', 'providers': 'pi-ai', 'session': 'coding-agent', 'compaction': 'coding-agent',
@@ -1057,13 +1150,14 @@ def stats_section(i):
 
 def build_hub(n_slides):
     P = '{P}'
+    n_pkg = sum(1 for p in PK if p.get('root', 'packages') == 'packages')
     i = 1
-    body = [sec_open(i, 'pkgs', 'coding', ('14 个包', 'The 14 packages'), 'Packages') + f'''
-<p class="takeaway"><span class="tl">{T(("一句话结论", "Takeaway"))}</span>{T(("从这里进入每个包的子页面。核心栈是 `coding-agent → agent-core → pi-ai`，外加 `tui`；其余包提供 MCP、代码沙箱、遥测、持久化运行时与远程会话。", "Enter each package's page from here. The core stack is `coding-agent → agent-core → pi-ai`, plus `tui`; the rest provide MCP, the code sandbox, telemetry, the durable runtime and remote sessions."))}</p>
+    body = [sec_open(i, 'pkgs', 'coding', (f'{n_pkg} 个包与应用', f'{n_pkg} packages and the apps'), 'Packages') + f'''
+<p class="takeaway"><span class="tl">{T(("一句话结论", "Takeaway"))}</span>{T(("从这里进入每个包的子页面。CLI 是 `coding-agent → agent-core → pi-ai`，外加 `tui`；它不依赖 `chord` 或 `pi-durable`。`schema` 在几乎每个包下面。`apps/p4` 才是 chord 与 durable 的产品。v1.1.0 里的 `protocol`、`client`、`server` 在 v1.10.0 已经不在仓库里。", "Enter each package's page from here. The CLI is `coding-agent → agent-core → pi-ai`, plus `tui`; it does not depend on `chord` or `pi-durable`. `schema` sits under almost every package. `apps/p4` is the product built on chord and durable. `protocol`, `client` and `server` from v1.1.0 are not in the v1.10.0 tree."))}</p>
 {pkg_cards(P)}
 <div class="moved">{T(("第一版中按包划分的章节已迁移到对应子页面（旧链接 `index.html#loop` 等会自动跳转）：", "First-edition sections that belong to one package now live on that package's page (old links such as `index.html#loop` redirect automatically):"))}<ul>
 {"".join(f'<li><a href="{pkg_href(P, s)}#{k}">{T(V1[k]["title"])}</a> → <code>{s}</code></li>' for k, s in MOVED.items())}</ul></div></section>''']
-    toc_items = [(1, 'pkgs', ('14 个包', 'The 14 packages'), 'coding')]
+    toc_items = [(1, 'pkgs', (f'{n_pkg} 个包与应用', f'{n_pkg} packages and the apps'), 'coding')]
     legend = f'''<div class="legend" id="legend"><h2>{T(("如何阅读这些图", "How to read the diagrams"))}</h2>
 <div class="chips">{''.join(f'<span class="chip L-{k}">{v}</span>' for k, v in LAYER_NAME.items())}</div>
 <ul><li>{T(("颜色 = 代码所在的层 / 包，所有页面、图、表与幻灯片一致。", "Colour = the layer / package the code lives in, identical across every page, diagram, table and slide."))}</li>
@@ -1093,8 +1187,8 @@ def build_hub(n_slides):
     hero = f'''<section class="hero" id="top"><div class="wrap"><div>
 <a class="eyebrow" href="{GH}/releases/tag/{REF}" target="_blank" rel="noopener"><b>{REF}</b>{T(SUBTITLE)} · {COMMIT_DATE[:10]}</a>
 <h1>{T(("图解 <grad>Pi Agent</grad>", "<grad>Pi Agent</grad>,<br>Illustrated"), cls="h1")}</h1>
-<p class="lead">{T((f"基于 Pi v{VERSION} 源码逐行核对的架构导读。总览页给出全局；全部 {FACTS['packages']} 个包都有自己的深挖子页面——四个核心包 `coding-agent`、`agent-core`、`pi-ai`、`tui`，能力包 `mcp`、`codemode`、`telemetry`，运行时 `chord`、`durable`、`env`，远程会话三件套 `protocol`、`client`、`server`，以及私有的评测包 `evals`。共 {len(FIGS)} 张手绘架构图，每个结论都链接到 `{REF}` 标签中的具体代码行。", f"An architecture walkthrough checked line by line against the Pi v{VERSION} source. This overview gives the big picture, and all {FACTS['packages']} packages have their own deep-dive page — the four core packages `coding-agent`, `agent-core`, `pi-ai` and `tui`; the capabilities `mcp`, `codemode` and `telemetry`; the runtime `chord`, `durable` and `env`; the remote-session trio `protocol`, `client` and `server`; and the private `evals` package. {len(FIGS)} hand-laid diagrams, and every claim links to the exact lines at tag `{REF}`."))}</p>
-<div class="cta"><a class="btn primary" href="#pkgs">{T(("浏览 14 个包", "Browse the 14 packages"))} →</a><a class="btn" href="{P}slides.html">{ICON["play"].replace("<svg", "<svg width=15 height=15")}{T((f"演示模式 · {n_slides} 页", f"Presentation · {n_slides} slides"))}</a></div>
+<p class="lead">{T((f"基于 Pi v{VERSION} 源码逐行核对的架构导读。总览页给出全局；{FACTS['packages']} 个包和 `apps/p4` 各有深挖子页面。CLI 是 `coding-agent`、`agent-core`、`pi-ai`、`tui`。`schema` 是新的共享底层。`chord`、`durable`、`env` 支撑 `apps/p4`（以及仍标为原型的 `apps/p2`）。v1.1.0 的 `protocol`、`client`、`server` 已从仓库删除。共 {len(FIGS)} 张手绘架构图，每个结论都链接到 `{REF}` 标签中的具体代码行。", f"An architecture walkthrough checked line by line against the Pi v{VERSION} source. This overview gives the big picture. All {FACTS['packages']} packages and `apps/p4` have a deep-dive page. The CLI is `coding-agent`, `agent-core`, `pi-ai` and `tui`. `schema` is the new shared base. `chord`, `durable` and `env` support `apps/p4` (and `apps/p2`, still marked as a prototype). `protocol`, `client` and `server` from v1.1.0 are gone from the tree. {len(FIGS)} hand-laid diagrams, and every claim links to the exact lines at tag `{REF}`."))}</p>
+<div class="cta"><a class="btn primary" href="#pkgs">{T((f"浏览 {n_pkg} 个包", f"Browse the {n_pkg} packages"))} →</a><a class="btn" href="{P}slides.html">{ICON["play"].replace("<svg", "<svg width=15 height=15")}{T((f"演示模式 · {n_slides} 页", f"Presentation · {n_slides} slides"))}</a></div>
 <div class="stats">{stats}</div></div>
 {stack}
 </div></section>'''
@@ -1114,7 +1208,17 @@ def build_roadmap():
     nxt_html = '<ol class="prose">' + ''.join(f'<li><b>{T(a)}</b> — {T(b)}</li>' for a, b in nxt) + '</ol>'
     # site changelog
     site_cl = [
-        (('本次更新：telemetry 与 evals 完成（第 8 批），全部 14 个包完成', 'This update: telemetry and evals done (batch 8) — all 14 packages covered'), [('telemetry 深挖：新增 8 张图（契约与两个参考上下文、span 模型、一次 startSpan()、适配器契约与 9 个一致性用例、InMemoryTelemetryContext、可序列化 schema、类型化启动器、在 pi 中的使用）。', 'telemetry deep dive: 8 new diagrams (the contract and two reference contexts, the span model, one startSpan(), the adapter contract and its 9 conformance cases, InMemoryTelemetryContext, serializable schemas, typed starters, how pi uses it).'),
+        (('本次更新：整站改到 Pi v1.10.0', 'This update: the site now analyses Pi v1.10.0'), [
+            ('源码标签从 v1.1.0（abe508e）换成 v1.10.0（23b38e60d）。`packages/` 现为 12 个包：去掉了 `protocol`、`client`、`server`，新增 `schema`。',
+             'The source tag moved from v1.1.0 (abe508e) to v1.10.0 (23b38e60d). `packages/` is now 12 packages: `protocol`, `client` and `server` are gone, and `schema` is new.'),
+            ('`pi-coding-agent` 仍是 JSONL 会话上的 AgentSession，四种模式没变，但它不再依赖 chord 或 pi-durable。`apps/p4` 才是建在 chord 与 durable 上的产品；`apps/p2` 的 README 把它标成即将移除的原型。',
+             '`pi-coding-agent` is still AgentSession on a JSONL session, and the four modes are unchanged, but it no longer depends on chord or pi-durable. `apps/p4` is the product built on chord and durable; the `apps/p2` README marks that app as a prototype that will be removed.'),
+            ('`providers/all.ts` 引入 44 个 provider 工厂，`KnownApi` 有 11 种对话 API。扩展事件仍是 41，RPC 命令仍是 33，内置工具仍是 8（含 powershell）。',
+             '`providers/all.ts` imports 44 provider factories, and `KnownApi` has 11 chat APIs. Extension events are still 41, RPC commands are still 33, and there are still 8 built-in tools (including powershell).'),
+            ('chord 按 v2 重写了深挖：对象、facet、文档事务、链接和插件 rollout。durable 的存储图改为分组提交：Writer、key 与 gate、延迟提交。',
+             'The chord deep dive is rewritten for v2: objects, facets, document transactions, links and plugin rollout. The durable storage diagram now shows group commit: the Writer, keys and gates, and deferred commits.'),
+        ]),
+        (('更早：telemetry 与 evals 完成（第 8 批），当时按 v1.1.0 覆盖全部 14 个包', 'Earlier: telemetry and evals done (batch 8), covering all 14 packages at v1.1.0'), [('telemetry 深挖：新增 8 张图（契约与两个参考上下文、span 模型、一次 startSpan()、适配器契约与 9 个一致性用例、InMemoryTelemetryContext、可序列化 schema、类型化启动器、在 pi 中的使用）。', 'telemetry deep dive: 8 new diagrams (the contract and two reference contexts, the span model, one startSpan(), the adapter contract and its 9 conformance cases, InMemoryTelemetryContext, serializable schemas, typed starters, how pi uses it).'),
                                      ('evals 深挖：新增 8 张图（三个目录、7 个评测、一次 eval:docs、任务计划、Dockerfile 的 5 个阶段、三层沙箱、一次 harness 运行、报告与一个按 report.ts 规则算出的 report.txt）。', 'evals deep dive: 8 new diagrams (three directories, the seven evals, one eval:docs run, the task plan, the five Dockerfile stages, the three-layer sandbox, one harness run, the report with a report.txt computed by the report.ts rules).'),
                                      ('两个包各有 10 页的演示文稿；evals 是私有包、没有 exports，公共 API 一节改为 npm 脚本、参数与 src/ 各模块的逐行导出表。', 'A 10-slide deck for each package; evals is private with no exports, so its public-API section lists the npm scripts, flags and line-linked exports of each src/ module.'),
                                      (f'路线图计划完成：全部 {len(PK)} 个包已深挖，全站合计 {len(FIGS)} 张图。', f'The roadmap plan is complete: all {len(PK)} packages covered, {len(FIGS)} diagrams site-wide.')]),
@@ -1141,7 +1245,7 @@ def build_roadmap():
         (('新内容', 'New content'), [('agent-core 与 pi-ai 深挖：新增 16 张手绘图（当时合计 28 张），公共 API、扩展点、测试与交叉链接。', 'agent-core and pi-ai deep dives: 16 new hand-laid diagrams (28 in total at the time), plus public API, extension points, tests and cross-links.'),
                                      ('两个包各自的演示文稿；12 个包的自动占位页。', 'A slide deck for each of the two packages; generated placeholder pages for 12 packages.')]),
         (('源码版本', 'Source version'), [(f'分析对象从开发中的提交 `4130bd5` 改为发布标签 `{REF}`（`{SHORT}`，{COMMIT_DATE[:10]}）；所有 GitHub 链接改为指向该标签，所有行号重新计算。', f'The analysed source moved from the in-progress commit `4130bd5` to the release tag `{REF}` (`{SHORT}`, {COMMIT_DATE[:10]}); every GitHub link now targets the tag and every line number was recomputed.'),
-                                          ('构建时断言：所有 14 个包的 package.json 版本均为 1.1.0；12 项核心计数（provider、API、事件、RPC 命令等）在标签上与第一版一致。', 'Build-time assertions: all 14 package.json versions are 1.1.0; the 12 core counts (providers, APIs, events, RPC commands …) are unchanged at the tag.')]),
+                                          ('v1.1.0 那一版的构建断言过：14 个包的版本都是 1.1.0。当前构建改为断言 12 个包的版本都是 1.10.0，并核对 v1.10.0 的 provider、API、事件和 RPC 计数。', 'The v1.1.0 edition asserted that all 14 package versions were 1.1.0. This build asserts that the 12 package versions are 1.10.0, and checks the v1.10.0 provider, API, event and RPC counts.')]),
         (('名称', 'Name'), [('站点更名为“图解 Pi Agent”。', 'The site is now called “Pi Agent, Illustrated”.')]),
     ]
     site_html = '<div class="grid2">' + ''.join(f'<div class="card"><h3>{ICON["list"]}{T(t)}</h3><ul>{"".join(f"<li>{T(x)}</li>" for x in items)}</ul></div>' for t, items in site_cl) + '</div>'
@@ -1172,7 +1276,7 @@ def build_roadmap():
     toc = toc_build([(('路线图', 'Roadmap'), items[:3]), (('变更日志', 'Changelog'), items[3:])], [f'<a href="{P}index.html">{T(("← 返回总览", "← Back to overview"))}</a>'])
     hero = f'''<section class="phero L-coding"><div class="wrap">{crumbs(P, [(None, ("路线图", "Roadmap"))])}
 <h1>{T(("路线图与变更日志", "Roadmap & changelog"))}<span class="npm">{SITE[1]} · Pi {REF}</span></h1>
-<p class="lead">{T(("站点如何组织、每个包的进度、下一步计划，以及 Pi v1.1.0 相对上一版本的变化。", "How the site is organised, where each package stands, what comes next, and what changed in Pi v1.1.0."))}</p></div></section>'''
+<p class="lead">{T(("站点如何组织、每个包的进度，以及这一版相对 v1.1.0 标签的变化。", "How the site is organised, where each package stands, and what changed relative to the v1.1.0 tag."))}</p></div></section>'''
     page('roadmap/index.html', (f'路线图 · {SITE[0]}', f'Roadmap · {SITE[1]}'), ''.join(body), 'roadmap', toc, hero=hero)
 
 # ---------------------------------------------------------------- slides
@@ -1187,7 +1291,7 @@ def render_deck(relpath, slides=None, **kw):
     body = body[:i] + DEFS + body[i:]
     title = kw.get('deck_title', (f'{SITE[0]} · 演示', f'{SITE[1]} · Slides'))
     dst = OUT / relpath; dst.parent.mkdir(parents=True, exist_ok=True)
-    dst.write_text(HEAD(prefix, title, ['slides.css', 'dg.css'], extra=' data-default-theme="dark"') + body)
+    dst.write_text(HEAD(prefix, title, ['slides.css', 'dg.css'], extra=' data-default-theme="dark"', path=relpath) + body)
     PAGES.append(relpath)
 
 def pkg_deck(slug, mod):
@@ -1203,7 +1307,7 @@ def pkg_deck(slug, mod):
             sl.append(dict(kind='wide', layer=s['layer'], diagram=k, kicker=kick, title=s['title'], note=s['points'][0]))
     sl.append(dict(kind='close', layer=p['layer'], kicker=('扩展点', 'Extension points'), title=(f'{slug} 的扩展点', f'Where to plug into {slug}'),
                    items=[((k, k), d, p['layer']) for k, d in mod.EXT_POINTS[:5]]))
-    render_deck(f'packages/{slug}/slides.html', sl, back='index.html', deck_title=(f'{slug} · {SITE[0]} · 演示', f'{slug} · {SITE[1]} · Slides'))
+    render_deck(f'{pkg_folder(slug)}/{slug}/slides.html', sl, back='index.html', deck_title=(f'{slug} · {SITE[0]} · 演示', f'{slug} · {SITE[1]} · Slides'))
     return len(sl)
 
 # ---------------------------------------------------------------- fonts (subset, offline)
@@ -1239,13 +1343,11 @@ def main():
                                                          package_status={p['slug']: p['status'] for p in PK}, extension_events=ext_events,
                                                          rpc_commands=rpc_cmds, tools=tools, session_entry_types=entry_types), indent=1))
     n_ac = pkg_deck('agent-core', deep_agent); n_ai = pkg_deck('pi-ai', deep_ai); n_ca = pkg_deck('coding-agent', deep_ca); n_tui = pkg_deck('tui', deep_tui)
-    n_mcp = pkg_deck('mcp', deep_mcp); n_cm = pkg_deck('codemode', deep_cm)
+    n_mcp = pkg_deck('mcp', deep_mcp); n_cm = pkg_deck('codemode', deep_cm); n_sch = pkg_deck('schema', deep_schema)
     n_ch = pkg_deck('chord', deep_chord); n_du = pkg_deck('durable', deep_durable); n_env = pkg_deck('env', deep_env)
-    n_pr = pkg_deck('protocol', deep_protocol)
-    n_cl = pkg_deck('client', deep_client)
-    n_sv = pkg_deck('server', deep_server)
     n_te = pkg_deck('telemetry', deep_telemetry)
     n_ev = pkg_deck('evals', deep_evals)
+    n_p4 = pkg_deck('p4', deep_p4)
     build_deep('agent-core', deep_agent, [('sec', 'ac-arch'), ('api', 'api'), ('sec', 'ac-lifecycle'), ('v1', 'loop'), ('sec', 'ac-turn'), ('v1', 'toolexec'),
                ('sec', 'ac-parallel'), ('sec', 'ac-events'), ('sec', 'ac-queues'), ('sec', 'ac-proxy'), ('sec', 'ac-types'), ('ext', 'ext'), ('tests', 'tests'), ('xref', 'xref')],
                api_section_agent, ('4 个测试文件覆盖循环（钩子顺序、队列、并行工具、截断）、Agent 生命周期、端到端与代理流。', 'Four test files cover the loop (hook order, queues, parallel tools, truncation), the Agent lifecycle, end-to-end runs and the proxy stream.'), n_ac)
@@ -1265,36 +1367,35 @@ def main():
     build_deep('codemode', deep_cm, [('sec', 'cm-arch'), ('api', 'api'), ('sec', 'cm-sandbox'), ('sec', 'cm-exec'), ('sec', 'cm-bridge'), ('sec', 'cm-prelude'),
                ('sec', 'cm-types'), ('sec', 'cm-decl'), ('sec', 'cm-pi'), ('ext', 'ext'), ('tests', 'tests'), ('xref', 'xref')],
                api_section_cm, ('三个测试文件：沙箱（真实的 worker 与 QuickJS，覆盖工具调用、超时、中止、限额与锁定）、声明渲染与源码解析。', 'Three test files: the sandbox (a real worker and QuickJS, covering tool calls, timeouts, aborts, limits and lockdown), declaration rendering and source parsing.'), n_cm)
+    build_deep('schema', deep_schema, [('sec', 'sch-arch'), ('api', 'api'), ('sec', 'sch-compile'), ('sec', 'sch-builders'), ('sec', 'sch-errors'),
+               ('sec', 'sch-drafts'), ('sec', 'sch-types'), ('sec', 'sch-refs'), ('sec', 'sch-pi'), ('ext', 'ext'), ('tests', 'tests'), ('xref', 'xref')],
+               api_section_schema, ('测试覆盖构建器推出的类型、编译出的检查、错误路径、两份草案和官方 JSON Schema 测试套件里接入的核心用例。', 'Tests cover the types the builders infer, the compiled checks, error paths, both drafts, and the official JSON Schema core cases the package wires in.'), n_sch)
     build_deep('chord', deep_chord, [('sec', 'chord-arch'), ('api', 'api'), ('sec', 'chord-facets'), ('sec', 'chord-reload'), ('sec', 'chord-services'), ('sec', 'chord-remote'),
                ('sec', 'chord-state'), ('sec', 'chord-delta'), ('sec', 'chord-bundle'), ('ext', 'ext'), ('tests', 'tests'), ('xref', 'xref')],
-               api_section_chord, ('测试按模块分文件：facet 宿主与加载器、服务（含线格式与更新投递）、复制状态（值、差分、草稿、投递与模糊测试）、增量（应用、克隆、差分）、上下文与打包，另有增量性能基准。', 'Tests are split by area: the facet host and loaders, services (including the wire format and update delivery), replicated state (values, diffs, drafts, delivery and a fuzz test), deltas (apply, clone, diff), context and bundling, plus delta benchmarks.'), n_ch)
+               api_section_chord, ('测试按层分文件：宿主与 facet、契约、文档、链接、插件构建与 delta。例子在 test/examples，一层一个主题。', 'Tests are split by layer: the host and facets, contracts, documents, links, plugin builds and delta. Examples live in test/examples, one topic each.'), n_ch)
     build_deep('durable', deep_durable, [('sec', 'dur-arch'), ('api', 'api'), ('sec', 'dur-model'), ('sec', 'dur-run'), ('sec', 'dur-tasks'), ('sec', 'dur-inbox'),
                ('sec', 'dur-docs'), ('sec', 'dur-storage'), ('sec', 'dur-ext'), ('ext', 'ext'), ('tests', 'tests'), ('xref', 'xref')],
                api_section_durable, ('测试覆盖会话与 Harness、任务的恢复与迁移、文档、收件箱、压缩与各个存储后端；存储与执行环境另有可复用的一致性套件（`./testing`），env 包用同一套件验证远程实现。', 'Tests cover sessions and the Harness, task recovery and migration, documents, the inbox, compaction and every storage backend; storage and the execution environment also have reusable conformance suites (`./testing`), which the env package runs against its remote implementation.'), n_du)
     build_deep('env', deep_env, [('sec', 'env-arch'), ('api', 'api'), ('sec', 'env-split'), ('sec', 'env-ssh'), ('sec', 'env-frames'), ('sec', 'env-session'),
                ('sec', 'env-exec'), ('sec', 'env-files'), ('sec', 'env-watch'), ('ext', 'ext'), ('tests', 'tests'), ('xref', 'xref')],
                api_section_env, ('TypeScript 测试跑 durable 的执行环境一致性套件，并与本机 `NodeExecutionEnv` 做差分对比；SSH 测试覆盖主机密钥与部署；守护进程的 Rust 代码另有自己的单元测试。', 'The TypeScript tests run durable\'s execution-environment conformance suite and diff the results against the local `NodeExecutionEnv`; the SSH tests cover host keys and deployment; the daemon\'s Rust code has its own unit tests.'), n_env)
-    build_deep('protocol', deep_protocol, [('sec', 'proto-arch'), ('api', 'api'), ('sec', 'proto-pipe'), ('sec', 'proto-messages'), ('sec', 'proto-targets'), ('sec', 'proto-handshake'),
-               ('sec', 'proto-frame'), ('sec', 'proto-cbor'), ('sec', 'proto-chord'), ('ext', 'ext'), ('tests', 'tests'), ('xref', 'xref')],
-               api_section_protocol, ('三个测试文件：分帧（每个切分点、合并、空帧、上限）、信封校验（版本 8、不透明负载、取消、附着、未知字段）与 CBOR（undefined、BOM、__proto__、环、深度与长度上限）。', 'Three test files: framing (every split point, coalescing, empty frames, limits), envelope validation (version 8, opaque payloads, cancellation, attachments, unknown fields) and CBOR (undefined, BOM, __proto__, cycles, depth and length limits).'), n_pr)
-    build_deep('client', deep_client, [('sec', 'cli-arch'), ('api', 'api'), ('sec', 'cli-lifecycle'), ('sec', 'cli-request'), ('sec', 'cli-subscribe'), ('sec', 'cli-attach'),
-               ('sec', 'cli-transport'), ('sec', 'cli-discover'), ('sec', 'cli-errors'), ('ext', 'ext'), ('tests', 'tests'), ('xref', 'xref')],
-               api_section_client, ('三个测试文件：client.test.ts 用内存传输覆盖握手、乱序回应、取消、订阅缓冲、附着与断开后的拒绝；unix-transport.test.ts 在真实 Unix socket 上跑完整握手与截断帧；unix.test.ts 覆盖发现的排序、过滤、陈旧 socket、超时与 16 路并发上限。', 'Three test files: client.test.ts uses an in-memory transport for the handshake, out-of-order responses, cancellation, subscription buffering, attachments and rejection after disconnect; unix-transport.test.ts runs a full handshake and truncated frames over a real Unix socket; unix.test.ts covers discovery ordering, filtering, stale sockets, timeouts and the 16-probe limit.'), n_cl)
-    build_deep('server', deep_server, [('sec', 'srv-arch'), ('api', 'api'), ('sec', 'srv-host'), ('sec', 'srv-conn'), ('sec', 'srv-request'), ('sec', 'srv-router'),
-               ('sec', 'srv-release'), ('sec', 'srv-unix'), ('sec', 'srv-errors'), ('ext', 'ext'), ('tests', 'tests'), ('xref', 'xref')],
-               api_section_server, ('六个测试文件：conformance.test.ts（20 个用例）用 ./testing 覆盖 Session 协议——多附着、过期路由、跨服务器请求、未知 / 有歧义的 Session、Harness 终止与关闭时的清理；protocol.test.ts 覆盖握手与分帧（分片、合并、截断）；server.test.ts 覆盖选项校验、并发启动、握手超时与关闭失败；unix*.test.ts 与 listener.test.ts 覆盖 socket 绑定、陈旧清理、身份检查，以及排在待发数据之后的最终错误帧。', 'Six test files: conformance.test.ts (20 cases) uses ./testing to cover the Session protocol: multiple attachments, stale routes, cross-server requests, unknown / ambiguous Sessions, Harness termination and shutdown cleanup; protocol.test.ts covers the handshake and framing (fragmented, coalesced, truncated); server.test.ts covers option checks, concurrent start, the handshake timeout and shutdown failures; unix*.test.ts and listener.test.ts cover socket binding, stale cleanup, identity checks, and a final error frame queued behind pending output.'), n_sv)
     build_deep('telemetry', deep_telemetry, [('sec', 'tel-arch'), ('api', 'api'), ('sec', 'tel-model'), ('sec', 'tel-lifecycle'), ('sec', 'tel-contract'), ('sec', 'tel-memory'),
                ('sec', 'tel-schema'), ('sec', 'tel-typed'), ('sec', 'tel-pi'), ('ext', 'ext'), ('tests', 'tests'), ('xref', 'xref')],
                api_section_telemetry, ('两个测试文件：conformance.test.ts 把 9 个一致性用例跑在 InMemoryTelemetryContext 上，并检查快照是分离的；telemetry.test.ts 覆盖 schema 的类型推导（9 处 @ts-expect-error）、多 schema 启动器的父子绑定与 NOOP 上下文。pi-ai 另有 telemetry-options.test.ts 检查 telemetryContext 在每条分派路径上不变。', 'Two test files: conformance.test.ts runs the 9 conformance cases against InMemoryTelemetryContext and checks that snapshots are detached; telemetry.test.ts covers schema type inference (9 @ts-expect-error lines), parent binding in multi-schema starters, and the NOOP context. pi-ai adds telemetry-options.test.ts, which checks that telemetryContext survives every dispatch path.'), n_te)
     build_deep('evals', deep_evals, [('sec', 'ev-arch'), ('api', 'api'), ('sec', 'ev-suites'), ('sec', 'ev-pipeline'), ('sec', 'ev-plan'), ('sec', 'ev-docker'),
                ('sec', 'ev-sandbox'), ('sec', 'ev-harness'), ('sec', 'ev-report'), ('ext', 'ext'), ('tests', 'tests'), ('xref', 'xref')],
                api_section_evals, ('六个测试文件只测运行器本身，不调用模型：report.test.ts（12 个用例）覆盖每一种结果分类与会话快照；harness.test.ts（10）覆盖隔离环境、提示词校验与剪掉 <docs>；configured-runtime.test.ts（8）覆盖评分器读取的运行时状态；acme-server.test.ts（5）覆盖夹具服务器；comparison.test.ts（4）覆盖配对、阻塞与报告格式；plan.test.ts（4）覆盖任务展开与身份校验。评测本身（*.eval.ts）不计入。', 'Six test files test only the runner and never call a model: report.test.ts (12 cases) covers every outcome classification and the session snapshot; harness.test.ts (10) covers the isolated environment, prompt verification and cutting <docs>; configured-runtime.test.ts (8) covers the runtime state judges read; acme-server.test.ts (5) covers the fixture server; comparison.test.ts (4) covers pairing, blocking and report formatting; plan.test.ts (4) covers task expansion and identity checks. The evals themselves (*.eval.ts) are not counted.'), n_ev)
+    build_deep('p4', deep_p4, [('sec', 'p4-arch'), ('api', 'api'), ('sec', 'p4-cmd'), ('sec', 'p4-worker'), ('sec', 'p4-plugins'),
+               ('sec', 'p4-paths'), ('sec', 'p4-stack'), ('sec', 'p4-apps'), ('sec', 'p4-trust'), ('ext', 'ext'), ('tests', 'tests'), ('xref', 'xref')],
+               api_section_p4, ('测试在 apps/p4/test，覆盖 base 与整机：单进程里的宿主拓扑，以及带真实 worker 进程的端到端。插件也可以用 /v1/testing 的 testPlugin 与 testServer。', 'Tests live in apps/p4/test and cover the base and the whole app: host topology in one process, and end-to-end runs with real worker processes. A plugin can also use testPlugin and testServer from /v1/testing.'), n_p4)
     for p in PK:
         if p['status'] == 'planned': build_stub(p['slug'])
     render_deck('slides.html')
     build_hub(len(SLIDES)); build_roadmap()
     text = ''.join((OUT / r).read_text() for r in PAGES) + ''.join(p.read_text() for p in (OUT / 'assets').glob('*.js'))
-    assert '1.10.0' not in text, 'stale version string'
+    assert 'v1.10.0' in text
+    for gone in ('packages/protocol/', 'packages/client/', 'packages/server/'):
+        assert gone not in text, gone
     n = build_fonts(text)
     (OUT / 'assets/pages.json').write_text(json.dumps(PAGES, indent=1))
     print('built', OUT, 'pages', len(PAGES), FACTS, 'figs', len(FIGS), 'cjk glyphs', n, 'ref', REF, SHORT)

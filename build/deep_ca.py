@@ -10,7 +10,7 @@ _CTX = len(iface_members('ExtensionContext')); _UI = len(iface_members('Extensio
 INTRO = dict(
  takeaway=("`pi-coding-agent` 是产品本身：`pi` 命令、SDK 与 RPC 服务器都从这里出来。它把 `pi-agent-core` 的通用 `Agent` 装配成一个编码智能体——加上会话树（JSONL）、内置工具、扩展系统、设置与资源加载，以及 interactive / print / json / rpc 四种运行模式。",
            "`pi-coding-agent` is the product: the `pi` command, the SDK and the RPC server all come from here. It turns the generic `Agent` from `pi-agent-core` into a coding agent — adding the session tree (JSONL), built-in tools, the extension system, settings and resource loading, and four run modes: interactive, print, json and rpc."),
- role=("位于最上层：依赖 `pi-agent-core`、`pi-ai`、`pi-tui`，以及 `pi-mcp`、`pi-codemode`、`chord`。这里的核心类是 `AgentSession`（一次会话）和 `AgentSessionRuntime`（可替换会话的宿主）。", "The top layer: depends on `pi-agent-core`, `pi-ai`, `pi-tui`, plus `pi-mcp`, `pi-codemode` and `chord`. The central classes are `AgentSession` (one session) and `AgentSessionRuntime` (the host that can swap sessions)."),
+ role=("CLI 产品：依赖 `pi-agent-core`、`pi-ai`、`pi-tui`、`pi-mcp`、`pi-codemode`、`pi-schema`。不依赖 `pi-durable`，也不依赖 `chord`。核心类仍是 `AgentSession`（一次会话）和 `AgentSessionRuntime`（可替换会话的宿主）。会话是只追加的 JSONL 树。", "The CLI product: it depends on `pi-agent-core`, `pi-ai`, `pi-tui`, `pi-mcp`, `pi-codemode` and `pi-schema`. It does not depend on `pi-durable` or `chord`. The central classes are still `AgentSession` (one session) and `AgentSessionRuntime` (the host that can swap sessions). A session is an append-only JSONL tree."),
 )
 
 SECTIONS = [

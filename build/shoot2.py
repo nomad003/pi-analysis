@@ -6,7 +6,7 @@ from pathlib import Path
 from urllib.parse import urlparse, unquote
 from playwright.async_api import async_playwright
 
-SITE = Path('/workspace/pi-site'); SRC = Path('/workspace/pi-src'); REF = 'v1.1.0'
+SITE = Path('/workspace/pi-site'); SRC = Path('/workspace/pi-src'); REF = 'v1.10.0'
 OUT = Path(sys.argv[1] if len(sys.argv) > 1 else '/workspace/pi-shots/r1'); OUT.mkdir(parents=True, exist_ok=True)
 ONLY = sys.argv[2].split(',') if len(sys.argv) > 2 and sys.argv[2] else None
 PAGES = json.loads((SITE / 'assets/pages.json').read_text())

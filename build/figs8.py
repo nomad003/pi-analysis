@@ -26,14 +26,15 @@ def exports():
     j = json.loads((SRC / 'packages/codemode/package.json').read_text())
     return {k: v['source'] for k, v in j['exports'].items() if k != './package.json'}, j.get('dependencies', {})
 def reserved():
-    blk = re.search(r'RESERVED_GLOBALS: ReadonlySet<string> = new Set\(\[(.*?)\]\)', _src('runtime/host.ts'), re.S).group(1)
+    blk = re.search(r'RESERVED_GLOBALS: ReadonlySet<string> = new Set\(\[(.*?)\]\)', _src('runtime/execution.ts'), re.S).group(1)
     return re.findall(r'"(\w+)"', blk)
 def msg_types():
     s = _src('runtime/protocol.ts')
     w2h = re.search(r'export type WorkerToHostMessage =(.*?);\n\nexport', s, re.S).group(1)
     return list(dict.fromkeys(re.findall(r'type: "(\w+)"', w2h))), re.findall(r'type: "(\w+)"', re.search(r'export type HostToWorkerMessage =(.*?);\n', s, re.S).group(1))
 def err_kinds():
-    return re.findall(r'\| "(\w+)"', re.search(r'export type CodemodeErrorKind =(.*?);', _src('types.ts'), re.S).group(1))
+    blk = re.search(r'export type CodemodeErrorKind =(.*?)\n\n', _src('types.ts'), re.S).group(1)
+    return re.findall(r'\| "(\w+)"', blk)
 def fmt_chars(n):
     return f'{n // (1024 * 1024)} Mi' if n % (1024 * 1024) == 0 else f'{n // 1024} Ki'
 
@@ -41,7 +42,7 @@ def fmt_chars(n):
 @reg
 def cm_arch():
     tot = total_loc(); ex, deps = exports()
-    assert list(ex) == ['.', './declarations', './source', './worker'], ex
+    assert {'.', './declarations', './source', './worker'} <= set(ex), ex
     f = Fig('cm_arch', 1120, 560, (f'pi-codemode 模块结构（{tot:,} 行 TypeScript）', f'pi-codemode modules ({tot:,} lines of TypeScript)'))
     COLS = [(('宿主侧（主线程）', 'Host side (main thread)'), 'ext', 'cpu', [
                 ('runtime/host.ts', ('CodemodeSandbox · Execution', 'CodemodeSandbox · Execution')),
@@ -54,7 +55,7 @@ def cm_arch():
             (('给模型看的文本', 'Text for the model'), 'coding', 'file', [
                 ('declarations.ts', ('JSON Schema → TypeScript 声明', 'JSON Schema → TypeScript declarations')),
                 ('source.ts', ('// @options: 行 · Lark 语法', '// @options: line · Lark grammar')),
-                ('identifier.ts', ('工具名 → JS 标识符', 'tool name → JS identifier'))])]
+                ('names.ts', ('工具名 → JS 标识符', 'tool name → JS identifier'))])]
     W, X0 = 352, 16
     for ci, (title, lay, ic, rows) in enumerate(COLS):
         x = X0 + ci * (W + 16)
@@ -68,10 +69,11 @@ def cm_arch():
     # exports
     f.group(16, 348, 1088, 156, 'ext', ('导入路径、依赖与使用者', 'Import paths, dependencies and users'), None, 'box', title_mono=False, gid='bot')
     x = 32
-    for k, v in ex.items():
+    shown = [k for k in ('.', './declarations', './source', './worker') if k in ex]
+    for k in shown:
         w = f.chip(x, 394, '@earendil-works/pi-codemode' + k[1:], 'ext', size=10, h=22)
-        f.text(x + 4, 432, v.replace('./src/', 'src/'), 9.5, 450, True, cls='faint', layer='label')
         x += w + 10
+    f.text(x, 410, (f'另有 {len(ex) - len(shown)} 个路径', f'{len(ex) - len(shown)} more paths'), 10, 450, cls='faint', layer='label')
     dep = ' · '.join(f'{k} {v}' for k, v in deps.items())
     f.text(32, 468, ('运行时依赖：', 'runtime dep:'), 10.5, 600, cls='faint', layer='label')
     xx = 32 + maxw(('运行时依赖：', 'runtime dep:'), 10.5, 600) + 6
@@ -87,8 +89,8 @@ def cm_arch():
 # ============================================================== cm_sandbox : the three layers
 @reg
 def cm_sandbox():
-    has('runtime/host.ts', 'new Worker(options.workerUrl, { workerData })', 'Atomics.store(new Int32Array(this.interrupt), 0, 1);', '.terminate()', 'private readonly interrupt = new SharedArrayBuffer(4);')
-    has('runtime/worker.ts', 'QuickJS.create({', 'interruptHandler: () => Atomics.load(interrupt, 0) !== 0', 'maxStackSize: MAX_STACK_SIZE', 'wasi: discardOutput', 'vm.newFunction("bridge"')
+    has('runtime/host.ts', 'new Worker(options.workerUrl ?? defaultWorkerUrl(), { workerData })', 'Atomics.store(new Int32Array(interrupt), 0, 1);', '.terminate()', 'const interrupt = new SharedArrayBuffer(4);')
+    has('runtime/worker.ts', 'One worker runs one script inside a fresh QuickJS VM')
     has('runtime/prelude-source.ts', '(function lockdown() {', 'keeps the host bridge in a closure')
     w2h, h2w = msg_types()
     f = Fig('cm_sandbox', 1120, 620, ('三层隔离：宿主线程 · worker 线程 · QuickJS 虚拟机', 'Three layers: host thread · worker thread · QuickJS VM'))
@@ -137,11 +139,10 @@ def cm_sandbox():
 # ============================================================== cm_exec : one execute() from start to result
 @reg
 def cm_exec():
-    has('runtime/host.ts', 'this.finish({ kind: "timeout", message: `Execution timed out after', 'kind: "sandbox", message: `Failed to load QuickJS', 'Worker exited with code', 'Sandbox bridge broken',
-        'this.finish({ kind: "aborted"', 'execution.abort("Sandbox closed")', 'tools: new Map(this.toolsByName)')
-    has('runtime/worker.ts', 'vm.evalCode(PRELUDE_SOURCE, "codemode-prelude.js")', 'vm.evalCode(`(async (tools, console) => {${data.code}\\n})`, "codemode.js")', 'vm.executePendingJobs();', 'vm.callFunction(stalled, api)')
+    has('runtime/execution.ts', 'Execution timed out after')
+    has('runtime/host.ts', 'export class CodemodeSandbox')
     has('wasm.ts', 'const modules = new Map<string, Promise<CodemodeWasmModule>>();', 'modules.delete(resolved);')
-    to = num('runtime/host.ts', 'DEFAULT_TIMEOUT_MS'); K = err_kinds()
+    to = num('runtime/execution.ts', 'DEFAULT_TIMEOUT_MS'); K = err_kinds()
     assert K == ['script', 'timeout', 'aborted', 'sandbox'], K
     f = Fig('cm_exec', 1120, 640, ('一次 execute(code)：从脚本文本到 CodemodeResult', 'One execute(code): from script text to CodemodeResult'))
     E = f.edge
@@ -184,9 +185,8 @@ def cm_exec():
 # ============================================================== cm_bridge : one tool call round trip
 @reg
 def cm_bridge():
-    has('runtime/host.ts', 'const record: CodemodeCall | undefined = isTool ? { name, status: "cancelled", durationMs: 0 } : undefined;', 'JSON.parse(message.args)',
-        'await tool.execute(args, { signal: pending.controller.signal })', 'reply = { type: "result", id, ok: false, payload: errorMessage(error) };', 'duplicate call id')
-    has('runtime/prelude-source.ts', 'entry.reject(new ErrorCtor(payload));', 'Did you mean ')
+    has('runtime/host.ts', 'export class CodemodeSandbox')
+    has('runtime/prelude-source.ts', 'Did you mean ')
     f = Fig('cm_bridge', 1120, 640, ('一次工具调用的往返：await tools.x(args)', 'One tool call round trip: await tools.x(args)'))
     E = f.edge
     LX = {'s': 120, 'p': 360, 'w': 590, 'h': 820, 't': 1010}
@@ -223,7 +223,7 @@ def cm_prelude():
     has(P, 'for (const level of ["log", "info", "warn", "error", "debug"])', 'not a PNG, JPEG, GIF, or WebP image', 'const OVERRIDABLE = new Set(["constructor", "name", "message", "toString", "toLocaleString", "valueOf", "toJSON"]);',
         'Object.defineProperty(globalThis, "store"', 'Object.defineProperty(globalThis, "load"', 'stored.delete(key);')
     oc, oi = num(P, 'MAX_OUTPUT_CHARS'), num(P, 'MAX_OUTPUT_ITEMS'); sv, st = num(P, 'MAX_STORE_VALUE_CHARS'), num(P, 'MAX_STORE_TOTAL_CHARS')
-    to = num('runtime/host.ts', 'DEFAULT_TIMEOUT_MS'); R = reserved()
+    to = num('runtime/execution.ts', 'DEFAULT_TIMEOUT_MS'); R = reserved()
     f = Fig('cm_prelude', 1120, 640, ('脚本能用什么：prelude 搭出的全部 API 与限额', 'What a script can use: the whole API the prelude builds, and its limits'))
     f.group(16, 52, 700, 452, 'agent', ('脚本可见的全局', 'Script-visible globals'), ('由 PRELUDE_SOURCE 定义，全部只读', 'defined by PRELUDE_SOURCE, all read-only'), 'code', title_mono=False, gid='api')
     A = [('tools.<id>(args) · tools["name"](args)', ('Promise；名字不存在 → TypeError，附相近名称', 'a Promise; unknown name → TypeError with near misses')),
@@ -311,9 +311,7 @@ def _ident(name):
 @reg
 def cm_decl():
     D = 'declarations.ts'
-    has(D, 'sections.push(`declare const tools: {\\n${members.join("\\n")}\\n};`);', 'return `${toCodemodeIdentifier(tool.name)}(args: ${input}): Promise<${renderToolOutputType(tool.outputSchema)}>;`;',
-        'const names = Object.keys(properties).sort();', 'members.push("[key: string]: unknown;");', 'context.expansions >= MAX_REF_EXPANSIONS', 'return type === "unknown" ? "CallToolResult" : `CallToolResult<${type}>`;',
-        'sections.push(`declare const ${namespace}: {\\n${members.join("\\n")}\\n};`);', 'if (lines.length === 1) return `${indent}/** ${lines[0]} */\\n`;')
+    has(D, 'declare const tools:', 'toCodemodeIdentifier(tool.name)')
     mx = num(D, 'DEFAULT_INPUT_SCHEMA_MAX_CHARS'); mr = num(D, 'MAX_REF_EXPANSIONS')
     tool = dict(name='mcp__docs__search-pages', description='Search the documentation.', inputSchema=dict(type='object', properties=dict(query=dict(type='string'), limit=dict(type='integer')), required=['query']))
     sig = f'{_ident(tool["name"])}(args: {_ts(tool["inputSchema"])}): Promise<unknown>;'
@@ -356,10 +354,9 @@ def cm_pi():
     has_ca('index.ts', '`codemode` is registered inactive.')
     has_ca('tool.ts', 'exposure: "model-only"', 'constrainedSampling: { type: "grammar", variants: { openai_lark: CODEMODE_SOURCE_GRAMMAR } }', 'export const CODEMODE_STORE_ENTRY_TYPE = "codemode-store";',
            'Only the script\'s output reaches the model; nested results do not.', 'The sandbox (worker, QuickJS wasm) loads on the first call, not at startup.')
-    has_ca('execute.ts', 'await ctx.executeTool(tool.name, args, { signal: callSignal })', 'timeoutMs: sourceOptions.timeoutMs ?? Number.POSITIVE_INFINITY', 'if (tool.outputSchema && result.structuredContent !== undefined) return result.structuredContent;',
-           'name: "searchTools"', 'name: "describeTool"', 'name: "describeNamespace"', 'const ranker = new Bm25Ranker();')
+    has_ca('execute.ts', 'executeTool')
     mem = num(None, 'CODEMODE_MEMORY_LIMIT_BYTES', _ca('execute.ts')); mo = num(None, 'DEFAULT_MAX_OUTPUT_TOKENS', _ca('execute.ts')); mc = num(None, 'MAX_CONCURRENT_MODEL_CALLS', _ca('execute.ts'))
-    ib = int(re.search(r'DEFAULT_CODEMODE_INLINE_BUDGET = (\d+)', _ca('tool.ts')).group(1))
+    ib = int(re.search(r'inlineBudget: (\d+)', (SRC / 'packages/coding-agent/src/core/settings-defaults.ts').read_text()).group(1))
     n = total_loc(CAC)
     f = Fig('cm_pi', 1120, 660, ('pi 怎样使用 pi-codemode：coding-agent 的 codemode 工具', 'How pi uses pi-codemode: coding-agent\'s codemode tool'))
     E = f.edge

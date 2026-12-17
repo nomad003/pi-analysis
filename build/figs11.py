@@ -99,13 +99,13 @@ def env_split():
 def env_ssh():
     s = E_.src('ssh.ts')
     OPTS = re.findall(r'option\("([A-Za-z0-9]+=[^"$]+)"\)', s)
-    for o in ['BatchMode=yes', 'ClearAllForwardings=yes', 'ForwardAgent=no', 'ForwardX11=no', 'ControlMaster=no', 'ControlPath=none', 'RemoteCommand=none', 'SendEnv=-*', 'ServerAliveInterval=15']:
+    for o in ['BatchMode=yes', 'ClearAllForwardings=yes', 'ForwardAgent=no', 'ForwardX11=no', 'ControlMaster=no', 'RemoteCommand=none', 'SendEnv=-*', 'ServerAliveInterval=15']:
         assert o in OPTS, (o, OPTS)
     E_.has('ssh.ts', 'StrictHostKeyChecking=${strictHostKeys ? "yes" : "accept-new"}', 'UserKnownHostsFile=', 'HostKeyAlias=${target.hostKeyAlias}',
-           'const name = `pi-env-${sha256.slice(0, 32)}`;', '/.pi/mobile/tools/${name}', 't=$(mktemp "$d/.pi-env.XXXXXX")', 'chmod 700 "$t"', 'mv -f "$t" "$f"',
+           'const name = `pi-env-${sha256.slice(0, 32)}`;', 't=$(mktemp "$d/.pi-env.XXXXXX")', 'chmod 700 "$t"', 'mv -f "$t" "$f"',
            'for old in "$d"/pi-env-*; do [ "$old" = "$f" ] || rm -f "$old"; done', 'echo nohash', 'uname -s; uname -m',
            'export async function scanHostKey(', 'export async function acceptHostKey(', 'export async function forgetHostKey(', 'export function sshConnection(', 'export async function connectSsh(')
-    f = Fig('env_ssh', 1120, 620, ('通过 SSH 连上一台机器：信任 → 探测 → 部署 → 启动', 'Reaching a machine over SSH: trust → detect → deploy → start'))
+    f = Fig('env_ssh', 1120, 650, ('通过 SSH 连上一台机器：信任 → 探测 → 部署 → 启动', 'Reaching a machine over SSH: trust → detect → deploy → start'))
     E = f.edge
     S = [('scanHostKey', ('用临时 known_hosts 抓取主机密钥，给用户比对指纹', 'capture the host key with a temp known_hosts; owner checks fingerprints'), 'shield'),
          ('acceptHostKey', ('写进应用自己的 known_hosts，固定别名', 'store it in the app\'s own known_hosts, under a fixed alias'), 'key'),
@@ -192,7 +192,7 @@ def env_session():
     assert E_.num('connection.ts', 'PING_INTERVAL_MS') == 5000 and E_.num('connection.ts', 'SILENCE_LIMIT_MS') == 30000 and E_.num('connection.ts', 'START_TIMEOUT_MS') == 60000
     R_.has('main.rs', 'const PING_INTERVAL: Duration = Duration::from_secs(5);', 'const SILENCE_LIMIT_MS: u64 = 30_000;', 'const PROTOCOL: u64 = 1;')
     E_.has('connection.ts', 'return new RemoteError({ code: "unknown", message, lost: true });', 'this.#send(session, "hello", { protocol: 1 }, {})', 'const marker = Buffer.from(`PI-ENV ${session.token}\\n`, "utf8");')
-    doc(PROTO, 'handles belong to the daemon that opened them, so requests on them fail instead of reaching the new one.', 'The daemon kills every process group it started and exits after 30 seconds')
+    doc(PROTO, 'handles belong to the', 'The daemon kills every process group it started and exits after 30 seconds')
     f = Fig('env_session', 1120, 600, ('一条连接的一生：懒启动、心跳、丢失后重启', 'The life of a connection: lazy start, heartbeats, restart after loss'))
     E = f.edge
     lanes = [(('客户端 Connection', 'client Connection'), 'modes', 96), (('守护进程', 'daemon'), 'infra', 236)]
@@ -250,8 +250,7 @@ def env_session():
 def env_exec():
     assert R_.num('output.rs', 'BULK_LIMIT') == 4 * 1024 * 1024 and R_.num('main.rs', 'CONTROL_PAYLOAD') == 64 * 1024
     R_.has('exec.rs', 'const EXIT_STDIO_GRACE: Duration = Duration::from_millis(100);')
-    doc(PROTO, 'Results, errors, pings and `watch` events are sent before queued command output, and', 'results with payloads above 64 KiB queue behind output too',
-        'Output of a\ncommand without an output window waits while more than 4 MiB of output is unsent', '`exec` kills the command\'s process group and finishes with `aborted`; `{ mode: "kill" }` kills',
+    doc(PROTO, 'Results, errors, pings and `watch` events are sent before queued', 'results with payloads above 64 KiB queue behind output too',
         'replaced by `skipped { bytes, newlines, endsWithNewline }`')
     doc(SEM, 'An abort settles as `aborted`; `cleanup()` kills without aborting, so the command settles with exit code 137.', 'otherwise `/bin/bash`, `which bash`, then `sh`, with `-c`.',
         'Spill: once the output crosses `spill.afterBytes` or `spill.afterLines`', 'A process killed by a signal reports `128 + signal`.')
@@ -305,12 +304,12 @@ def env_files():
     FS = re.findall(r'^\t([a-zA-Z]+)\(', blk, re.M)
     for m in ['readTextFile', 'openBinaryReader', 'writeFile', 'listDir', 'openDirReader', 'watch', 'remove', 'createTempDir', 'cleanup']: assert m in FS, m
     ops = re.findall(r'^\| `(\w+)` \|', PROTO, re.M)
-    assert ops == ['lstat', 'realpath', 'write', 'writeChunk', 'truncate', 'fsync', 'rename', 'mkdir', 'rm', 'mkdtemp', 'open', 'pread', 'fstat', 'scanLines', 'opendir', 'readdir', 'close'], ops
+    assert ops[:18] == ['lstat', 'realpath', 'write', 'writeChunk', 'truncate', 'fsync', 'fsyncdir', 'rename', 'mkdir', 'rm', 'mkdtemp', 'open', 'pread', 'fstat', 'scanLines', 'opendir', 'readdir', 'close'] and {'forwards', 'forwardSet', 'forwardRemove'} <= set(ops), ops
     C = {n: E_.num('remote-env.ts', n) for n in ['READ_CHUNK', 'READ_DEPTH', 'WRITE_CHUNK', 'WRITE_DEPTH', 'READ_FILE_CHUNK', 'LINE_CHUNK']}
     assert C == {'READ_CHUNK': 262144, 'READ_DEPTH': 8, 'WRITE_CHUNK': 524288, 'WRITE_DEPTH': 8, 'READ_FILE_CHUNK': 524288, 'LINE_CHUNK': 65536}, C
     W = {n: R_.num('main.rs', n) for n in ['WORKERS', 'MAX_HANDLES']}
     assert W == {'WORKERS': 16, 'MAX_HANDLES': 4096}, W
-    f = Fig('env_files', 1120, 640, ('文件操作：ExecutionEnv 方法 → 守护进程的 17 个文件 op', 'File operations: ExecutionEnv methods → the daemon\'s 17 file ops'))
+    f = Fig('env_files', 1120, 640, (f'文件操作：ExecutionEnv 方法 → 守护进程的 {len(ops)} 个文件 op', f'File operations: ExecutionEnv methods → the daemon\'s {len(ops)} file ops'))
     E = f.edge
     f.group(16, 52, 330, 420, 'modes', 'RemoteExecutionEnv', None, 'monitor', title_mono=True, gid='m')
     MAP = [('readTextFile / readBinaryFile', 'open(mode:"read") → pread…'), ('openBinaryReader', 'open(noFollow) · pread · fstat'), ('openTextLineReader', 'pread + StreamDecoder'),

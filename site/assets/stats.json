@@ -1,13 +1,13 @@
 {
  "site": "Pi Agent, Illustrated",
- "version": "1.1.0",
- "ref": "v1.1.0",
- "commit": "abe508e1b89912adde45528136c3221eb69acdd7",
- "commit_date": "2026-10-07T23:33:33+02:00",
+ "version": "1.10.0",
+ "ref": "v1.10.0",
+ "commit": "23b38e60d3506a7fefc2b31db65e680f4d7a8350",
+ "commit_date": "2026-12-11T22:58:42+01:00",
  "facts": {
-  "apis": 10,
-  "packages": 14,
-  "providers": 42,
+  "apis": 11,
+  "packages": 12,
+  "providers": 44,
   "ext_events": 41,
   "rpc": 33,
   "tools": 8,
@@ -19,114 +19,106 @@
   {
    "pkg": "agent",
    "src_files": 6,
-   "src_loc": 2519,
-   "test_files": 7,
-   "test_loc": 4058,
-   "all_ts_files": 16
+   "src_loc": 2549,
+   "test_files": 8,
+   "test_loc": 4329,
+   "all_ts_files": 17
   },
   {
    "pkg": "ai",
-   "src_files": 196,
-   "src_loc": 26797,
-   "test_files": 173,
-   "test_loc": 43028,
-   "all_ts_files": 379
+   "src_files": 227,
+   "src_loc": 31271,
+   "test_files": 215,
+   "test_loc": 54578,
+   "all_ts_files": 505
   },
   {
    "pkg": "chord",
-   "src_files": 29,
-   "src_loc": 8817,
-   "test_files": 30,
-   "test_loc": 9726,
-   "all_ts_files": 59
-  },
-  {
-   "pkg": "client",
-   "src_files": 8,
-   "src_loc": 1135,
-   "test_files": 4,
-   "test_loc": 799,
-   "all_ts_files": 13
+   "src_files": 370,
+   "src_loc": 87329,
+   "test_files": 690,
+   "test_loc": 165359,
+   "all_ts_files": 1061
   },
   {
    "pkg": "codemode",
-   "src_files": 10,
-   "src_loc": 1837,
-   "test_files": 4,
-   "test_loc": 1114,
-   "all_ts_files": 15
+   "src_files": 18,
+   "src_loc": 4248,
+   "test_files": 10,
+   "test_loc": 2897,
+   "all_ts_files": 31
   },
   {
    "pkg": "coding-agent",
-   "src_files": 298,
-   "src_loc": 85816,
-   "test_files": 331,
-   "test_loc": 71137,
-   "all_ts_files": 735
+   "src_files": 268,
+   "src_loc": 81019,
+   "test_files": 399,
+   "test_loc": 86103,
+   "all_ts_files": 771
   },
   {
    "pkg": "durable",
-   "src_files": 67,
-   "src_loc": 20404,
-   "test_files": 90,
-   "test_loc": 29837,
-   "all_ts_files": 159
+   "src_files": 111,
+   "src_loc": 36436,
+   "test_files": 191,
+   "test_loc": 65563,
+   "all_ts_files": 305
   },
   {
    "pkg": "env",
-   "src_files": 6,
-   "src_loc": 2073,
-   "test_files": 6,
-   "test_loc": 897,
-   "all_ts_files": 13
+   "src_files": 11,
+   "src_loc": 3262,
+   "test_files": 21,
+   "test_loc": 4828,
+   "all_ts_files": 33
   },
   {
    "pkg": "evals",
    "src_files": 5,
-   "src_loc": 1446,
+   "src_loc": 1449,
    "test_files": 7,
-   "test_loc": 829,
-   "all_ts_files": 23
+   "test_loc": 844,
+   "all_ts_files": 35
   },
   {
    "pkg": "mcp",
-   "src_files": 18,
-   "src_loc": 3243,
-   "test_files": 6,
-   "test_loc": 1520,
-   "all_ts_files": 25
+   "src_files": 33,
+   "src_loc": 5863,
+   "test_files": 20,
+   "test_loc": 4650,
+   "all_ts_files": 54
   },
   {
-   "pkg": "protocol",
-   "src_files": 8,
-   "src_loc": 869,
-   "test_files": 3,
-   "test_loc": 567,
-   "all_ts_files": 12
-  },
-  {
-   "pkg": "server",
-   "src_files": 16,
-   "src_loc": 1958,
-   "test_files": 6,
-   "test_loc": 1054,
-   "all_ts_files": 23
+   "pkg": "schema",
+   "src_files": 43,
+   "src_loc": 4852,
+   "test_files": 19,
+   "test_loc": 3949,
+   "all_ts_files": 63
   },
   {
    "pkg": "telemetry",
-   "src_files": 6,
-   "src_loc": 935,
-   "test_files": 2,
-   "test_loc": 243,
-   "all_ts_files": 8
+   "src_files": 8,
+   "src_loc": 1630,
+   "test_files": 8,
+   "test_loc": 1073,
+   "all_ts_files": 16
   },
   {
    "pkg": "tui",
-   "src_files": 46,
-   "src_loc": 19409,
-   "test_files": 51,
-   "test_loc": 19967,
-   "all_ts_files": 97
+   "src_files": 47,
+   "src_loc": 20613,
+   "test_files": 60,
+   "test_loc": 22889,
+   "all_ts_files": 107
+  },
+  {
+   "pkg": "p4",
+   "src_files": 214,
+   "src_loc": 43677,
+   "test_files": 865,
+   "test_loc": 175756,
+   "all_ts_files": 1869
   }
  ],
  "package_status": {
@@ -136,14 +128,13 @@
   "tui": "done",
   "mcp": "done",
   "codemode": "done",
+  "schema": "done",
   "telemetry": "done",
   "chord": "done",
   "durable": "done",
   "env": "done",
-  "protocol": "done",
-  "client": "done",
-  "server": "done",
-  "evals": "done"
+  "evals": "done",
+  "p4": "done"
  },
  "extension_events": [
   "after_provider_response",

@@ -9,48 +9,45 @@ def reg(fn): FIG[fn.__name__] = fn; return fn
 # ============================================================== 1. packages
 @reg
 def packages():
-    f = Fig('packages', 1120, 624, ('包依赖图', 'Package dependency graph'))
-    # containers
-    f.group(232, 84, 220, 404, 'coding', ('运行时栈', 'RUNTIME STACK'), icon_name='layers', title_mono=False)
-    f.group(476, 84, 200, 236, 'tui', ('独立库', 'STANDALONE'), ('无内部依赖', 'no internal deps'), title_mono=False)
-    f.group(700, 84, 400, 308, 'infra', ('持久化与远程会话', 'DURABLE & REMOTE SESSIONS'), icon_name='cloud', title_mono=False)
-    N = lambda *a, **k: f.node(*a, **k)
-    N('ca', 252, 120, 180, 56, 'coding', 'pi-coding-agent', ('AgentSession · 8 工具', 'AgentSession · tools'), 'terminal', strong=True)
-    N('ag', 252, 216, 180, 56, 'agent', 'pi-agent-core', 'Agent · runLoop()', 'loop', strong=True)
-    N('ai', 252, 312, 180, 56, 'ai', 'pi-ai', ('42 provider · 10 种 API', '42 providers · 10 APIs'), 'spark', strong=True)
-    N('tel', 252, 408, 180, 56, 'infra', 'pi-telemetry', ('遥测契约', 'telemetry contracts'), 'eye')
-    N('tui', 496, 124, 160, 48, 'tui', 'pi-tui', ('差分渲染', 'differential render'), 'monitor')
-    N('mcp', 496, 188, 160, 48, 'infra', 'pi-mcp', ('MCP 客户端', 'MCP client'), 'plug')
-    N('cm', 496, 252, 160, 48, 'infra', 'pi-codemode', ('沙箱 JS 执行', 'sandboxed JS'), 'code')
-    N('srv', 720, 120, 170, 56, 'infra', 'pi-server', ('实验性服务端', 'experimental server'), 'cloud')
-    N('cli', 910, 120, 170, 56, 'infra', 'pi-client', ('远程会话客户端', 'remote client'), 'globe')
-    N('prot', 815, 216, 170, 56, 'infra', 'pi-protocol', ('CBOR 帧协议', 'CBOR protocol'), 'braces')
-    N('dur', 720, 312, 170, 56, 'infra', 'pi-durable', ('持久化运行时', 'durable runtime'), 'db')
-    N('env', 910, 312, 170, 56, 'infra', 'pi-env', ('经 SSH 远程执行', 'remote exec · SSH'), 'terminal')
-    N('ev', 40, 312, 164, 56, 'infra', 'pi-evals', ('评测工具', 'eval harness'), 'check')
-    N('ch', 12, 520, 1096, 48, 'infra', 'chord', ('应用组合运行时：services · 复制状态 · RPC · plugins', 'application composition runtime — services · replicated state · RPC · plugins'), 'hub', strong=True)
+    f = Fig('packages', 1120, 680, ('包依赖图', 'Package dependency graph'))
+    f.group(16, 16, 640, 300, 'coding', ('CLI · pi 命令', 'CLI · the pi command'), ('不依赖 chord / durable', 'no chord or durable'), 'terminal', title_mono=False, gid='cli')
+    N = f.node
+    N('ca', 32, 64, 250, 56, 'coding', 'pi-coding-agent', ('AgentSession · 8 工具', 'AgentSession · 8 tools'), 'terminal', strong=True)
+    N('ag', 32, 140, 250, 48, 'agent', 'pi-agent-core', 'Agent · runLoop()', 'loop', strong=True)
+    N('ai', 32, 208, 250, 48, 'ai', 'pi-ai', ('44 个 provider 模块 · 11 种 API', '44 provider modules · 11 APIs'), 'spark', strong=True)
+    N('tel', 32, 268, 250, 36, 'infra', 'pi-telemetry', ('遥测契约', 'telemetry contracts'), 'eye', tsize=12)
+    N('tui', 320, 64, 310, 40, 'tui', 'pi-tui', ('差分渲染 · 无内部依赖', 'differential render · no internal deps'), 'monitor', tsize=12)
+    N('mcp', 320, 116, 310, 40, 'ext', 'pi-mcp', ('MCP 客户端 · 依赖 schema', 'MCP client · depends on schema'), 'plug', tsize=12)
+    N('cm', 320, 168, 310, 40, 'ext', 'pi-codemode', ('沙箱 JS · 无内部依赖', 'sandboxed JS · no internal deps'), 'code', tsize=12)
+    N('sch', 320, 220, 310, 48, 'infra', 'pi-schema', ('JSON Schema · 无内部依赖', 'JSON Schema · no internal deps'), 'braces', strong=True, tsize=13)
+    f.group(672, 16, 432, 300, 'modes', ('apps/', 'apps/'), ('chord + durable', 'chord + durable'), 'cloud', title_mono=False, gid='apps')
+    N('p4', 688, 64, 400, 52, 'modes', 'p4', ('服务器 + 每会话一个 worker', 'server + one worker per session'), 'terminal', strong=True)
+    N('p2', 688, 128, 400, 40, 'err', 'p2', ('原型，README 写明即将移除', 'prototype; README says it will go'), 'x', tsize=12)
+    N('dur', 688, 180, 190, 52, 'agent', 'pi-durable', ('分组提交', 'group commit'), 'db', tsize=12)
+    N('env', 892, 180, 196, 52, 'infra', 'pi-env', ('SSH 上的执行环境', 'exec env over SSH'), 'terminal', tsize=12)
+    N('ch', 688, 248, 400, 52, 'infra', 'chord', ('对象 · facet · 插件重载', 'objects · facets · plugin reload'), 'hub', strong=True, tsize=13)
+    N('ev', 32, 360, 360, 48, 'infra', 'pi-evals', ('devDependency：coding-agent、pi-ai', 'devDependency: coding-agent, pi-ai'), 'check', tsize=12)
     E = f.edge
-    E([(342, 176), (342, 216)], 'ca', 'ag', 'main', 'agent', flow=True)
-    E([(342, 272), (342, 312)], 'ag', 'ai', 'main', 'ai', flow=True)
-    E([(342, 368), (342, 408)], 'ai', 'tel')
-    E([(432, 166), (444, 166), (444, 328), (432, 328)], 'ca', 'ai', r=6)
-    E([(432, 148), (496, 148)], 'ca', 'tui')
-    E([(432, 148), (464, 148), (464, 212), (496, 212)], 'ca', 'mcp')
-    E([(432, 148), (464, 148), (464, 276), (496, 276)], 'ca', 'cm')
-    f.raw('<circle class="fillc c-infra jn" cx="464" cy="148" r="2.6" style="fill:var(--dg-edge)"/>', 'label')
-    E([(850, 176), (850, 216)], 'srv', 'prot')
-    E([(950, 176), (950, 216)], 'cli', 'prot')
-    E([(910, 340), (890, 340)], 'env', 'dur')
-    E([(720, 352), (432, 352)], 'dur', 'ai', label=('pi-durable → pi-ai', 'pi-durable → pi-ai'), lpos=(600, 352))
-    E([(252, 132), (24, 132), (24, 520)], 'ca', 'ch', r=10)
-    E([(1000, 392), (1000, 520)], None, 'ch', label=('5 个包都依赖 chord', 'all 5 depend on chord'), lpos=(1000, 456), lmono=False)
-    E([(122, 312), (122, 164), (252, 164)], 'ev', 'ca', 'dev', label='dev', lpos=(122, 238))
-    E([(204, 340), (252, 340)], 'ev', 'ai', 'dev')
-    E([(400, 120), (400, 60), (1040, 60), (1040, 84)], 'ca', None, 'dev',
-      label=('devDependencies（仅测试）：pi-server · pi-client · pi-protocol', 'devDependencies (tests only): pi-server · pi-client · pi-protocol'), lpos=(720, 60), lmono=False)
-    f.legend(24, 600, [('dep', ('dependency（运行时依赖）', 'dependency')), ('dev', ('devDependency（开发依赖）', 'devDependency')),
-                       ('main', ('四层运行时栈', 'the 4-deep runtime stack')), ('layer:coding', 'pi-coding-agent'), ('layer:agent', 'pi-agent-core'),
-                       ('layer:ai', 'pi-ai'), ('layer:tui', 'pi-tui'), ('layer:infra', ('其他包', 'other packages'))])
+    E([(157, 120), (157, 140)], 'ca', 'ag', 'main', 'coding', flow=True)
+    E([(157, 188), (157, 208)], 'ag', 'ai', 'main', 'agent', flow=True)
+    E([(157, 256), (157, 268)], 'ai', 'tel', 'dep')
+    E([(282, 84), (320, 84)], 'ca', 'tui', 'dep')
+    E([(282, 136), (320, 136)], 'ca', 'mcp', 'dep')
+    E([(282, 188), (320, 188)], 'ca', 'cm', 'dep')
+    E([(282, 244), (320, 244)], 'ca', 'sch', 'main', 'coding')
+    E([(888, 116), (640, 116), (640, 206), (688, 206)], 'p4', 'dur', 'main', 'modes', flow=True, r=8)
+    E([(980, 168), (980, 180)], 'p4', 'env', 'dep')
+    E([(888, 232), (888, 248)], 'dur', 'ch', 'main', 'agent')
+    E([(990, 232), (990, 248)], 'env', 'ch', 'dep')
+    E([(688, 274), (630, 274)], 'ch', 'sch', 'dep')
+    E([(172, 360), (172, 304)], 'ev', 'ai', 'dev', label='dev', lpos=(190, 332))
+    f.text(32, 440, ('实线是 package.json 里的 dependencies。coding-agent 依赖 agent-core、pi-ai、tui、mcp、codemode、schema。', 'Solid edges are dependencies in package.json. coding-agent depends on agent-core, pi-ai, tui, mcp, codemode and schema.'), 11, 450, cls='muted', layer='label')
+    f.text(32, 468, ('它不依赖 chord，也不依赖 pi-durable。p4 才依赖这两者，另外还有 pi-ai、pi-env、pi-mcp、pi-codemode、pi-schema。', 'It depends on neither chord nor pi-durable. p4 depends on both, and also on pi-ai, pi-env, pi-mcp, pi-codemode and pi-schema.'), 11, 450, cls='strongt', layer='label')
+    f.text(32, 496, ('v1.1.0 的 pi-protocol、pi-client、pi-server 在这个标签里已经没有对应目录。', 'pi-protocol, pi-client and pi-server from v1.1.0 have no directory at this tag.'), 11, 450, cls='faint', layer='label')
+    f.text(32, 540, ('pi-ai 还依赖 pi-schema 与 pi-telemetry。chord 依赖 pi-schema 与 pi-telemetry。mcp 依赖 pi-schema。', 'pi-ai also depends on pi-schema and pi-telemetry. chord depends on pi-schema and pi-telemetry. mcp depends on pi-schema.'), 11, 450, cls='muted', layer='label')
+    f.legend(24, 640, [('dep', ('dependency', 'dependency')), ('dev', ('devDependency', 'devDependency')),
+                       ('main', ('CLI 主路径 / p4 主路径', 'CLI path / p4 path')), ('layer:coding', 'pi-coding-agent'),
+                       ('layer:modes', 'p4'), ('layer:infra', 'chord · schema · telemetry')])
     return f
 
 
@@ -96,8 +93,8 @@ def layers():
     # pi-ai
     f.group(W0, 660, 1096 - W0, 88, 'ai', 'pi-ai', None, 'spark')
     f.node('models', 44, 690, 200, 46, 'ai', 'Models', ('getModel · checkAuth', 'getModel · checkAuth'), 'hub', strong=True)
-    f.node('prov', 272, 690, 200, 46, 'ai', 'providers/*', ('42 个内置 provider', '42 built-in providers'), 'globe')
-    f.node('api', 500, 690, 200, 46, 'ai', 'api/*.lazy.ts', ('10 种对话 API · 懒加载', '10 chat APIs · lazy'), 'braces')
+    f.node('prov', 272, 690, 200, 46, 'ai', 'providers/*', ('44 个 provider 模块', '44 provider modules'), 'globe')
+    f.node('api', 500, 690, 200, 46, 'ai', 'api/*.lazy.ts', ('11 种对话 API · 懒加载', '11 chat APIs · lazy'), 'braces')
     f.node('es', 728, 690, 348, 46, 'ai', 'AssistantMessageEventStream', ('start · text_* · thinking_* · toolcall_* · done · error', 'start · text_* · thinking_* · toolcall_* · done · error'), 'stream', strong=True)
     # pi-tui column
     f.group(876, 76, 220, 386, 'tui', 'pi-tui', ('仅 interactive', 'interactive only'), 'monitor')
@@ -264,7 +261,7 @@ def build_all():
         import figs4  # noqa: pi-ai deep dive (ai_*)
     except ModuleNotFoundError:
         pass
-    for m in ('figs5', 'figs6', 'figs7', 'figs8', 'figs9', 'figs10', 'figs11', 'figs12', 'figs13', 'figs14', 'figs15', 'figs16'):  # ca_, tui_, mcp_, cm_, chord_, dur_, env_, proto_, cli_, srv_, tel_, ev_
+    for m in ('figs5', 'figs6', 'figs7', 'figs8', 'figs9', 'figs10', 'figs11', 'figs15', 'figs16', 'figs17', 'figs18'):  # ca_, tui_, mcp_, cm_, chord_, dur_, env_, tel_, ev_, sch_, p4_
         try: __import__(m)
         except ModuleNotFoundError: pass
     out = {}
