@@ -1,0 +1,135 @@
+<svg class="pd" id="pd-fw_evol" viewBox="0 0 1120 600" width="1120" height="600" role="img" aria-label="Architecture evolution: v1.1 → v1.10 → v1.11" xmlns="http://www.w3.org/2000/svg"><style>
+svg.pd{
+  --font:"Inter","Pi CJK","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,"Pi CJK",monospace;
+  --bg:#ffffff;--bg-2:#f7f8fa;--surface:#ffffff;--surface-2:#f9fafb;--border:#e7e9ee;--border-2:#d9dde4;
+  --text:#0b0d12;--text-2:#475061;--text-3:#8a93a3;--accent:#6b4cf6;--accent-2:#8b5cf6;--accent-soft:#f1edff;
+  --code-bg:#f3f4f7;--code-text:#3b2a8a;--shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px -12px rgba(16,24,40,.12);
+  --modes:#f59e0b;--coding:#8b5cf6;--ext:#14b8a6;--agent:#3b82f6;--ai:#10b981;--tui:#ec4899;--infra:#a3adbb;--err:#ef4444;
+  --modes-bg:#fff6e5;--coding-bg:#f2edff;--ext-bg:#e5f8f5;--agent-bg:#e8f0ff;--ai-bg:#e6f7ef;--tui-bg:#fdebf4;--infra-bg:#f3f5f8;
+  --modes-fg:#7a3e06;--coding-fg:#3b1a7a;--ext-fg:#0f4c45;--agent-fg:#1e3a8a;--ai-fg:#064e3b;--tui-fg:#831843;--infra-fg:#334155;
+  color-scheme:light;
+--dg-grid:#e3e7ee;--dg-card:#fbfcfe;--dg-card-top:#ffffff;--dg-card-stroke:#dde2ea;--dg-edge:#97a1b2;--dg-edge-2:#c3cad6;
+  --dg-shadow:rgba(15,23,42,.10);--dg-shadow2:rgba(15,23,42,.07);--dg-step-text:#ffffff;--dg-label:#ffffff;--dg-band:#f6f7f9;--dg-fx:rgba(255,255,255,.95);--accent-c:#6b4cf6--font:"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--mono:ui-monospace,"JetBrains Mono",monospace;}
+svg.pd text.en{display:none!important}
+/* Hand-drawn SVG diagram system: one palette (layer tokens from base.css), light + dark via CSS variables */
+
+:root[data-theme=dark]{--dg-grid:#1b1f29;--dg-card:#131720;--dg-card-top:#181d28;--dg-card-stroke:#2a3141;--dg-edge:#5f6a7e;--dg-edge-2:#3a4252;
+  --dg-shadow:rgba(0,0,0,.55);--dg-shadow2:rgba(0,0,0,.35);--dg-step-text:#0b0d12;--dg-label:#0f1218;--dg-band:#10131a;--dg-fx:rgba(255,255,255,.75);--accent-c:#a78bfa}
+.dg{line-height:1}
+.dg svg.pd{display:block;margin:0 auto;height:auto;max-width:100%}
+.pd{font-family:var(--font);user-select:none;-webkit-user-select:none}
+.pd text{fill:var(--text)}
+.pd .mono{font-family:var(--mono);font-feature-settings:normal}
+.pd .c-modes{--c:var(--modes);--cb:var(--modes-bg);--cf:var(--modes-fg)}
+.pd .c-coding{--c:var(--coding);--cb:var(--coding-bg);--cf:var(--coding-fg)}
+.pd .c-ext{--c:var(--ext);--cb:var(--ext-bg);--cf:var(--ext-fg)}
+.pd .c-agent{--c:var(--agent);--cb:var(--agent-bg);--cf:var(--agent-fg)}
+.pd .c-ai{--c:var(--ai);--cb:var(--ai-bg);--cf:var(--ai-fg)}
+.pd .c-tui{--c:var(--tui);--cb:var(--tui-bg);--cf:var(--tui-fg)}
+.pd .c-infra{--c:#8b95a7;--cb:var(--infra-bg);--cf:var(--infra-fg)}
+:root[data-theme=dark] .pd .c-infra{--c:#7d889c}
+.pd .c-err{--c:var(--err);--cb:color-mix(in srgb,var(--err) 10%,var(--surface));--cf:var(--err)}
+.pd .c-accent{--c:var(--accent-c);--cb:var(--accent-soft);--cf:var(--accent)}
+.pd .c-term{--c:var(--text);--cb:var(--text);--cf:var(--bg)}
+/* containers */
+.pd .grp-bg{fill:color-mix(in srgb,var(--c) 5.5%,var(--surface));stroke:color-mix(in srgb,var(--c) 34%,transparent);stroke-width:1}
+.pd .grp.dash .grp-bg{stroke-dasharray:5 4;fill:color-mix(in srgb,var(--c) 3%,var(--surface))}
+.pd .grp .tile{fill:color-mix(in srgb,var(--c) 16%,transparent)}
+.pd .grp-t{fill:var(--cf)}
+.pd .grp-s{fill:var(--text-3)}
+.pd .band{fill:var(--dg-band);stroke:var(--border);stroke-dasharray:3 4}
+.pd .band-s{fill:color-mix(in srgb,var(--c) 6%,transparent);stroke:none}
+/* nodes */
+.pd .card{fill:url(#pd-card);stroke:var(--dg-card-stroke);stroke-width:1}
+.pd .nd.strong .card{stroke:color-mix(in srgb,var(--c) 60%,var(--dg-card-stroke));stroke-width:1.25}
+.pd .nd .topbar{fill:var(--c)}
+.pd .nd .tile{fill:color-mix(in srgb,var(--c) 15%,transparent)}
+.pd .ico{fill:none;stroke:var(--c);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pd .n-t{fill:var(--text)}
+.pd .n-s{fill:var(--text-2)}
+.pd .nd .tag{fill:color-mix(in srgb,var(--c) 14%,transparent)}
+.pd .tag-t{fill:var(--cf)}
+.pd .k-tint .card{fill:color-mix(in srgb,var(--c) 9%,var(--surface));stroke:color-mix(in srgb,var(--c) 45%,transparent)}
+.pd .k-term .card{fill:var(--c);stroke:none}
+.pd .k-term .n-t,.pd .k-term .n-s{fill:var(--bg)}
+.pd .k-term .tile{fill:color-mix(in srgb,var(--bg) 18%,transparent)}
+.pd .k-term .ico{stroke:var(--bg)}
+.pd .k-pill .card{fill:color-mix(in srgb,var(--c) 10%,var(--surface));stroke:color-mix(in srgb,var(--c) 50%,transparent)}
+.pd .k-pill .n-t{fill:var(--cf)}
+.pd .k-dec .card{fill:var(--surface);stroke:color-mix(in srgb,var(--c) 55%,var(--dg-card-stroke));stroke-dasharray:4 3}
+.pd .decg{fill:color-mix(in srgb,var(--c) 22%,transparent);stroke:var(--c);stroke-width:1.3}
+.pd .k-err .card{fill:color-mix(in srgb,var(--err) 7%,var(--surface));stroke:color-mix(in srgb,var(--err) 55%,transparent)}
+.pd .k-err .n-t{fill:color-mix(in srgb,var(--err) 80%,var(--text))}
+.pd .k-ghost .card{fill:transparent;stroke:var(--dg-card-stroke);stroke-dasharray:4 3;filter:none}
+.pd .k-ghost .n-t{fill:var(--text-3)}
+.pd .k-ghost .n-s{fill:var(--text-3)}
+/* chips */
+.pd .chipg rect{fill:color-mix(in srgb,var(--c) 10%,var(--surface));stroke:color-mix(in srgb,var(--c) 32%,transparent)}
+.pd .chipg .chip-t{fill:var(--cf)}
+.pd .chipg .dot{fill:var(--c)}
+.pd .chipg.plain rect{fill:var(--surface);stroke:var(--dg-card-stroke)}
+.pd .chipg.plain .chip-t{fill:var(--text-2)}
+.pd .chipg.solid rect{fill:var(--c);stroke:none}
+.pd .chipg.solid .chip-t{fill:var(--dg-step-text)}
+/* edges */
+.pd .ed .ln{fill:none;stroke:var(--dg-edge);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pd .ed .ah{fill:var(--dg-edge);stroke:var(--dg-edge);stroke-width:.8;stroke-linejoin:round}
+.pd .ed.k-main .ln,.pd .ed[class*=" c-"] .ln{stroke:var(--c)}
+.pd .ed.k-main .ln{stroke-width:2}
+.pd .ed.k-main .ah,.pd .ed[class*=" c-"] .ah{fill:var(--c);stroke:var(--c)}
+.pd .ed.k-event .ln,.pd .ed.k-dev .ln{stroke-dasharray:5 4}
+.pd .ed.k-ref .ln{stroke-dasharray:1.5 4;stroke-width:1.6}
+.pd .ed.k-err .ln{stroke:var(--err);stroke-dasharray:5 4}
+.pd .ed.k-err .ah{fill:var(--err);stroke:var(--err)}
+.pd .ed.k-faint .ln{stroke:var(--dg-edge-2)}
+.pd .ed.k-faint .ah{fill:var(--dg-edge-2);stroke:var(--dg-edge-2)}
+.pd .ed .fx{fill:none;stroke:var(--dg-fx);stroke-width:1.2;stroke-dasharray:2 14;stroke-linecap:round;animation:pd-flow 1.6s linear infinite;opacity:.9}
+@keyframes pd-flow{to{stroke-dashoffset:-32}}
+.pd .el rect{fill:var(--dg-label);stroke:var(--dg-card-stroke)}
+.pd .el .el-t{fill:var(--text-2)}
+.pd .el[class*=" c-"] rect{fill:color-mix(in srgb,var(--c) 8%,var(--dg-label));stroke:color-mix(in srgb,var(--c) 40%,transparent)}
+.pd .el[class*=" c-"] .el-t{fill:var(--cf)}
+.pd .el.err rect{fill:color-mix(in srgb,var(--err) 7%,var(--dg-label));stroke:color-mix(in srgb,var(--err) 45%,transparent)}
+.pd .el.err .el-t{fill:color-mix(in srgb,var(--err) 85%,var(--text))}
+.pd .ed .mk{stroke:var(--dg-edge);stroke-width:1.3;stroke-linejoin:round}
+.pd .ed .mk.diamond{fill:var(--dg-edge)}
+.pd .ed .mk.odiamond,.pd .ed .mk.tri{fill:var(--surface)}
+.pd .ed[class*=" c-"] .mk{stroke:var(--c)}
+.pd .ed[class*=" c-"] .mk.diamond{fill:var(--c)}
+.pd .stp circle{fill:var(--c);stroke:var(--surface);stroke-width:2}
+.pd .stp text{fill:var(--dg-step-text);font-family:var(--font)}
+.pd .faint{fill:var(--text-3)}
+.pd .muted{fill:var(--text-2)}
+.pd .strongt{fill:var(--text)}
+.pd .cf{fill:var(--cf)}
+.pd .lg-t{fill:var(--text-2)}
+.pd .lg-sw{fill:color-mix(in srgb,var(--c) 18%,var(--surface));stroke:var(--c)}
+.pd .rule{stroke:var(--border);stroke-width:1}
+.pd .rule-d{stroke:var(--border-2);stroke-width:1;stroke-dasharray:3 4}
+.pd .life{stroke:var(--dg-edge-2);stroke-width:1.2;stroke-dasharray:3 4}
+.pd .act{fill:color-mix(in srgb,var(--c) 22%,var(--surface));stroke:color-mix(in srgb,var(--c) 70%,transparent);stroke-width:1}
+.pd .fillc{fill:var(--c)}
+.pd .fillcb{fill:color-mix(in srgb,var(--c) 14%,var(--surface));stroke:color-mix(in srgb,var(--c) 45%,transparent)}
+.pd .codebg{fill:var(--code-bg);stroke:var(--border)}
+.pd .hl-row{fill:color-mix(in srgb,var(--accent-c) 9%,transparent)}
+/* hover focus */
+.pd .nd,.pd .ed,.pd .el,.pd .chipg{transition:opacity .18s ease}
+.pd .nd{cursor:default}
+.pd.focus .nd:not(.on),.pd.focus .ed:not(.on){opacity:.18}
+.pd.focus .nd.on .card{stroke:var(--c);stroke-width:1.6}
+.pd.focus .ed.on .ln{stroke-width:2.2}
+@media (prefers-reduced-motion:reduce){.pd .ed .fx{display:none}}
+
+.pd .uml-h{fill:var(--cb)}
+.pd .k-uml .card{fill:var(--dg-card)}
+</style><defs>
+<pattern id="pd-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" style="fill:var(--dg-grid)"/></pattern>
+<linearGradient id="pd-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--dg-card-top)"/><stop offset="1" style="stop-color:var(--dg-card)"/></linearGradient>
+<filter id="pd-sh" x="-8%" y="-12%" width="116%" height="150%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="0.6" result="b1"/><feOffset in="b1" dy="0.6" result="o1"/>
+<feFlood style="flood-color:var(--dg-shadow)" result="c1"/><feComposite in="c1" in2="o1" operator="in" result="s1"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b2"/><feOffset in="b2" dy="4" result="o2"/>
+<feFlood style="flood-color:var(--dg-shadow2)" result="c2"/><feComposite in="c2" in2="o2" operator="in" result="s2"/>
+<feMerge><feMergeNode in="s2"/><feMergeNode in="s1"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs><rect x="0" y="0" width="1120" height="600" fill="var(--bg)"/><title>Architecture evolution: v1.1 → v1.10 → v1.11</title><rect class="pd-grid" x="0" y="0" width="1120" height="600" fill="url(#pd-dots)"/><g class="grp c-tui" data-id="v11"><rect class="grp-bg" x="16" y="16" width="352" height="500" rx="16"/><rect class="tile" x="30" y="28" width="22" height="22" rx="6"/><g class="ico" transform="translate(33.0,31.0) scale(0.6667)"><rect x="3.5" y="4" width="17" height="4.5" rx="1.5"/><rect x="3.5" y="10" width="17" height="4.5" rx="1.5"/><rect x="3.5" y="16" width="11" height="4.5" rx="1.5"/></g><text class="grp-t" x="60.0" y="43.5" font-size="12.5" font-weight="650">v1.1.0</text><text class="zh grp-s" x="103.1" y="43.5" font-size="11.5" font-weight="450">远程会话三件套还在</text><text class="en grp-s" x="103.1" y="43.5" font-size="11.5" font-weight="450">the remote-session trio is still here</text></g><g class="grp c-coding" data-id="v110"><rect class="grp-bg" x="384" y="16" width="352" height="500" rx="16"/><rect class="tile" x="398" y="28" width="22" height="22" rx="6"/><g class="ico" transform="translate(401.0,31.0) scale(0.6667)"><path d="M12 3.5l8.5 4.5-8.5 4.5L3.5 8z"/><path d="M3.5 12.5l8.5 4.5 8.5-4.5"/><path d="M3.5 16.5l8.5 4.5 8.5-4.5"/></g><text class="grp-t" x="428.0" y="43.5" font-size="12.5" font-weight="650">v1.10.0</text><text class="zh grp-s" x="479.1" y="43.5" font-size="11.5" font-weight="450">两条运行时拆开</text><text class="en grp-s" x="479.1" y="43.5" font-size="11.5" font-weight="450">the two runtimes split</text></g><g class="grp c-modes" data-id="v111"><rect class="grp-bg" x="752" y="16" width="352" height="500" rx="16"/><rect class="tile" x="766" y="28" width="22" height="22" rx="6"/><g class="ico" transform="translate(769.0,31.0) scale(0.6667)"><path d="M7.2 18.5a4.6 4.6 0 0 1-.6-9.2A6 6 0 0 1 18 9.2a4.7 4.7 0 0 1-.3 9.3z"/></g><text class="grp-t" x="796.0" y="43.5" font-size="12.5" font-weight="650">v1.11.0</text><text class="zh grp-s" x="844.4" y="43.5" font-size="11.5" font-weight="450">Roam 公开 Alpha</text><text class="en grp-s" x="844.4" y="43.5" font-size="11.5" font-weight="450">Roam Public Alpha</text></g><g class="nd c-infra k-card" data-id="cps"><rect class="card" x="36" y="68" width="312" height="80" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="46" y="95.0" width="26" height="26" rx="7"/><g class="ico" transform="translate(51.0,100.0) scale(0.6667)"><path d="M3 7.5c2.2 0 2.2-2.5 4.5-2.5S9.8 7.5 12 7.5s2.2-2.5 4.5-2.5S18.8 7.5 21 7.5"/><path d="M3 13c2.2 0 2.2-2.5 4.5-2.5S9.8 13 12 13s2.2-2.5 4.5-2.5S18.8 13 21 13"/><path d="M3 18.5c2.2 0 2.2-2.5 4.5-2.5s2.3 2.5 4.5 2.5 2.2-2.5 4.5-2.5 2.3 2.5 4.5 2.5"/></g><text class="n-t mono" x="81.0" y="104.3" font-size="13" font-weight="620">client · protocol · server</text><text class="zh n-s" x="81.0" y="121.5" font-size="11" font-weight="450">远程会话走这三件套</text><text class="en n-s" x="81.0" y="121.5" font-size="11" font-weight="450">remote sessions used this trio</text></g><g class="nd c-modes k-card" data-id="oldp4"><rect class="card" x="36" y="168" width="312" height="80" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="46" y="195.0" width="26" height="26" rx="7"/><g class="ico" transform="translate(51.0,200.0) scale(0.6667)"><path d="M7.2 18.5a4.6 4.6 0 0 1-.6-9.2A6 6 0 0 1 18 9.2a4.7 4.7 0 0 1-.3 9.3z"/></g><text class="n-t" x="81.0" y="204.3" font-size="13" font-weight="620">apps/p4 早期</text><text class="zh n-s" x="81.0" y="221.5" font-size="11" font-weight="450">平台线尚未成为主叙事</text><text class="en n-s" x="81.0" y="221.5" font-size="11" font-weight="450">the platform line was not yet the main story</text></g><g class="nd c-coding k-card" data-id="cli1"><rect class="card" x="36" y="268" width="312" height="80" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="46" y="295.0" width="26" height="26" rx="7"/><g class="ico" transform="translate(51.0,300.0) scale(0.6667)"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15h4.5"/></g><text class="n-t mono" x="81.0" y="304.3" font-size="13" font-weight="620">coding-agent</text><text class="zh n-s" x="81.0" y="321.5" font-size="11" font-weight="450">仍是本地 CLI</text><text class="en n-s" x="81.0" y="321.5" font-size="11" font-weight="450">still the local CLI</text></g><g class="nd c-err k-card" data-id="gone"><rect class="card" x="404" y="68" width="312" height="80" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="414" y="95.0" width="26" height="26" rx="7"/><g class="ico" transform="translate(419.0,100.0) scale(0.6667)"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></g><text class="zh n-t" x="449.0" y="104.3" font-size="13" font-weight="620">删除三件套</text><text class="en n-t" x="449.0" y="104.3" font-size="13" font-weight="620">Trio removed</text><text class="zh n-s" x="449.0" y="121.5" font-size="11" font-weight="450">client / protocol / server 离开 packages/</text><text class="en n-s" x="449.0" y="121.5" font-size="11" font-weight="450">client / protocol / server leave packages/</text></g><g class="nd c-agent k-card" data-id="newd"><rect class="card" x="404" y="168" width="312" height="80" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="414" y="195.0" width="26" height="26" rx="7"/><g class="ico" transform="translate(419.0,200.0) scale(0.6667)"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v13c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-13"/><path d="M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/></g><text class="n-t mono" x="449.0" y="204.3" font-size="13" font-weight="620">durable + chord</text><text class="zh n-s" x="449.0" y="221.5" font-size="11" font-weight="450">成为平台线运行时</text><text class="en n-s" x="449.0" y="221.5" font-size="11" font-weight="450">become the platform-line runtime</text></g><g class="nd c-infra k-card" data-id="sch"><rect class="card" x="404" y="268" width="312" height="80" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="414" y="295.0" width="26" height="26" rx="7"/><g class="ico" transform="translate(419.0,300.0) scale(0.6667)"><path d="M8.5 3.5c-2 0-3 1-3 3v2.3c0 1.4-.8 2.4-2 3.2 1.2.8 2 1.8 2 3.2v2.3c0 2 1 3 3 3M15.5 3.5c2 0 3 1 3 3v2.3c0 1.4.8 2.4 2 3.2-1.2.8-2 1.8-2 3.2v2.3c0 2-1 3-3 3"/></g><text class="n-t mono" x="449.0" y="304.3" font-size="13" font-weight="620">schema</text><text class="zh n-s" x="449.0" y="321.5" font-size="11" font-weight="450">新的共享底座</text><text class="en n-s" x="449.0" y="321.5" font-size="11" font-weight="450">new shared base</text></g><g class="nd c-coding k-card" data-id="cli2"><rect class="card" x="404" y="368" width="312" height="80" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="414" y="395.0" width="26" height="26" rx="7"/><g class="ico" transform="translate(419.0,400.0) scale(0.6667)"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15h4.5"/></g><text class="n-t" x="449.0" y="404.3" font-size="13" font-weight="620">CLI 不再依赖 chord</text><text class="zh n-s" x="449.0" y="421.5" font-size="11" font-weight="450">coding-agent 回到单进程 JSONL</text><text class="en n-s" x="449.0" y="421.5" font-size="11" font-weight="450">coding-agent is a single-process JSONL loop</text></g><g class="nd c-modes k-card" data-id="roam"><rect class="card" x="772" y="68" width="312" height="80" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="782" y="95.0" width="26" height="26" rx="7"/><g class="ico" transform="translate(787.0,100.0) scale(0.6667)"><path d="M7.2 18.5a4.6 4.6 0 0 1-.6-9.2A6 6 0 0 1 18 9.2a4.7 4.7 0 0 1-.3 9.3z"/></g><text class="n-t mono" x="817.0" y="104.3" font-size="13" font-weight="620">apps/p4 → apps/roam</text><text class="zh n-s" x="817.0" y="121.5" font-size="11" font-weight="450">产品名 Pi Roam</text><text class="en n-s" x="817.0" y="121.5" font-size="11" font-weight="450">product name Pi Roam</text></g><g class="nd c-ext k-card" data-id="park"><rect class="card" x="772" y="168" width="312" height="80" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="782" y="195.0" width="26" height="26" rx="7"/><g class="ico" transform="translate(787.0,200.0) scale(0.6667)"><circle cx="12" cy="12" r="8.8"/><path d="M12 7v5.2l3.3 2"/></g><text class="n-t mono" x="817.0" y="204.3" font-size="13" font-weight="620">checkPark()</text><text class="zh n-s" x="817.0" y="221.5" font-size="11" font-weight="450">Code Mode 可停 VM 再 replay</text><text class="en n-s" x="817.0" y="221.5" font-size="11" font-weight="450">Code Mode can stop the VM and replay</text></g><g class="nd c-err k-card" data-id="alpha"><rect class="card" x="772" y="268" width="312" height="80" rx="10" filter="url(#pd-sh)"/><rect class="tile" x="782" y="295.0" width="26" height="26" rx="7"/><g class="ico" transform="translate(787.0,300.0) scale(0.6667)"><path d="M12 2.8l7.5 2.9v5.6c0 4.6-3.2 8.2-7.5 9.9-4.3-1.7-7.5-5.3-7.5-9.9V5.7z"/><path d="M8.8 12l2.3 2.3 4.2-4.6"/></g><text class="n-t" x="817.0" y="304.3" font-size="13" font-weight="620">Public Alpha</text><text class="zh n-s" x="817.0" y="321.5" font-size="11" font-weight="450">无沙箱；Windows 仍实验</text><text class="en n-s" x="817.0" y="321.5" font-size="11" font-weight="450">no sandbox; Windows still experimental</text></g><g class="lg"><rect class="lg-sw c-tui" x="24.0" y="542" width="14" height="12" rx="3.5"/><text class="lg-t" x="44.0" y="552.0" font-size="11" font-weight="500">v1.1</text><rect class="lg-sw c-coding" x="83.8" y="542" width="14" height="12" rx="3.5"/><text class="lg-t" x="103.8" y="552.0" font-size="11" font-weight="500">v1.10</text><rect class="lg-sw c-modes" x="150.8" y="542" width="14" height="12" rx="3.5"/><text class="lg-t" x="170.8" y="552.0" font-size="11" font-weight="500">v1.11</text></g></svg>

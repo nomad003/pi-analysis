@@ -15,21 +15,26 @@ for f in blog/images/*.svg; do rsvg-convert -w 1600 "$f" -o "${f%.svg}.png"; don
 
 | | 长文 | 图 | 阅读 |
 | --- | --- | --- | --- |
-| 00 | [Pi 三大框架](00-architecture.md) | 4 | 约 2 分钟 |
-| 01 | [全景总览](01-overview.md) | 4 | 约 3 分钟 |
-| 02 | [agent-core](02-agent-core.md) | 10 | 约 6 分钟 |
-| 03 | [pi-ai](03-pi-ai.md) | 9 | 约 5 分钟 |
-| 04 | [coding-agent](04-coding-agent.md) | 13 | 约 8 分钟 |
-| 05 | [tui](05-tui.md) | 9 | 约 6 分钟 |
-| 06 | [mcp](06-mcp.md) | 8 | 约 6 分钟 |
-| 07 | [codemode](07-codemode.md) | 8 | 约 6 分钟 |
+| 00 | [Pi 三大框架](00-architecture.md) | 5 | 约 3 分钟 |
+| 01 | [会话与状态](01-session.md) | 1 | 约 1 分钟 |
+| 02 | [工具与执行](02-tools.md) | 1 | 约 1 分钟 |
+| 03 | [扩展与进程](03-extensions.md) | 1 | 约 1 分钟 |
+| 04 | [协作与权限](04-collab.md) | 1 | 约 1 分钟 |
+| 05 | [架构演进线](05-evolution.md) | 1 | 约 1 分钟 |
+| 06 | [源码篇总览](06-overview.md) | 4 | 约 3 分钟 |
+| 07 | [pi-ai](07-pi-ai.md) | 9 | 约 5 分钟 |
 | 08 | [schema](08-schema.md) | 8 | 约 3 分钟 |
-| 09 | [telemetry](09-telemetry.md) | 8 | 约 6 分钟 |
-| 10 | [chord](10-chord.md) | 8 | 约 4 分钟 |
-| 11 | [durable](11-durable.md) | 8 | 约 7 分钟 |
-| 12 | [env](12-env.md) | 8 | 约 6 分钟 |
-| 13 | [p4](13-p4.md) | 8 | 约 4 分钟 |
-| 14 | [evals](14-evals.md) | 8 | 约 7 分钟 |
-| 15 | [路线图与变更日志](15-roadmap.md) | 0 | 约 4 分钟 |
+| 09 | [codemode](09-codemode.md) | 8 | 约 6 分钟 |
+| 10 | [mcp](10-mcp.md) | 8 | 约 6 分钟 |
+| 11 | [telemetry](11-telemetry.md) | 8 | 约 6 分钟 |
+| 12 | [agent-core](12-agent-core.md) | 10 | 约 6 分钟 |
+| 13 | [tui](13-tui.md) | 9 | 约 6 分钟 |
+| 14 | [coding-agent](14-coding-agent.md) | 13 | 约 8 分钟 |
+| 15 | [durable](15-durable.md) | 8 | 约 7 分钟 |
+| 16 | [chord](16-chord.md) | 8 | 约 4 分钟 |
+| 17 | [p4](17-p4.md) | 8 | 约 4 分钟 |
+| 18 | [env](18-env.md) | 8 | 约 6 分钟 |
+| 19 | [evals](19-evals.md) | 8 | 约 7 分钟 |
+| 20 | [路线图与变更日志](20-roadmap.md) | 0 | 约 4 分钟 |
 
 English titles follow each article under the `English` heading.

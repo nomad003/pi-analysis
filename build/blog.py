@@ -607,24 +607,39 @@ def extract_toc_foot(toc):
 
 
 def specs_of(B):
-    specs = [dict(slug='architecture', src='architecture/index.html', kind='architecture',
+    specs = [dict(slug='architecture', src='arch/index.html', kind='architecture',
                   title=('Pi 三大框架', 'Pi three frameworks'), nav=('三大框架', 'Three frameworks'),
-                  group=('架构', 'Architecture')),
-             dict(slug='overview', src='index.html', kind='overview',
-                  title=('全景总览', 'The big picture'), nav=('全景总览', 'Overview'),
-                  group=('全景', 'Overview'))]
+                  group=('架构篇', 'Architecture')),
+             dict(slug='session', src='arch/session/index.html', kind='architecture',
+                  title=('会话与状态', 'Session & State'), nav=('会话与状态', 'Session & State'),
+                  group=('架构篇', 'Architecture')),
+             dict(slug='tools', src='arch/tools/index.html', kind='architecture',
+                  title=('工具与执行', 'Tools & Execution'), nav=('工具与执行', 'Tools & Execution'),
+                  group=('架构篇', 'Architecture')),
+             dict(slug='extensions', src='arch/extensions/index.html', kind='architecture',
+                  title=('扩展与进程', 'Extensions & Processes'), nav=('扩展与进程', 'Extensions & Processes'),
+                  group=('架构篇', 'Architecture')),
+             dict(slug='collab', src='arch/collab/index.html', kind='architecture',
+                  title=('协作与权限', 'Collaboration & Roles'), nav=('协作与权限', 'Collaboration & Roles'),
+                  group=('架构篇', 'Architecture')),
+             dict(slug='evolution', src='arch/evolution/index.html', kind='architecture',
+                  title=('架构演进线', 'Architecture Evolution'), nav=('架构演进线', 'Evolution'),
+                  group=('架构篇', 'Architecture')),
+             dict(slug='overview', src=f'{B.CODE}/index.html', kind='overview',
+                  title=('源码篇总览', 'Source overview'), nav=('源码篇总览', 'Source overview'),
+                  group=('源码篇', 'Source'))]
     seen = []
-    for gid, gname in B.pkgmeta.GROUP_NAME.items():
-        for p in B.PK:
-            if p['group'] != gid:
-                continue
+    by_slug = {p['slug']: p for p in B.PK}
+    for _lid, gname, _blurb, slugs in B.pkgmeta.ARCH_LINES:
+        for slug in slugs:
+            p = by_slug[slug]
             folder = 'apps' if p.get('root') == 'apps' else 'packages'
-            specs.append(dict(slug=p['slug'], src=f'{folder}/{p["slug"]}/index.html', kind='pkg', pkg=p,
+            specs.append(dict(slug=p['slug'], src=f'{B.CODE}/{folder}/{p["slug"]}/index.html', kind='pkg', pkg=p,
                               title=(p['slug'], p['slug']), nav=(p['slug'], p['slug']), group=gname))
             seen.append(p['slug'])
     if set(seen) != {p['slug'] for p in B.PK} or len(seen) != len(B.PK):
         raise SystemExit(f'blog: package order drifted {seen}')
-    specs.append(dict(slug='roadmap', src='roadmap/index.html', kind='roadmap',
+    specs.append(dict(slug='roadmap', src=f'{B.CODE}/roadmap/index.html', kind='roadmap',
                       title=('路线图与变更日志', 'Roadmap & changelog'), nav=('路线图', 'Roadmap'),
                       group=('路线图', 'Roadmap')))
     for i, s in enumerate(specs):
