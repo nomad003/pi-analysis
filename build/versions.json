@@ -1,0 +1,27 @@
+{
+  "latest": "v1.10.0",
+  "architecture": {
+    "id": "architecture",
+    "path": "architecture/index.html",
+    "label": ["架构", "Architecture"]
+  },
+  "versions": [
+    {
+      "id": "v1.10.0",
+      "path": "",
+      "status": "latest",
+      "pi": "v1.10.0",
+      "label": ["v1.10.0 · 最新快照", "v1.10.0 · latest snapshot"],
+      "note": ["当前站点：Pi v1.10.0 源码快照", "Current site: the Pi v1.10.0 source snapshot"]
+    },
+    {
+      "id": "v1.1.0",
+      "path": "v/v1.1.0/",
+      "status": "archived",
+      "pi": "v1.1.0",
+      "commit": "4f562d0",
+      "label": ["v1.1.0 · 冻结快照", "v1.1.0 · frozen snapshot"],
+      "note": ["从本仓库标签 v1.1.0 归档的冻结站点", "Frozen site archived from this repo's v1.1.0 tag"]
+    }
+  ]
+}

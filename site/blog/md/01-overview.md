@@ -1,11 +1,11 @@
 # 全景总览
 
-基于 Pi v1.10.0 源码逐行核对的架构导读。总览页给出全局；12 个包和 apps/p4 各有深挖子页面。CLI 是 coding-agent 、 agent-core 、 pi-ai 、 tui 。 schema 是新的共享底层。 chord 、 durable 、 env 支撑 apps/p4 （以及仍标为原型的 apps/p2 ）。v1.1.0 的 protocol 、 client 、 server 已从仓库删除。共 117 张手绘架构图，每个结论都链接到 v1.10.0 标签中的具体代码行。
+基于 Pi v1.10.0 源码逐行核对的架构导读。总览页给出全局；12 个包和 apps/p4 各有深挖子页面。CLI 是 coding-agent 、 agent-core 、 pi-ai 、 tui 。 schema 是新的共享底层。 chord 、 durable 、 env 支撑 apps/p4 （以及仍标为原型的 apps/p2 ）。v1.1.0 的 protocol 、 client 、 server 已从仓库删除。共 121 张手绘架构图，每个结论都链接到 v1.10.0 标签中的具体代码行。
 
 | | |
 | --- | --- |
 | 图 | 4 |
-| 阅读 | 约 3 分钟 / 7 min |
+| 阅读 | 约 3 分钟 / 8 min |
 | 交互版 | [打开](https://pi-analysis-apv.pages.dev/index.html) |
 | 长文版 | [打开](https://pi-analysis-apv.pages.dev/blog/overview/) |
 | 版本 | Pi v1.10.0 (`23b38e6`) |
@@ -19,9 +19,29 @@
 | 个内置工具 | 8 |
 | 种扩展事件 | 41 |
 | 种 RPC 命令 | 33 |
-| 张手绘架构图 | 117 |
+| 张手绘架构图 | 121 |
 
-*01 Packages*
+*01 Architecture*
+
+## Pi 三大框架
+
+> **一句话结论** 先分清三条线：Pi CLI 是单进程终端代理；Pi Durable 是可嵌入的可恢复运行时；Pi Roam 是建在 Durable 与 Chord 上的多人平台。CLI 与 Roam 不共享对方的运行时。
+
+### [Pi CLI](https://pi-analysis-apv.pages.dev/blog/architecture/#cli)
+
+`packages/coding-agent`：pi-agent-core + pi-tui，本地 JSONL 会话。
+
+### [Pi Durable](https://pi-analysis-apv.pages.dev/blog/architecture/#durable)
+
+`packages/durable`：原子提交、可插拔存储、park / replay。
+
+### [Pi Roam](https://pi-analysis-apv.pages.dev/blog/architecture/#roam)
+
+`apps/roam`（v1.10.0 快照里仍叫 `apps/p4`）：Chord + Durable，每人一个 Pi。
+
+[打开版本无关的架构页 →](https://pi-analysis-apv.pages.dev/blog/architecture/)
+
+*02 Packages*
 
 ## 12 个包与应用
 
@@ -135,7 +155,7 @@ Run modes pi-coding-agent Extensions pi-agent-core pi-ai pi-tui Infra
 - 实线箭头 = 调用 / 依赖；虚线 = 事件、异步返回或 devDependency；流动的虚线标出主路径；圆形数字 = 执行顺序。
 - 每张图都带图例。鼠标悬停某个组件会高亮它的连线；点击图可放大、滚轮缩放、拖动平移。
 
-*02 pi-coding-agent*
+*03 pi-coding-agent*
 
 ## 包依赖图
 
@@ -167,7 +187,7 @@ Run modes pi-coding-agent Extensions pi-agent-core pi-ai pi-tui Infra
 | [packages/schema/package.json L20](https://github.com/earendil-works/pi/blob/v1.10.0/packages/schema/package.json#L20) | `sideEffects` | schema 没有运行时依赖 |
 | [apps/p4/package.json L84](https://github.com/earendil-works/pi/blob/v1.10.0/apps/p4/package.json#L84) | `dependencies` | p4 依赖 chord 与 durable |
 
-*03 pi-coding-agent*
+*04 pi-coding-agent*
 
 ## 分层架构
 
@@ -200,7 +220,7 @@ Run modes pi-coding-agent Extensions pi-agent-core pi-ai pi-tui Infra
 | [packages/agent/src/agent.ts L194](https://github.com/earendil-works/pi/blob/v1.10.0/packages/agent/src/agent.ts#L194) | `Agent` | 状态、队列与钩子 |
 | [packages/ai/src/models.ts L266](https://github.com/earendil-works/pi/blob/v1.10.0/packages/ai/src/models.ts#L266) | `Models` | provider / model 注册表 |
 
-*04 pi-coding-agent*
+*05 pi-coding-agent*
 
 ## 一次提示的完整时序
 
@@ -231,7 +251,7 @@ Interactive 模式下的一次提示（含一次 bash 工具调用）
 | [packages/coding-agent/src/core/sdk.ts L431](https://github.com/earendil-works/pi/blob/v1.10.0/packages/coding-agent/src/core/sdk.ts#L431) | `emitContext` | transformContext → 扩展 |
 | [packages/ai/src/types.ts L860](https://github.com/earendil-works/pi/blob/v1.10.0/packages/ai/src/types.ts#L860) | `AssistantMessageEvent` | 12 种流事件 |
 
-*05 pi-coding-agent*
+*06 pi-coding-agent*
 
 ## 核心类型
 
@@ -262,7 +282,7 @@ Interactive 模式下的一次提示（含一次 bash 工具调用）
 | [packages/coding-agent/src/core/extensions/runner.ts L365](https://github.com/earendil-works/pi/blob/v1.10.0/packages/coding-agent/src/core/extensions/runner.ts#L365) | `ExtensionRunner` | 事件分发 |
 | [packages/coding-agent/src/core/model-runtime.ts L175](https://github.com/earendil-works/pi/blob/v1.10.0/packages/coding-agent/src/core/model-runtime.ts#L175) | `ModelRuntime` | implements Models |
 
-*06 Repository*
+*07 Repository*
 
 ## 仓库统计
 
@@ -297,9 +317,9 @@ Interactive 模式下的一次提示（含一次 bash 工具调用）
 
 # English
 
-An architecture walkthrough checked line by line against the Pi v1.10.0 source. This overview gives the big picture. All 12 packages and apps/p4 have a deep-dive page. The CLI is coding-agent , agent-core , pi-ai and tui . schema is the new shared base. chord , durable and env support apps/p4 (and apps/p2 , still marked as a prototype). protocol , client and server from v1.1.0 are gone from the tree. 117 hand-laid diagrams, and every claim links to the exact lines at tag v1.10.0 .
+An architecture walkthrough checked line by line against the Pi v1.10.0 source. This overview gives the big picture. All 12 packages and apps/p4 have a deep-dive page. The CLI is coding-agent , agent-core , pi-ai and tui . schema is the new shared base. chord , durable and env support apps/p4 (and apps/p2 , still marked as a prototype). protocol , client and server from v1.1.0 are gone from the tree. 121 hand-laid diagrams, and every claim links to the exact lines at tag v1.10.0 .
 
-*4 diagrams · 7 min · [Interactive](https://pi-analysis-apv.pages.dev/index.html) · [Blog](https://pi-analysis-apv.pages.dev/blog/overview/)*
+*4 diagrams · 8 min · [Interactive](https://pi-analysis-apv.pages.dev/index.html) · [Blog](https://pi-analysis-apv.pages.dev/blog/overview/)*
 
 | | |
 | --- | --- |
@@ -310,9 +330,29 @@ An architecture walkthrough checked line by line against the Pi v1.10.0 source. 
 | built-in tools | 8 |
 | extension events | 41 |
 | RPC command types | 33 |
-| hand-laid diagrams | 117 |
+| hand-laid diagrams | 121 |
 
-*01 Packages*
+*01 Architecture*
+
+## Pi three frameworks
+
+> **Takeaway** Start with three lines: Pi CLI is a single-process terminal agent; Pi Durable is an embeddable resumable runtime; Pi Roam is the multiplayer platform built on Durable and Chord. The CLI and Roam do not share each other's runtime.
+
+### [Pi CLI](https://pi-analysis-apv.pages.dev/blog/architecture/#cli)
+
+`packages/coding-agent`: pi-agent-core + pi-tui, local JSONL sessions.
+
+### [Pi Durable](https://pi-analysis-apv.pages.dev/blog/architecture/#durable)
+
+`packages/durable`: atomic commits, pluggable storage, park / replay.
+
+### [Pi Roam](https://pi-analysis-apv.pages.dev/blog/architecture/#roam)
+
+`apps/roam` (still `apps/p4` in the v1.10.0 snapshot): Chord + Durable, one Pi per person.
+
+[Open the version-independent architecture page →](https://pi-analysis-apv.pages.dev/blog/architecture/)
+
+*02 Packages*
 
 ## 12 packages and the apps
 
@@ -426,7 +466,7 @@ Run modes pi-coding-agent Extensions pi-agent-core pi-ai pi-tui Infra
 - Solid arrow = call / dependency; dashed = event, async return or devDependency; animated dashes mark the main path; numbered circles = execution order.
 - Every diagram carries its own legend. Hover a component to highlight its connections; click to enlarge, wheel to zoom, drag to pan.
 
-*02 pi-coding-agent*
+*03 pi-coding-agent*
 
 ## Package dependency graph
 
@@ -458,7 +498,7 @@ Internal deps: solid = dependencies, dashed = devDependencies
 | [packages/schema/package.json L20](https://github.com/earendil-works/pi/blob/v1.10.0/packages/schema/package.json#L20) | `sideEffects` | schema has no runtime dependencies |
 | [apps/p4/package.json L84](https://github.com/earendil-works/pi/blob/v1.10.0/apps/p4/package.json#L84) | `dependencies` | p4 depends on chord and durable |
 
-*03 pi-coding-agent*
+*04 pi-coding-agent*
 
 ## Layered architecture
 
@@ -491,7 +531,7 @@ The four-layer runtime stack, top to bottom
 | [packages/agent/src/agent.ts L194](https://github.com/earendil-works/pi/blob/v1.10.0/packages/agent/src/agent.ts#L194) | `Agent` | state, queues and hooks |
 | [packages/ai/src/models.ts L266](https://github.com/earendil-works/pi/blob/v1.10.0/packages/ai/src/models.ts#L266) | `Models` | provider / model registry |
 
-*04 pi-coding-agent*
+*05 pi-coding-agent*
 
 ## One prompt, end to end
 
@@ -522,7 +562,7 @@ One prompt in interactive mode, with one bash tool call
 | [packages/coding-agent/src/core/sdk.ts L431](https://github.com/earendil-works/pi/blob/v1.10.0/packages/coding-agent/src/core/sdk.ts#L431) | `emitContext` | transformContext → extensions |
 | [packages/ai/src/types.ts L860](https://github.com/earendil-works/pi/blob/v1.10.0/packages/ai/src/types.ts#L860) | `AssistantMessageEvent` | the 12 stream event types |
 
-*05 pi-coding-agent*
+*06 pi-coding-agent*
 
 ## Key types
 
@@ -553,7 +593,7 @@ Main classes and interfaces and how they compose
 | [packages/coding-agent/src/core/extensions/runner.ts L365](https://github.com/earendil-works/pi/blob/v1.10.0/packages/coding-agent/src/core/extensions/runner.ts#L365) | `ExtensionRunner` | event dispatch |
 | [packages/coding-agent/src/core/model-runtime.ts L175](https://github.com/earendil-works/pi/blob/v1.10.0/packages/coding-agent/src/core/model-runtime.ts#L175) | `ModelRuntime` | implements Models |
 
-*06 Repository*
+*07 Repository*
 
 ## Repository stats
 

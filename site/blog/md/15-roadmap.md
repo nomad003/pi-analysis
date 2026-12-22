@@ -14,7 +14,7 @@
 
 ## 站点规划
 
-> **一句话结论** 信息架构 = 一个总览页 + 每个包一个子页面，全部使用同一个包模板。计划已完成：全部 13 个包都已深挖（9 项模板齐全、各有 10 页演示），全站 117 张图。
+> **一句话结论** 信息架构 = 一个总览页 + 每个包一个子页面，全部使用同一个包模板。计划已完成：全部 13 个包都已深挖（9 项模板齐全、各有 10 页演示），全站 121 张图。
 
 | 包 | npm | 状态 | 定位 |
 | --- | --- | --- | --- |
@@ -52,7 +52,7 @@
 
 ## 下一步
 
-1. **计划已完成** — 8 批之后，全部 13 个包都已按同一模板完成深挖：117 张手绘图（第一版 12 张 + 新增 105 张），13 套包演示文稿。没有剩余的批次；之后的工作是随新版本更新。
+1. **计划已完成** — 8 批之后，全部 13 个包都已按同一模板完成深挖：121 张手绘图（第一版 12 张 + 新增 109 张），13 套包演示文稿。没有剩余的批次；之后的工作是随新版本更新。
 
 *04 Changelog*
 
@@ -70,7 +70,7 @@
 - telemetry 深挖：新增 8 张图（契约与两个参考上下文、span 模型、一次 startSpan()、适配器契约与 9 个一致性用例、InMemoryTelemetryContext、可序列化 schema、类型化启动器、在 pi 中的使用）。
 - evals 深挖：新增 8 张图（三个目录、7 个评测、一次 eval:docs、任务计划、Dockerfile 的 5 个阶段、三层沙箱、一次 harness 运行、报告与一个按 report.ts 规则算出的 report.txt）。
 - 两个包各有 10 页的演示文稿；evals 是私有包、没有 exports，公共 API 一节改为 npm 脚本、参数与 src/ 各模块的逐行导出表。
-- 路线图计划完成：全部 13 个包已深挖，全站合计 117 张图。
+- 路线图计划完成：全部 13 个包已深挖，全站合计 121 张图。
 
 ### 上次更新：protocol、client 与 server 完成（第 7 批）
 
@@ -272,7 +272,7 @@ How the site is organised, where each package stands, and what changed relative 
 
 ## Site plan
 
-> **Takeaway** Information architecture = one overview page + one page per package, all following the same package template. The plan is complete: all 13 packages are fully covered (all nine template parts, a 10-slide deck each), 117 diagrams site-wide.
+> **Takeaway** Information architecture = one overview page + one page per package, all following the same package template. The plan is complete: all 13 packages are fully covered (all nine template parts, a 10-slide deck each), 121 diagrams site-wide.
 
 | Package | npm | Status | Role |
 | --- | --- | --- | --- |
@@ -310,7 +310,7 @@ Every package page is organised by these nine parts; finished pages cover all of
 
 ## Next steps
 
-1. **Plan complete** — After eight batches all 13 packages are covered with the same template: 117 hand-laid diagrams (12 from the first edition + 105 new), and 13 package decks. No batches remain; future work is keeping up with new releases.
+1. **Plan complete** — After eight batches all 13 packages are covered with the same template: 121 hand-laid diagrams (12 from the first edition + 109 new), and 13 package decks. No batches remain; future work is keeping up with new releases.
 
 *04 Changelog*
 
@@ -328,7 +328,7 @@ Every package page is organised by these nine parts; finished pages cover all of
 - telemetry deep dive: 8 new diagrams (the contract and two reference contexts, the span model, one startSpan(), the adapter contract and its 9 conformance cases, InMemoryTelemetryContext, serializable schemas, typed starters, how pi uses it).
 - evals deep dive: 8 new diagrams (three directories, the seven evals, one eval:docs run, the task plan, the five Dockerfile stages, the three-layer sandbox, one harness run, the report with a report.txt computed by the report.ts rules).
 - A 10-slide deck for each package; evals is private with no exports, so its public-API section lists the npm scripts, flags and line-linked exports of each src/ module.
-- The roadmap plan is complete: all 13 packages covered, 117 diagrams site-wide.
+- The roadmap plan is complete: all 13 packages covered, 121 diagrams site-wide.
 
 ### Previous update: protocol, client and server done (batch 7)
 
