@@ -7,8 +7,22 @@ fact and link is computed from the source at the release tag `v1.10.0` (`23b38e6
 - Output: `PI_OUT` (default `/workspace/pi-site/`). The copy committed in this repo is `../site/`. Open `index.html`; it works offline over `file://`.
 - Live URL: https://pi-analysis-apv.pages.dev/
 - Plan, information architecture and package status: [PLAN.md](PLAN.md). The rendered version is `roadmap/index.html`.
-- Status: 12 packages plus `apps/p4`, 29 pages, 117 diagrams. `protocol`, `client` and `server` are not in this tag.
-- Build: `PI_OUT=../site python3 build.py`. The same run writes the interactive site, `site/blog/` and `../blog/` (Markdown + SVG). Verify links: `python3 -c "import shoot2; print(shoot2.link_check())"` after a build into `/workspace/pi-site`, or point `shoot2.SITE` at the built tree. `pages.json` includes the blog pages, so the link check covers them.
+- Status: 12 packages plus `apps/p4`, plus the version-independent `/architecture/` page. `protocol`, `client` and `server` are not in this tag.
+- Latest snapshot: `build/` always generates the current Pi tag at the site root. Frozen editions live in `../site/v/<tag>/` and are not rebuilt from this tree.
+- Architecture layer: `arch.py` writes `architecture/index.html` (Pi CLI, Pi Durable, Pi Roam) with conceptual `fw_*` diagrams. No source line numbers.
+- Version switcher: `versions.json` is copied to `assets/versions.json`. The top bar lists Architecture, the latest snapshot, and each archived snapshot.
+- Build: `PI_OUT=../site python3 build.py`. The same run writes the interactive site, `site/blog/` and `../blog/` (Markdown + SVG), then restores `site/v/` and patches archived pages. Verify links: `PI_SITE=../site python3 -c "import shoot2; print(shoot2.link_check())"`. `pages.json` includes the blog pages and the archived snapshot pages.
+
+## Milestone snapshot workflow
+
+Do not copy `build/` per version. When a new Pi tag becomes the latest snapshot:
+
+1. Freeze the current generated site (everything under `site/` except `site/v/`) into `site/v/<old-latest>/`.
+2. Run `python3 snapshot.py` helpers: `snapshot.patch_tree(Path('../site/v/<old-latest>'), '<old-latest>')` so archived pages get the banner and switcher.
+3. Update `versions.json`: new latest at path `""`, previous latest `status: archived` with `path: v/<old-latest>/`.
+4. Point `build.py` at the new Pi tag and rebuild. `main()` preserves `site/v/` across the rebuild.
+
+`python3 snapshot.py v1.1.0` re-extracts that tag's `site/` from git and patches it. Use it only to recreate a missing archive, not as part of the everyday latest-snapshot build.
 
 | file | role |
 |---|---|
@@ -25,6 +39,9 @@ fact and link is computed from the source at the release tag `v1.10.0` (`23b38e6
 | `figs9.py`, `figs10.py`, `figs11.py` | chord v2 (`chord_*`), durable (`dur_*`) and env (`env_*`) diagrams |
 | `figs15.py`, `figs16.py` | telemetry (`tel_*`) and evals (`ev_*`) diagrams |
 | `figs17.py`, `figs18.py` | schema (`sch_*`) and apps/p4 (`p4_*`) diagrams |
+| `figs19.py` | version-independent architecture diagrams (`fw_*`) |
+| `arch.py` | `/architecture/` page: three frameworks, comparison, why Roam does not replace the CLI |
+| `snapshot.py`, `versions.json` | freeze a milestone site tree and drive the version switcher |
 | `lintp.py` | `python3 lintp.py <prefix> <modules…>`: lint just the diagrams with that key prefix |
 | `slides.py` | deck renderer, used for the main deck and the per-package decks |
 | `shoot2.py` | link check plus a headless Chromium matrix (light/dark × 1440/1920/390 × zh/EN) |

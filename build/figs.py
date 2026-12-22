@@ -261,7 +261,7 @@ def build_all():
         import figs4  # noqa: pi-ai deep dive (ai_*)
     except ModuleNotFoundError:
         pass
-    for m in ('figs5', 'figs6', 'figs7', 'figs8', 'figs9', 'figs10', 'figs11', 'figs15', 'figs16', 'figs17', 'figs18'):  # ca_, tui_, mcp_, cm_, chord_, dur_, env_, tel_, ev_, sch_, p4_
+    for m in ('figs5', 'figs6', 'figs7', 'figs8', 'figs9', 'figs10', 'figs11', 'figs15', 'figs16', 'figs17', 'figs18', 'figs19'):  # ca_, tui_, mcp_, cm_, chord_, dur_, env_, tel_, ev_, sch_, p4_, fw_
         try: __import__(m)
         except ModuleNotFoundError: pass
     out = {}

@@ -15,20 +15,21 @@ for f in blog/images/*.svg; do rsvg-convert -w 1600 "$f" -o "${f%.svg}.png"; don
 
 | | 长文 | 图 | 阅读 |
 | --- | --- | --- | --- |
-| 00 | [全景总览](00-overview.md) | 4 | 约 3 分钟 |
-| 01 | [agent-core](01-agent-core.md) | 10 | 约 6 分钟 |
-| 02 | [pi-ai](02-pi-ai.md) | 9 | 约 5 分钟 |
-| 03 | [coding-agent](03-coding-agent.md) | 13 | 约 8 分钟 |
-| 04 | [tui](04-tui.md) | 9 | 约 6 分钟 |
-| 05 | [mcp](05-mcp.md) | 8 | 约 6 分钟 |
-| 06 | [codemode](06-codemode.md) | 8 | 约 6 分钟 |
-| 07 | [schema](07-schema.md) | 8 | 约 3 分钟 |
-| 08 | [telemetry](08-telemetry.md) | 8 | 约 6 分钟 |
-| 09 | [chord](09-chord.md) | 8 | 约 4 分钟 |
-| 10 | [durable](10-durable.md) | 8 | 约 7 分钟 |
-| 11 | [env](11-env.md) | 8 | 约 6 分钟 |
-| 12 | [p4](12-p4.md) | 8 | 约 4 分钟 |
-| 13 | [evals](13-evals.md) | 8 | 约 7 分钟 |
-| 14 | [路线图与变更日志](14-roadmap.md) | 0 | 约 4 分钟 |
+| 00 | [Pi 三大框架](00-architecture.md) | 4 | 约 2 分钟 |
+| 01 | [全景总览](01-overview.md) | 4 | 约 3 分钟 |
+| 02 | [agent-core](02-agent-core.md) | 10 | 约 6 分钟 |
+| 03 | [pi-ai](03-pi-ai.md) | 9 | 约 5 分钟 |
+| 04 | [coding-agent](04-coding-agent.md) | 13 | 约 8 分钟 |
+| 05 | [tui](05-tui.md) | 9 | 约 6 分钟 |
+| 06 | [mcp](06-mcp.md) | 8 | 约 6 分钟 |
+| 07 | [codemode](07-codemode.md) | 8 | 约 6 分钟 |
+| 08 | [schema](08-schema.md) | 8 | 约 3 分钟 |
+| 09 | [telemetry](09-telemetry.md) | 8 | 约 6 分钟 |
+| 10 | [chord](10-chord.md) | 8 | 约 4 分钟 |
+| 11 | [durable](11-durable.md) | 8 | 约 7 分钟 |
+| 12 | [env](12-env.md) | 8 | 约 6 分钟 |
+| 13 | [p4](13-p4.md) | 8 | 约 4 分钟 |
+| 14 | [evals](14-evals.md) | 8 | 约 7 分钟 |
+| 15 | [路线图与变更日志](15-roadmap.md) | 0 | 约 4 分钟 |
 
 English titles follow each article under the `English` heading.

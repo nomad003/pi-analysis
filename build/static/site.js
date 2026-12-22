@@ -72,6 +72,11 @@
     document.addEventListener('click', (e) => { if (sw.open && !e.target.closest('.pkgsw')) sw.open = false; });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sw.open) { sw.open = false; sw.querySelector('summary').focus(); } });
   }
+  const vw = document.querySelector('.versw');
+  if (vw) {
+    document.addEventListener('click', (e) => { if (vw.open && !e.target.closest('.versw')) vw.open = false; });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && vw.open) { vw.open = false; vw.querySelector('summary').focus(); } });
+  }
   /* v1 deep links (index.html#loop …) now live on package pages */
   const moved = document.body.dataset.moved ? JSON.parse(document.body.dataset.moved) : null;
   if (moved && location.hash && moved[location.hash.slice(1)]) location.replace(moved[location.hash.slice(1)]);

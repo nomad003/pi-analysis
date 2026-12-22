@@ -607,7 +607,10 @@ def extract_toc_foot(toc):
 
 
 def specs_of(B):
-    specs = [dict(slug='overview', src='index.html', kind='overview',
+    specs = [dict(slug='architecture', src='architecture/index.html', kind='architecture',
+                  title=('Pi 三大框架', 'Pi three frameworks'), nav=('三大框架', 'Three frameworks'),
+                  group=('架构', 'Architecture')),
+             dict(slug='overview', src='index.html', kind='overview',
                   title=('全景总览', 'The big picture'), nav=('全景总览', 'Overview'),
                   group=('全景', 'Overview'))]
     seen = []
@@ -870,7 +873,7 @@ def verify(B, specs, pages_before):
             raise SystemExit(f'blog: {s["slug"]} table row count changed')
         details = re.findall(r'<details\b([^>]*)>', blog)
         for attrs in details:
-            if 'pkgsw' not in attrs:
+            if 'pkgsw' not in attrs and 'versw' not in attrs:
                 raise SystemExit(f'blog: collapsed <details> left in {s["slug"]}: {attrs}')
         if f'id="copy-md"' not in blog or '切换交互版' not in blog:
             raise SystemExit(f'blog: {s["slug"]} is missing the switcher or copy button')
@@ -923,7 +926,7 @@ def verify(B, specs, pages_before):
         for img in re.findall(r'!\[[^\]]*\]\(([^)]+)\)', text):
             if not (md_path.parent / img).exists():
                 bad.append((s['md'], img, 'image'))
-        if s['slug'] not in text:
+        if s['slug'] not in text and s['kind'] != 'architecture':
             pass
     if bad:
         raise SystemExit('blog: broken markdown images:\n' + '\n'.join(map(str, bad[:25])))

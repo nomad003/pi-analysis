@@ -1,12 +1,12 @@
 """Verify every generated page: static link check (relative files, #anchors, GitHub tag links → real paths/lines at v1.1.0),
 then headless Chromium across light/dark × 1440/1920/390 × zh/en: console errors, blocked network, horizontal overflow,
 in-browser SVG geometry, slide overflow; screenshots for review."""
-import json, sys, asyncio, re, html
+import json, os, sys, asyncio, re, html
 from pathlib import Path
 from urllib.parse import urlparse, unquote
 from playwright.async_api import async_playwright
 
-SITE = Path('/workspace/pi-site'); SRC = Path('/workspace/pi-src'); REF = 'v1.10.0'
+SITE = Path(os.environ.get('PI_SITE', '/workspace/pi-site')); SRC = Path('/workspace/pi-src'); REF = 'v1.10.0'
 OUT = Path(sys.argv[1] if len(sys.argv) > 1 else '/workspace/pi-shots/r1'); OUT.mkdir(parents=True, exist_ok=True)
 ONLY = sys.argv[2].split(',') if len(sys.argv) > 2 and sys.argv[2] else None
 PAGES = json.loads((SITE / 'assets/pages.json').read_text())
@@ -32,7 +32,15 @@ def link_check():
                     m = re.match(r'/earendil-works/pi(?:/(tree|blob)/([^/]+)(/.*)?|/releases/tag/([^/]+))?$', u.path)
                     if not m: bad.append((rel, url, 'unparsed gh url')); continue
                     ref = m.group(2) or m.group(4)
-                    if ref and ref != REF: bad.append((rel, url, 'wrong ref ' + ref)); continue
+                    archived = rel.startswith('v/')
+                    expect = REF
+                    if archived:
+                        # Frozen snapshots keep the GitHub tag they were built against.
+                        parts = rel.split('/')
+                        expect = parts[1] if len(parts) > 1 else REF
+                    if ref and ref != expect: bad.append((rel, url, 'wrong ref ' + ref)); continue
+                    if archived:
+                        continue
                     if m.group(3):
                         path = SRC / unquote(m.group(3)).lstrip('/')
                         if not path.exists(): bad.append((rel, url, 'missing path')); continue

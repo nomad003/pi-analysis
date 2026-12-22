@@ -253,6 +253,14 @@ CAPTION = {
  'p4_stack': ('依赖 chord 与 durable，不依赖 coding-agent', 'Depends on chord and durable, not on coding-agent'),
  'p4_apps': ('p2 原型，以及 macOS / Windows 包壳', 'The p2 prototype, and the macOS / Windows shells'),
  'p4_trust': ('socket 的信任边界是操作系统用户', 'The socket trust boundary is the OS user'),
+ 'fw_fork': ('两条运行时并行：CLI 走 agent-core + tui，Roam 走 durable + chord，只共享底层',
+             'Two parallel runtimes: the CLI uses agent-core + tui, Roam uses durable + chord, and they share only the base'),
+ 'fw_cli': ('单进程：pi-tui → agent-core 内存循环 → 模型 / 工具 / MCP / codemode → 本地 JSONL 会话树',
+            'One process: pi-tui → agent-core in-memory loop → models / tools / MCP / codemode → a local JSONL session tree'),
+ 'fw_durable': ('submit / abort → 原子提交 → 可插拔存储 → 调度 → 生成与工具 → park / replay',
+                'submit / abort → atomic commit → pluggable storage → scheduler → generation and tools → park / replay'),
+ 'fw_roam': ('Chord 宿主 + 每会话 Durable worker；插件、角色，以及可选的 Radius',
+             'A Chord host plus a Durable worker per session; plugins, roles, and optional Radius'),
 }
 assert set(CAPTION) == set(FIGS), set(FIGS) ^ set(CAPTION)
 
@@ -378,6 +386,11 @@ def pkg_tree(p):
 
 def pkg_href(prefix, slug): return f'{prefix}{pkg_folder(slug)}/{slug}/index.html'
 
+def version_switcher(prefix, active):
+    import snapshot
+    current = 'architecture' if active == 'arch' else 'v' + VERSION
+    return snapshot.switcher_html(prefix, current)
+
 def topbar(prefix, active, cur_slug=None, toc=True):
     menu = []
     for gid, gname in pkgmeta.GROUP_NAME.items():
@@ -391,11 +404,14 @@ def topbar(prefix, active, cur_slug=None, toc=True):
     menu.append(f'<a class="all" href="{prefix}index.html#pkgs">{T((f"全部 {n_pkg} 个包 →", f"All {n_pkg} packages →"))}</a>')
     cur = f'<span class="cur">· {cur_slug}</span>' if cur_slug else ''
     nav = lambda key, href, lab: f'<a href="{href}"{" class=on" if active == key else ""}>{T(lab)}</a>'
+    badge = T(("架构", "Architecture")) if active == 'arch' else REF
+    badge_title = 'version-independent architecture' if active == 'arch' else f'Pi {REF}'
     return f'''<header class="topbar"><div class="wrap">
 {f'<button class="iconbtn only-mobile" id="toc-btn" type="button" data-i18n-title="目录|Contents">{ICON["menu"]}</button>' if toc else ''}
-<a class="brand" href="{prefix}index.html"><span class="logo"><span>π</span></span><span class="t">{T(SITE)}</span><small class="ver" title="Pi {REF}">{REF}</small></a>
+<a class="brand" href="{prefix}index.html"><span class="logo"><span>π</span></span><span class="t">{T(SITE)}</span><small class="ver" title="{badge_title}">{badge}</small></a>
 <details class="pkgsw{' on' if active == 'pkg' else ''}"><summary>{T(("包", "Packages"))}{cur}{ICON["down"]}</summary><nav class="pkgmenu" aria-label="Packages">{"".join(menu)}</nav></details>
-<nav class="topnav">{nav("hub", prefix + "index.html", ("总览", "Overview"))}{nav("blog", prefix + "blog/index.html", ("长文版", "Blog"))}{nav("roadmap", prefix + "roadmap/index.html", ("路线图", "Roadmap"))}</nav>
+<nav class="topnav">{nav("hub", prefix + "index.html", ("总览", "Overview"))}{nav("arch", prefix + "architecture/index.html", ("架构", "Architecture"))}{nav("blog", prefix + "blog/index.html", ("长文版", "Blog"))}{nav("roadmap", prefix + "roadmap/index.html", ("路线图", "Roadmap"))}</nav>
+{version_switcher(prefix, active)}
 <span class="spacer"></span>
 <div class="tools">
 <a class="btn sm" href="{prefix}slides.html">{ICON["play"].replace("<svg", "<svg width=14 height=14")}<span class="t2">{T(("演示", "Slides"))}</span></a>
@@ -1057,6 +1073,8 @@ def build_deep(slug, mod, order, api_fn, test_lead, slides_n):
     toc = toc_build([(GROUP_TOC[g], toc_groups[g]) for g in ('arch', 'flows', 'types', 'ref') if g in toc_groups],
                     [deck_link(slug, slides_n), f'<a href="{gh(p.get("root", "packages") + "/" + p["dir"])}" target="_blank" rel="noopener">GitHub · {p.get("root", "packages")}/{p["dir"]} · {REF}</a>'])
     intro = f'<p class="takeaway L-{p["layer"]}" style="--l:var(--{p["layer"]})"><span class="tl">{T(("这个包是什么", "What this package is"))}</span>{T(mod.INTRO["takeaway"])}</p><p class="note">{T(mod.INTRO["role"])}</p>'
+    if slug == 'p4':
+        intro += f'<p class="takeaway L-modes" style="--l:var(--modes)"><span class="tl">{T(("上游改名", "Upstream rename"))}</span>{T(("Pi v1.11.0 / Pi Roam Public Alpha 把 `apps/p4` 改名为 `apps/roam`（Pi Roam），桌面壳改为 `roam-mac`、`roam-windows`。本页仍按 v1.10.0 快照里的 `apps/p4` 来写。版本无关的说明见", "Pi v1.11.0 / the Pi Roam Public Alpha renamed `apps/p4` to `apps/roam` (Pi Roam), and the desktop shells to `roam-mac` and `roam-windows`. This page still describes `apps/p4` as it exists in the v1.10.0 snapshot. The version-independent write-up is at"))} <a href="{{P}}architecture/index.html#roam">{T(("架构 · Pi Roam", "Architecture · Pi Roam"))}</a>{T(("。", "."))}</p>'
     page(f'{pkg_folder(slug)}/{slug}/index.html', (f'{slug} · {SITE[0]}', f'{slug} · {SITE[1]}'), intro + ''.join(body), 'pkg', toc, slug, hero=pkg_hero(p))
     return [s for k, s in order if k == 'sec']
 
@@ -1154,12 +1172,23 @@ def build_hub(n_slides):
     P = '{P}'
     n_pkg = sum(1 for p in PK if p.get('root', 'packages') == 'packages')
     i = 1
-    body = [sec_open(i, 'pkgs', 'coding', (f'{n_pkg} 个包与应用', f'{n_pkg} packages and the apps'), 'Packages') + f'''
+    body = [sec_open(i, 'frameworks', 'coding', ('Pi 三大框架', 'Pi three frameworks'), 'Architecture') + f'''
+<p class="takeaway"><span class="tl">{T(("一句话结论", "Takeaway"))}</span>{T(("先分清三条线：Pi CLI 是单进程终端代理；Pi Durable 是可嵌入的可恢复运行时；Pi Roam 是建在 Durable 与 Chord 上的多人平台。CLI 与 Roam 不共享对方的运行时。", "Start with three lines: Pi CLI is a single-process terminal agent; Pi Durable is an embeddable resumable runtime; Pi Roam is the multiplayer platform built on Durable and Chord. The CLI and Roam do not share each other's runtime."))}</p>
+<div class="pkgcards">
+<a class="pkgcard L-coding done" href="{P}architecture/index.html#cli"><span class="h"><span class="dotL"></span><b>Pi CLI</b></span><p>{T(("`packages/coding-agent`：pi-agent-core + pi-tui，本地 JSONL 会话。", "`packages/coding-agent`: pi-agent-core + pi-tui, local JSONL sessions."))}</p></a>
+<a class="pkgcard L-agent done" href="{P}architecture/index.html#durable"><span class="h"><span class="dotL"></span><b>Pi Durable</b></span><p>{T(("`packages/durable`：原子提交、可插拔存储、park / replay。", "`packages/durable`: atomic commits, pluggable storage, park / replay."))}</p></a>
+<a class="pkgcard L-modes done" href="{P}architecture/index.html#roam"><span class="h"><span class="dotL"></span><b>Pi Roam</b></span><p>{T(("`apps/roam`（v1.10.0 快照里仍叫 `apps/p4`）：Chord + Durable，每人一个 Pi。", "`apps/roam` (still `apps/p4` in the v1.10.0 snapshot): Chord + Durable, one Pi per person."))}</p></a>
+</div>
+<p class="note"><a href="{P}architecture/index.html">{T(("打开版本无关的架构页 →", "Open the version-independent architecture page →"))}</a></p>
+</section>''']
+    i = 2
+    body.append(sec_open(i, 'pkgs', 'coding', (f'{n_pkg} 个包与应用', f'{n_pkg} packages and the apps'), 'Packages') + f'''
 <p class="takeaway"><span class="tl">{T(("一句话结论", "Takeaway"))}</span>{T(("从这里进入每个包的子页面。CLI 是 `coding-agent → agent-core → pi-ai`，外加 `tui`；它不依赖 `chord` 或 `pi-durable`。`schema` 在几乎每个包下面。`apps/p4` 才是 chord 与 durable 的产品。v1.1.0 里的 `protocol`、`client`、`server` 在 v1.10.0 已经不在仓库里。", "Enter each package's page from here. The CLI is `coding-agent → agent-core → pi-ai`, plus `tui`; it does not depend on `chord` or `pi-durable`. `schema` sits under almost every package. `apps/p4` is the product built on chord and durable. `protocol`, `client` and `server` from v1.1.0 are not in the v1.10.0 tree."))}</p>
 {pkg_cards(P)}
 <div class="moved">{T(("第一版中按包划分的章节已迁移到对应子页面（旧链接 `index.html#loop` 等会自动跳转）：", "First-edition sections that belong to one package now live on that package's page (old links such as `index.html#loop` redirect automatically):"))}<ul>
-{"".join(f'<li><a href="{pkg_href(P, s)}#{k}">{T(V1[k]["title"])}</a> → <code>{s}</code></li>' for k, s in MOVED.items())}</ul></div></section>''']
-    toc_items = [(1, 'pkgs', (f'{n_pkg} 个包与应用', f'{n_pkg} packages and the apps'), 'coding')]
+{"".join(f'<li><a href="{pkg_href(P, s)}#{k}">{T(V1[k]["title"])}</a> → <code>{s}</code></li>' for k, s in MOVED.items())}</ul></div></section>''')
+    toc_items = [(1, 'frameworks', ('Pi 三大框架', 'Pi three frameworks'), 'coding'),
+                 (2, 'pkgs', (f'{n_pkg} 个包与应用', f'{n_pkg} packages and the apps'), 'coding')]
     legend = f'''<div class="legend" id="legend"><h2>{T(("如何阅读这些图", "How to read the diagrams"))}</h2>
 <div class="chips">{''.join(f'<span class="chip L-{k}">{v}</span>' for k, v in LAYER_NAME.items())}</div>
 <ul><li>{T(("颜色 = 代码所在的层 / 包，所有页面、图、表与幻灯片一致。", "Colour = the layer / package the code lives in, identical across every page, diagram, table and slide."))}</li>
@@ -1169,7 +1198,7 @@ def build_hub(n_slides):
     for sid in HUB_SECS:
         i += 1; s = V1[sid]; body.append(section(i, s)); toc_items.append((i, sid, s['title'], s['layer']))
     i += 1; body.append(stats_section(i)); toc_items.append((i, 'stats', ('仓库统计', 'Repository stats'), 'infra'))
-    toc = toc_build([(('总览', 'Overview'), toc_items[:1]), (('全局', 'Big picture'), toc_items[1:-1]), (('数据', 'Data'), toc_items[-1:])],
+    toc = toc_build([(('总览', 'Overview'), toc_items[:2]), (('全局', 'Big picture'), toc_items[2:-1]), (('数据', 'Data'), toc_items[-1:])],
                     [f'<a href="{P}roadmap/index.html">{T(("路线图与变更日志", "Roadmap & changelog"))}</a>',
                      f'<a href="{P}slides.html">▶ {T((f"演示模式（{n_slides} 页）", f"Presentation ({n_slides} slides)"))}</a>',
                      f'<a href="{GH}/tree/{REF}" target="_blank" rel="noopener">GitHub · {REF}</a>'])
@@ -1190,12 +1219,12 @@ def build_hub(n_slides):
 <a class="eyebrow" href="{GH}/releases/tag/{REF}" target="_blank" rel="noopener"><b>{REF}</b>{T(SUBTITLE)} · {COMMIT_DATE[:10]}</a>
 <h1>{T(("图解 <grad>Pi Agent</grad>", "<grad>Pi Agent</grad>,<br>Illustrated"), cls="h1")}</h1>
 <p class="lead">{T((f"基于 Pi v{VERSION} 源码逐行核对的架构导读。总览页给出全局；{FACTS['packages']} 个包和 `apps/p4` 各有深挖子页面。CLI 是 `coding-agent`、`agent-core`、`pi-ai`、`tui`。`schema` 是新的共享底层。`chord`、`durable`、`env` 支撑 `apps/p4`（以及仍标为原型的 `apps/p2`）。v1.1.0 的 `protocol`、`client`、`server` 已从仓库删除。共 {len(FIGS)} 张手绘架构图，每个结论都链接到 `{REF}` 标签中的具体代码行。", f"An architecture walkthrough checked line by line against the Pi v{VERSION} source. This overview gives the big picture. All {FACTS['packages']} packages and `apps/p4` have a deep-dive page. The CLI is `coding-agent`, `agent-core`, `pi-ai` and `tui`. `schema` is the new shared base. `chord`, `durable` and `env` support `apps/p4` (and `apps/p2`, still marked as a prototype). `protocol`, `client` and `server` from v1.1.0 are gone from the tree. {len(FIGS)} hand-laid diagrams, and every claim links to the exact lines at tag `{REF}`."))}</p>
-<div class="cta"><a class="btn primary" href="#pkgs">{T((f"浏览 {n_pkg} 个包", f"Browse the {n_pkg} packages"))} →</a><a class="btn" href="{P}blog/overview/index.html">{T(("长文版", "Blog"))}</a><a class="btn" href="{P}slides.html">{ICON["play"].replace("<svg", "<svg width=15 height=15")}{T((f"演示模式 · {n_slides} 页", f"Presentation · {n_slides} slides"))}</a></div>
+<div class="cta"><a class="btn primary" href="{P}architecture/index.html">{T(("Pi 三大框架", "Pi three frameworks"))} →</a><a class="btn" href="#pkgs">{T((f"浏览 {n_pkg} 个包", f"Browse the {n_pkg} packages"))}</a><a class="btn" href="{P}blog/overview/index.html">{T(("长文版", "Blog"))}</a><a class="btn" href="{P}slides.html">{ICON["play"].replace("<svg", "<svg width=15 height=15")}{T((f"演示模式 · {n_slides} 页", f"Presentation · {n_slides} slides"))}</a></div>
 <div class="stats">{stats}</div></div>
 {stack}
 </div></section>'''
     moved_js = esc(json.dumps({k: f'packages/{s}/index.html#{k}' for k, s in MOVED.items()}))
-    page('index.html', (f'{SITE[0]} · {SUBTITLE[0]}', f'{SITE[1]} · {SUBTITLE[1]}'), body[0] + legend + ''.join(body[1:]), 'hub', toc, hero=hero, body_attrs=f' data-moved="{moved_js}"')
+    page('index.html', (f'{SITE[0]} · {SUBTITLE[0]}', f'{SITE[1]} · {SUBTITLE[1]}'), ''.join(body[:2]) + legend + ''.join(body[2:]), 'hub', toc, hero=hero, body_attrs=f' data-moved="{moved_js}"')
 
 # ---------------------------------------------------------------- roadmap + changelog
 def build_roadmap():
@@ -1337,11 +1366,21 @@ def build_fonts(text):
     return len(cjk)
 
 def main():
+    import tempfile, snapshot
+    snap_hold = None
+    repo_site = HERE.parent / 'site'
+    if (OUT / 'v').exists():
+        snap_hold = Path(tempfile.mkdtemp()) / 'v'
+        shutil.copytree(OUT / 'v', snap_hold)
+    elif (repo_site / 'v').exists() and OUT.resolve() != repo_site.resolve():
+        snap_hold = repo_site / 'v'
     if OUT.exists(): shutil.rmtree(OUT)
     (OUT / 'assets').mkdir(parents=True)
     for f in (HERE / 'static').iterdir():
         if f.name == 'mmd.js': continue
         shutil.copy(f, OUT / 'assets' / f.name)
+    shutil.copy(HERE / 'versions.json', OUT / 'assets' / 'versions.json')
+    shutil.copy(HERE / 'versions.json', OUT / 'versions.json')
     (OUT / 'assets/stats.json').write_text(json.dumps(dict(site=SITE[1], version=VERSION, ref=REF, commit=SHA, commit_date=COMMIT_DATE, facts=FACTS, packages=STATS,
                                                          package_status={p['slug']: p['status'] for p in PK}, extension_events=ext_events,
                                                          rpc_commands=rpc_cmds, tools=tools, session_entry_types=entry_types), indent=1))
@@ -1395,6 +1434,14 @@ def main():
         if p['status'] == 'planned': build_stub(p['slug'])
     render_deck('slides.html')
     build_hub(len(SLIDES)); build_roadmap()
+    import arch
+    arch.build(sys.modules[__name__])
+    if snap_hold and Path(snap_hold).exists():
+        if (OUT / 'v').exists(): shutil.rmtree(OUT / 'v')
+        shutil.copytree(snap_hold, OUT / 'v')
+    else:
+        snapshot.archive_from_tag('v1.1.0', OUT / 'v' / 'v1.1.0')
+    snapshot.patch_tree(OUT / 'v' / 'v1.1.0', 'v1.1.0')
     import blog
     blog.generate(sys.modules[__name__])
     text = ''.join((OUT / r).read_text() for r in PAGES) + ''.join(p.read_text() for p in (OUT / 'assets').glob('*.js'))
@@ -1402,6 +1449,8 @@ def main():
     for gone in ('packages/protocol/', 'packages/client/', 'packages/server/'):
         assert gone not in text, gone
     n = build_fonts(text)
+    for rel in snapshot.snapshot_pages(OUT):
+        if rel not in PAGES: PAGES.append(rel)
     (OUT / 'assets/pages.json').write_text(json.dumps(PAGES, indent=1))
     print('built', OUT, 'pages', len(PAGES), FACTS, 'figs', len(FIGS), 'cjk glyphs', n, 'ref', REF, SHORT)
 
