@@ -32,12 +32,15 @@ def link_check():
                     m = re.match(r'/earendil-works/pi(?:/(tree|blob)/([^/]+)(/.*)?|/releases/tag/([^/]+))?$', u.path)
                     if not m: bad.append((rel, url, 'unparsed gh url')); continue
                     ref = m.group(2) or m.group(4)
-                    archived = rel.startswith('v/')
+                    archived = rel.startswith('v/') or (rel.startswith('code/') and not rel.startswith('code/' + REF + '/'))
                     expect = REF
                     if archived:
                         # Frozen snapshots keep the GitHub tag they were built against.
                         parts = rel.split('/')
-                        expect = parts[1] if len(parts) > 1 else REF
+                        if rel.startswith('code/') and len(parts) > 1:
+                            expect = parts[1]
+                        elif len(parts) > 1:
+                            expect = parts[1]
                     if ref and ref != expect: bad.append((rel, url, 'wrong ref ' + ref)); continue
                     if archived:
                         continue

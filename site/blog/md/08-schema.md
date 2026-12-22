@@ -6,7 +6,7 @@
 | --- | --- |
 | 图 | 8 |
 | 阅读 | 约 3 分钟 / 8 min |
-| 交互版 | [打开](https://pi-analysis-apv.pages.dev/packages/schema/index.html) |
+| 交互版 | [打开](https://pi-analysis-apv.pages.dev/code/v1.10.0/packages/schema/index.html) |
 | 长文版 | [打开](https://pi-analysis-apv.pages.dev/blog/schema/) |
 | 版本 | Pi v1.10.0 (`23b38e6`) |
 
@@ -338,7 +338,7 @@ $ref 在 compile 时解析
 
 ## 延伸
 
-- [▶ 本包演示（10 页）](https://pi-analysis-apv.pages.dev/packages/schema/slides.html)
+- [▶ 本包演示（10 页）](https://pi-analysis-apv.pages.dev/code/v1.10.0/packages/schema/slides.html)
 - [GitHub · packages/schema · v1.10.0](https://github.com/earendil-works/pi/tree/v1.10.0/packages/schema)
 
 ---
@@ -347,7 +347,7 @@ $ref 在 compile 时解析
 
 JSON Schema builders and validation without eval.
 
-*8 diagrams · 8 min · [Interactive](https://pi-analysis-apv.pages.dev/packages/schema/index.html) · [Blog](https://pi-analysis-apv.pages.dev/blog/schema/)*
+*8 diagrams · 8 min · [Interactive](https://pi-analysis-apv.pages.dev/code/v1.10.0/packages/schema/index.html) · [Blog](https://pi-analysis-apv.pages.dev/blog/schema/)*
 
 | | |
 | --- | --- |
@@ -677,5 +677,5 @@ Done
 
 ## Also see
 
-- [▶ Package slides (10)](https://pi-analysis-apv.pages.dev/packages/schema/slides.html)
+- [▶ Package slides (10)](https://pi-analysis-apv.pages.dev/code/v1.10.0/packages/schema/slides.html)
 - [GitHub · packages/schema · v1.10.0](https://github.com/earendil-works/pi/tree/v1.10.0/packages/schema)

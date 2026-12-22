@@ -4,13 +4,23 @@
 
 | | |
 | --- | --- |
-| 图 | 4 |
-| 阅读 | 约 2 分钟 / 5 min |
-| 交互版 | [打开](https://pi-analysis-apv.pages.dev/architecture/index.html) |
+| 图 | 5 |
+| 阅读 | 约 3 分钟 / 5 min |
+| 交互版 | [打开](https://pi-analysis-apv.pages.dev/arch/index.html) |
 | 长文版 | [打开](https://pi-analysis-apv.pages.dev/blog/architecture/) |
 | 版本 | Pi v1.10.0 (`23b38e6`) |
 
 *01 pi-coding-agent*
+
+## 两个平面
+
+> **一句话结论** 先分清两个平面：架构篇写稳定的心智模型，源码篇按快照对照实现。架构篇不绑版本，也不出现版本切换器。
+
+![两个阅读平面，以及 CLI 与 Roam 两条运行时](images/fw_planes.svg)
+
+两个阅读平面，以及 CLI 与 Roam 两条运行时
+
+*02 pi-coding-agent*
 
 ## 两条运行时
 
@@ -31,7 +41,7 @@
 - 这里写的是边界和心智模型，不写源码行号。行号属于各版本快照页。
 - v1.10.0 快照里应用目录仍叫 `apps/p4`；v1.11.0 起上游改名为 `apps/roam`。
 
-*02 pi-coding-agent*
+*03 pi-coding-agent*
 
 ## Pi CLI
 
@@ -53,9 +63,9 @@
 2. agent-core 在内存里循环：模型 → 工具 → 再模型。
 3. 会话条目追加进 JSONL 树；进程没了，文件还在。
 
-当前最新快照上的深挖： [coding-agent](https://pi-analysis-apv.pages.dev/blog/coding-agent/) · [agent-core](https://pi-analysis-apv.pages.dev/blog/agent-core/) · [tui](https://pi-analysis-apv.pages.dev/blog/tui/) · [pi-ai](https://pi-analysis-apv.pages.dev/blog/pi-ai/)
+[在源码篇查看 v1.10.0 对应实现 → coding-agent](https://pi-analysis-apv.pages.dev/blog/coding-agent/)
 
-*03 pi-agent-core*
+*04 pi-agent-core*
 
 ## Pi Durable
 
@@ -77,9 +87,9 @@ submit / abort → 原子提交 → 可插拔存储 → 调度 → 生成与工�
 2. codemode 的 `checkPark()` 发现脚本只在等已经 park 的子调用时，停掉 VM，把这次 park 存下来。
 3. 子调用结束后重放脚本，把结果交回去，再继续。
 
-当前最新快照上的深挖： [durable](https://pi-analysis-apv.pages.dev/blog/durable/) · [chord](https://pi-analysis-apv.pages.dev/blog/chord/)
+[在源码篇查看 v1.10.0 对应实现 → durable](https://pi-analysis-apv.pages.dev/blog/durable/)
 
-*04 Run modes*
+*05 Run modes*
 
 ## Pi Roam
 
@@ -93,7 +103,7 @@ Chord 宿主 + 每会话 Durable worker；插件、角色，以及可选的 Radi
 
 - 仓库路径现在是 `apps/roam`，桌面壳是 `roam-mac`、`roam-windows`。v1.10.0 快照里它们还叫 `apps/p4`。
 - `plugins/things` 给人、组和会话代理同一套角色：Viewer、Participant、Editor、Admin。
-- `plugins/environments` 覆盖 This device 与 SSH 主机。Coding、Markdown、Canvas、Terminal、VCS 都是插件。
+- Public Alpha 没有沙箱：代理在目标机器上拥有完整的 shell 权限。
 
 ### 怎么到达
 
@@ -101,9 +111,9 @@ Chord 宿主 + 每会话 Durable worker；插件、角色，以及可选的 Radi
 2. 主人打开后，可选经 Radius Roaming 远程进入。
 3. 命令走数据目录里的 socket，信任边界是操作系统用户。
 
-v1.10.0 快照上的深挖（当时还叫 p4）： [apps/p4](https://pi-analysis-apv.pages.dev/blog/p4/)
+[在源码篇查看 v1.10.0 对应实现 → apps/p4](https://pi-analysis-apv.pages.dev/blog/p4/)
 
-*05 Infra*
+*06 Infra*
 
 ## 对照表
 
@@ -120,7 +130,7 @@ v1.10.0 快照上的深挖（当时还叫 p4）： [apps/p4](https://pi-analysis
 | 协作 / 角色 | 一个人、一个终端 | 由宿主决定谁能提交 | Viewer / Participant / Editor / Admin，人和代理同一套 |
 | 典型用途 | 本机改代码、脚本、RPC | 要跨崩溃、跨进程等待的宿主 | 多人会话、插件、远程机器 |
 
-*06 Extensions*
+*07 Extensions*
 
 ## 为什么 Roam 不取代 CLI
 
@@ -138,18 +148,41 @@ v1.10.0 快照上的深挖（当时还叫 p4）： [apps/p4](https://pi-analysis
 - Durable 可以单独嵌入别的宿主，不必经过 Roam。
 - CLI 不背上 chord 插件宿主，Roam 也不背上 pi-tui。
 
-### Public Alpha 的现状
+*08 pi-agent-core*
 
-- 还没有完整的 TUI。Roam 的界面是浏览器页面，不是 pi-tui。
-- 没有沙箱：代理在目标机器上拥有完整的 shell 权限。
-- Windows 仍是实验性的，而且偏服务器侧；SSH 主机在 Windows 上会拒绝。
+## 按问题进入
+
+> **一句话结论** 机制页按问题组织，不按仓库目录。每页末尾链到源码篇对应实现。
+
+### [会话与状态](https://pi-analysis-apv.pages.dev/blog/session/)
+
+CLI 本地 JSONL 会话树，对照 Durable 的事务状态机。
+
+### [工具与执行](https://pi-analysis-apv.pages.dev/blog/tools/)
+
+直接工具调用，对照 Code Mode 脚本与 checkPark()。
+
+### [扩展与进程](https://pi-analysis-apv.pages.dev/blog/extensions/)
+
+单进程 CLI 扩展，对照 Chord 跨进程插件宿主。
+
+### [协作与权限](https://pi-analysis-apv.pages.dev/blog/collab/)
+
+单人本地 shell，对照 Roam 的统一角色与 Alpha 限制。
+
+### [架构演进线](https://pi-analysis-apv.pages.dev/blog/evolution/)
+
+v1.1 → v1.10 → v1.11：为什么删掉三件套，为什么出现 durable + chord，p4 如何变成 Roam。
 
 ## 延伸
 
-- [← 最新快照总览](https://pi-analysis-apv.pages.dev/blog/overview/)
-- [Pi CLI · coding-agent](https://pi-analysis-apv.pages.dev/blog/coding-agent/)
-- [Pi Durable](https://pi-analysis-apv.pages.dev/blog/durable/)
-- [Pi Roam · v1.10.0 p4](https://pi-analysis-apv.pages.dev/blog/p4/)
+- [← 首页](https://pi-analysis-apv.pages.dev/index.html)
+- [会话与状态](https://pi-analysis-apv.pages.dev/blog/session/)
+- [工具与执行](https://pi-analysis-apv.pages.dev/blog/tools/)
+- [扩展与进程](https://pi-analysis-apv.pages.dev/blog/extensions/)
+- [协作与权限](https://pi-analysis-apv.pages.dev/blog/collab/)
+- [架构演进线](https://pi-analysis-apv.pages.dev/blog/evolution/)
+- [源码篇 v1.10.0](https://pi-analysis-apv.pages.dev/blog/overview/)
 - [长文版](https://pi-analysis-apv.pages.dev/blog/architecture/index.html)
 
 ---
@@ -158,9 +191,19 @@ v1.10.0 快照上的深挖（当时还叫 p4）： [apps/p4](https://pi-analysis
 
 Stable mental models: two parallel runtimes, an embeddable Durable, and Roam built on Durable and Chord. No source line numbers.
 
-*4 diagrams · 5 min · [Interactive](https://pi-analysis-apv.pages.dev/architecture/index.html) · [Blog](https://pi-analysis-apv.pages.dev/blog/architecture/)*
+*5 diagrams · 5 min · [Interactive](https://pi-analysis-apv.pages.dev/arch/index.html) · [Blog](https://pi-analysis-apv.pages.dev/blog/architecture/)*
 
 *01 pi-coding-agent*
+
+## Two planes
+
+> **Takeaway** Start with two planes: Architecture holds stable mental models; Source Reference reads one snapshot at a time. Architecture is versionless and has no version switcher.
+
+![Two reading planes, and the CLI and Roam runtime lines](images/fw_planes.svg)
+
+Two reading planes, and the CLI and Roam runtime lines
+
+*02 pi-coding-agent*
 
 ## Two runtimes
 
@@ -181,7 +224,7 @@ Two parallel runtimes: the CLI uses agent-core + tui, Roam uses durable + chord,
 - These pages keep boundaries and mental models. Line numbers belong on the versioned snapshot pages.
 - The v1.10.0 snapshot still uses `apps/p4`; from v1.11.0 upstream renamed it to `apps/roam`.
 
-*02 pi-coding-agent*
+*03 pi-coding-agent*
 
 ## Pi CLI
 
@@ -203,9 +246,9 @@ One process: pi-tui → agent-core in-memory loop → models / tools / MCP / cod
 2. agent-core loops in memory: model → tools → model again.
 3. Session entries append to the JSONL tree; the file remains after the process is gone.
 
-Deep dive on the current latest snapshot: [coding-agent](https://pi-analysis-apv.pages.dev/blog/coding-agent/) · [agent-core](https://pi-analysis-apv.pages.dev/blog/agent-core/) · [tui](https://pi-analysis-apv.pages.dev/blog/tui/) · [pi-ai](https://pi-analysis-apv.pages.dev/blog/pi-ai/)
+[See the v1.10.0 implementation in Source → coding-agent](https://pi-analysis-apv.pages.dev/blog/coding-agent/)
 
-*03 pi-agent-core*
+*04 pi-agent-core*
 
 ## Pi Durable
 
@@ -227,9 +270,9 @@ submit / abort → atomic commit → pluggable storage → scheduler → generat
 2. Codemode's `checkPark()` sees that the script is waiting only on already-parked sub-calls, stops the VM, and stores that park.
 3. When a sub-call ends, the script is replayed, the result is delivered, and execution continues.
 
-Deep dive on the current latest snapshot: [durable](https://pi-analysis-apv.pages.dev/blog/durable/) · [chord](https://pi-analysis-apv.pages.dev/blog/chord/)
+[See the v1.10.0 implementation in Source → durable](https://pi-analysis-apv.pages.dev/blog/durable/)
 
-*04 Run modes*
+*05 Run modes*
 
 ## Pi Roam
 
@@ -243,7 +286,7 @@ A Chord host plus a Durable worker per session; plugins, roles, and optional Rad
 
 - The repo path is now `apps/roam`; the desktop shells are `roam-mac` and `roam-windows`. The v1.10.0 snapshot still calls them `apps/p4`.
 - `plugins/things` gives people, groups and session agents the same roles: Viewer, Participant, Editor, Admin.
-- `plugins/environments` covers This device and SSH hosts. Coding, Markdown, Canvas, Terminal and VCS are plugins.
+- The Public Alpha has no sandbox: agents have full shell access on the target machines.
 
 ### How you reach it
 
@@ -251,9 +294,9 @@ A Chord host plus a Durable worker per session; plugins, roles, and optional Rad
 2. Once the owner turns it on, optional Radius Roaming reaches this Pi remotely.
 3. The command talks over a socket in the data directory; the trust boundary is the OS user.
 
-Deep dive on the v1.10.0 snapshot (still named p4 there): [apps/p4](https://pi-analysis-apv.pages.dev/blog/p4/)
+[See the v1.10.0 implementation in Source → apps/p4](https://pi-analysis-apv.pages.dev/blog/p4/)
 
-*05 Infra*
+*06 Infra*
 
 ## Comparison
 
@@ -270,7 +313,7 @@ Deep dive on the v1.10.0 snapshot (still named p4 there): [apps/p4](https://pi-a
 | Collaboration / roles | One person, one terminal | The host decides who may submit | Viewer / Participant / Editor / Admin, the same ladder for people and agents |
 | Typical use | Edit code locally, scripts, RPC | A host that must survive crashes and wait without a process | Shared sessions, plugins, remote machines |
 
-*06 Extensions*
+*07 Extensions*
 
 ## Why Roam does not replace the CLI
 
@@ -288,16 +331,39 @@ Deep dive on the v1.10.0 snapshot (still named p4 there): [apps/p4](https://pi-a
 - Durable can be embedded in another host without going through Roam.
 - The CLI does not carry the chord plugin host; Roam does not carry pi-tui.
 
-### Public Alpha caveats
+*08 pi-agent-core*
 
-- There is no full TUI yet. Roam's UI is a browser page, not pi-tui.
-- There is no sandboxing: agents have full shell access on the target machines.
-- Windows is still experimental and server-oriented; SSH hosts refuse on Windows.
+## Enter by problem
+
+> **Takeaway** Mechanism pages are organised by problem, not by repo folder. Each page ends with a link into the matching Source Reference implementation.
+
+### [Session & State](https://pi-analysis-apv.pages.dev/blog/session/)
+
+The CLI local JSONL session tree, versus Durable’s transactional state machine.
+
+### [Tools & Execution](https://pi-analysis-apv.pages.dev/blog/tools/)
+
+Direct tool calls, versus Code Mode scripts and checkPark().
+
+### [Extensions & Processes](https://pi-analysis-apv.pages.dev/blog/extensions/)
+
+Single-process CLI extensions, versus the Chord cross-process plugin host.
+
+### [Collaboration & Roles](https://pi-analysis-apv.pages.dev/blog/collab/)
+
+A single-user local shell, versus Roam roles and the Alpha caveat.
+
+### [Architecture Evolution](https://pi-analysis-apv.pages.dev/blog/evolution/)
+
+v1.1 → v1.10 → v1.11: why the trio left, why durable + chord appeared, and how p4 became Roam.
 
 ## Also see
 
-- [← Latest snapshot overview](https://pi-analysis-apv.pages.dev/blog/overview/)
-- [Pi CLI · coding-agent](https://pi-analysis-apv.pages.dev/blog/coding-agent/)
-- [Pi Durable](https://pi-analysis-apv.pages.dev/blog/durable/)
-- [Pi Roam · v1.10.0 p4](https://pi-analysis-apv.pages.dev/blog/p4/)
+- [← Home](https://pi-analysis-apv.pages.dev/index.html)
+- [Session & State](https://pi-analysis-apv.pages.dev/blog/session/)
+- [Tools & Execution](https://pi-analysis-apv.pages.dev/blog/tools/)
+- [Extensions & Processes](https://pi-analysis-apv.pages.dev/blog/extensions/)
+- [Collaboration & Roles](https://pi-analysis-apv.pages.dev/blog/collab/)
+- [Architecture Evolution](https://pi-analysis-apv.pages.dev/blog/evolution/)
+- [Source v1.10.0](https://pi-analysis-apv.pages.dev/blog/overview/)
 - [Blog](https://pi-analysis-apv.pages.dev/blog/architecture/index.html)

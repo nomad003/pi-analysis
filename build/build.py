@@ -18,6 +18,7 @@ from slides import SLIDES  # noqa
 # The analysed source is the Pi release tag v1.10.0. Every GitHub link points at the tag.
 VERSION = '1.10.0'
 REF = 'v' + VERSION
+CODE = 'code/' + REF  # latest Source Reference snapshot lives here
 SHA = subprocess.check_output(['git', '-C', str(SRC), 'rev-parse', 'HEAD'], text=True).strip()
 TAG_SHA = subprocess.check_output(['git', '-C', str(SRC), 'rev-parse', REF + '^{commit}'], text=True).strip()
 assert SHA == TAG_SHA, f'/workspace/pi-src must be checked out at {REF} ({TAG_SHA[:9]}), found {SHA[:9]}'
@@ -261,6 +262,18 @@ CAPTION = {
                 'submit / abort → atomic commit → pluggable storage → scheduler → generation and tools → park / replay'),
  'fw_roam': ('Chord 宿主 + 每会话 Durable worker；插件、角色，以及可选的 Radius',
              'A Chord host plus a Durable worker per session; plugins, roles, and optional Radius'),
+ 'fw_planes': ('两个阅读平面，以及 CLI 与 Roam 两条运行时',
+               'Two reading planes, and the CLI and Roam runtime lines'),
+ 'fw_session': ('CLI 把会话写成 JSONL 树；Durable 把会话做成 Tx / commit 状态机',
+                'The CLI writes a JSONL session tree; Durable runs a Tx / commit state machine'),
+ 'fw_tools': ('直接工具调用对照 Code Mode 脚本，以及 checkPark() 的停机与重放',
+              'Direct tool calls versus Code Mode scripts, and checkPark() parking and replay'),
+ 'fw_ext': ('CLI 单进程扩展对照 Chord 跨进程插件宿主',
+            'In-process CLI extensions versus the Chord cross-process plugin host'),
+ 'fw_collab': ('单人本地 shell 对照 Roam 的统一角色，以及 Alpha 无沙箱限制',
+               'A single-user local shell versus Roam roles, and the Alpha no-sandbox caveat'),
+ 'fw_evol': ('v1.1 的远程三件套，v1.10 拆出 durable + chord，v1.11 把 p4 改名为 Roam',
+             'v1.1 remote trio, v1.10 durable + chord split, v1.11 p4 renamed to Roam'),
 }
 assert set(CAPTION) == set(FIGS), set(FIGS) ^ set(CAPTION)
 
@@ -384,33 +397,47 @@ def pkg_folder(slug):
 def pkg_tree(p):
     return f'{p["root"]}/{p["dir"]}'
 
-def pkg_href(prefix, slug): return f'{prefix}{pkg_folder(slug)}/{slug}/index.html'
+def pkg_href(prefix, slug): return f'{prefix}{CODE}/{pkg_folder(slug)}/{slug}/index.html'
+
+def in_source_plane(active):
+    return active in ('code', 'pkg', 'roadmap')
 
 def version_switcher(prefix, active):
+    if not in_source_plane(active):
+        return ''
     import snapshot
-    current = 'architecture' if active == 'arch' else 'v' + VERSION
-    return snapshot.switcher_html(prefix, current)
+    return snapshot.switcher_html(prefix, 'v' + VERSION)
 
 def topbar(prefix, active, cur_slug=None, toc=True):
     menu = []
-    for gid, gname in pkgmeta.GROUP_NAME.items():
-        items = [p for p in PK if p['group'] == gid]
-        if not items: continue
+    by_slug = {p['slug']: p for p in PK}
+    for lid, gname, _blurb, slugs in pkgmeta.ARCH_LINES:
         menu.append(f'<div class="g">{T(gname)}</div>')
-        for p in items:
+        for slug in slugs:
+            p = by_slug[slug]
             on = ' on' if p['slug'] == cur_slug else ''
             menu.append(f'<a class="L-{p["layer"]}{on}" href="{pkg_href(prefix, p["slug"])}"><span class="dotL"></span><span class="nm">{p["slug"]}</span>{status_dot(p["status"])}</a>')
     n_pkg = sum(1 for p in PK if p.get('root', 'packages') == 'packages')
-    menu.append(f'<a class="all" href="{prefix}index.html#pkgs">{T((f"全部 {n_pkg} 个包 →", f"All {n_pkg} packages →"))}</a>')
+    menu.append(f'<a class="all" href="{prefix}{CODE}/index.html#pkgs">{T((f"全部 {n_pkg} 个包 →", f"All {n_pkg} packages →"))}</a>')
     cur = f'<span class="cur">· {cur_slug}</span>' if cur_slug else ''
     nav = lambda key, href, lab: f'<a href="{href}"{" class=on" if active == key else ""}>{T(lab)}</a>'
-    badge = T(("架构", "Architecture")) if active == 'arch' else REF
-    badge_title = 'version-independent architecture' if active == 'arch' else f'Pi {REF}'
+    if active == 'arch':
+        badge, badge_title = T(("架构篇", "Architecture")), 'version-independent architecture'
+    elif in_source_plane(active):
+        badge, badge_title = REF, f'Pi {REF}'
+    elif active == 'blog':
+        badge, badge_title = T(("长文版", "Blog")), 'long-form articles'
+    else:
+        badge, badge_title = T(("首页", "Home")), 'version-independent lobby'
+    pkgsw = ''
+    if in_source_plane(active):
+        pkgsw = f'<details class="pkgsw{" on" if active == "pkg" else ""}"><summary>{T(("包", "Packages"))}{cur}{ICON["down"]}</summary><nav class="pkgmenu" aria-label="Packages">{"".join(menu)}</nav></details>'
+    code_on = 'code' if in_source_plane(active) else active
     return f'''<header class="topbar"><div class="wrap">
 {f'<button class="iconbtn only-mobile" id="toc-btn" type="button" data-i18n-title="目录|Contents">{ICON["menu"]}</button>' if toc else ''}
 <a class="brand" href="{prefix}index.html"><span class="logo"><span>π</span></span><span class="t">{T(SITE)}</span><small class="ver" title="{badge_title}">{badge}</small></a>
-<details class="pkgsw{' on' if active == 'pkg' else ''}"><summary>{T(("包", "Packages"))}{cur}{ICON["down"]}</summary><nav class="pkgmenu" aria-label="Packages">{"".join(menu)}</nav></details>
-<nav class="topnav">{nav("hub", prefix + "index.html", ("总览", "Overview"))}{nav("arch", prefix + "architecture/index.html", ("架构", "Architecture"))}{nav("blog", prefix + "blog/index.html", ("长文版", "Blog"))}{nav("roadmap", prefix + "roadmap/index.html", ("路线图", "Roadmap"))}</nav>
+{pkgsw}
+<nav class="topnav">{nav("hub", prefix + "index.html", ("首页", "Home"))}{nav("arch", prefix + "arch/index.html", ("架构篇", "Architecture"))}{nav("code", prefix + CODE + "/index.html", ("源码篇", "Source"))}{nav("blog", prefix + "blog/index.html", ("长文版", "Blog"))}</nav>
 {version_switcher(prefix, active)}
 <span class="spacer"></span>
 <div class="tools">
@@ -454,9 +481,10 @@ def page(relpath, title_pair, body_html, active, toc_html=None, cur_slug=None, h
     depth = relpath.count('/')
     prefix = '../' * depth
     if rewrite_prefix:
-        body_html = body_html.replace('{P}', prefix)
-        hero = hero.replace('{P}', prefix)
-        toc_html = (toc_html or '').replace('{P}', prefix)
+        code_root = prefix + CODE + '/'
+        body_html = body_html.replace('{P}', prefix).replace('{C}', code_root)
+        hero = hero.replace('{P}', prefix).replace('{C}', code_root)
+        toc_html = (toc_html or '').replace('{P}', prefix).replace('{C}', code_root)
     out = HEAD(prefix, title_pair, ['site.css', 'dg.css', *extra_css], desc=desc, path=relpath) + f'''
 <body data-title-zh="{esc(title_pair[0])}" data-title-en="{esc(title_pair[1])}"{body_attrs}>
 {topbar(prefix, active, cur_slug, toc=bool(toc_html))}
@@ -498,10 +526,21 @@ def deps_row(prefix, p):
     if p['dev_slugs']: parts.append(f'<span style="margin-left:10px"><b>dev</b></span>' + ''.join(pkg_chip(prefix, s) for s in p['dev_slugs']))
     return '<div class="deps">' + ''.join(parts) + '</div>'
 
+def layer_banner(p):
+    lid, href, concept = pkgmeta.ARCH_CONCEPT[p['slug']]
+    line = pkgmeta.LINE_BY_ID[lid][0]
+    extra = ''
+    if p['slug'] == 'p4':
+        extra = T((" · v1.11.0 起改名为 apps/roam / Pi Roam", " · renamed to apps/roam / Pi Roam in v1.11.0"))
+    return (f'<p class="layer-banner">{T(("所属层：", "Layer: "))}{T(line)}{extra}'
+            f' · {T(("对应架构专题", "Architecture topic"))} '
+            f'<a href="{{P}}{href}">《{T(concept)}》</a></p>')
+
 def pkg_hero(p, lead=None):
     prefix = '{P}'
     return f'''<section class="phero L-{p["layer"]}"><div class="wrap">
-{crumbs(prefix, [(prefix + "index.html#pkgs", ("包", "Packages")), (None, (p["slug"], p["slug"]))])}
+{crumbs(prefix, [(prefix + CODE + "/index.html#pkgs", ("源码篇", "Source")), (None, (p["slug"], p["slug"]))])}
+{layer_banner(p)}
 <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="chip L-{p["layer"]}">{LAYER_NAME.get(p["layer"], p["layer"])}</span>{status_dot(p["status"])}<a class="chip L-infra" href="{gh(pkg_tree(p))}" target="_blank" rel="noopener">{pkg_tree(p)} · {REF}</a></div>
 <h1>{p["slug"]}<span class="npm">{p["npm"]}{" · private" if p["private"] else ""}</span></h1>
 <p class="lead">{T(lead or (p["desc"][0] + "。", p["desc"][1] + "."))}</p>
@@ -1049,7 +1088,7 @@ def xref_section(i, p, items, extra=''):
     return sec_open(i, 'xref', p['layer'], ('交叉链接', 'Cross-links')) + f'<div class="pkgcards">{cards}</div>{extra}</section>'
 
 def deck_link(slug, n):
-    return f'<a href="{{P}}{pkg_folder(slug)}/{slug}/slides.html">▶ {T((f"本包演示（{n} 页）", f"Package slides ({n})"))}</a>'
+    return f'<a href="{{C}}{pkg_folder(slug)}/{slug}/slides.html">▶ {T((f"本包演示（{n} 页）", f"Package slides ({n})"))}</a>'
 
 def build_deep(slug, mod, order, api_fn, test_lead, slides_n):
     p = PBY[slug]
@@ -1074,8 +1113,8 @@ def build_deep(slug, mod, order, api_fn, test_lead, slides_n):
                     [deck_link(slug, slides_n), f'<a href="{gh(p.get("root", "packages") + "/" + p["dir"])}" target="_blank" rel="noopener">GitHub · {p.get("root", "packages")}/{p["dir"]} · {REF}</a>'])
     intro = f'<p class="takeaway L-{p["layer"]}" style="--l:var(--{p["layer"]})"><span class="tl">{T(("这个包是什么", "What this package is"))}</span>{T(mod.INTRO["takeaway"])}</p><p class="note">{T(mod.INTRO["role"])}</p>'
     if slug == 'p4':
-        intro += f'<p class="takeaway L-modes" style="--l:var(--modes)"><span class="tl">{T(("上游改名", "Upstream rename"))}</span>{T(("Pi v1.11.0 / Pi Roam Public Alpha 把 `apps/p4` 改名为 `apps/roam`（Pi Roam），桌面壳改为 `roam-mac`、`roam-windows`。本页仍按 v1.10.0 快照里的 `apps/p4` 来写。版本无关的说明见", "Pi v1.11.0 / the Pi Roam Public Alpha renamed `apps/p4` to `apps/roam` (Pi Roam), and the desktop shells to `roam-mac` and `roam-windows`. This page still describes `apps/p4` as it exists in the v1.10.0 snapshot. The version-independent write-up is at"))} <a href="{{P}}architecture/index.html#roam">{T(("架构 · Pi Roam", "Architecture · Pi Roam"))}</a>{T(("。", "."))}</p>'
-    page(f'{pkg_folder(slug)}/{slug}/index.html', (f'{slug} · {SITE[0]}', f'{slug} · {SITE[1]}'), intro + ''.join(body), 'pkg', toc, slug, hero=pkg_hero(p))
+        intro += f'<p class="takeaway L-modes" style="--l:var(--modes)"><span class="tl">{T(("上游改名", "Upstream rename"))}</span>{T(("Pi v1.11.0 / Pi Roam Public Alpha 把 `apps/p4` 改名为 `apps/roam`（Pi Roam），桌面壳改为 `roam-mac`、`roam-windows`。本页仍按 v1.10.0 快照里的 `apps/p4` 来写。版本无关的说明见", "Pi v1.11.0 / the Pi Roam Public Alpha renamed `apps/p4` to `apps/roam` (Pi Roam), and the desktop shells to `roam-mac` and `roam-windows`. This page still describes `apps/p4` as it exists in the v1.10.0 snapshot. The version-independent write-up is at"))} <a href="{{P}}arch/index.html#roam">{T(("架构 · Pi Roam", "Architecture · Pi Roam"))}</a>{T(("。", "."))}</p>'
+    page(f'{CODE}/{pkg_folder(slug)}/{slug}/index.html', (f'{slug} · {SITE[0]}', f'{slug} · {SITE[1]}'), intro + ''.join(body), 'pkg', toc, slug, hero=pkg_hero(p))
     return [s for k, s in order if k == 'sec']
 
 PARTIAL = {
@@ -1095,15 +1134,15 @@ def build_partial(slug):
     i += 1; body.append(tests_section(i, p, 15)); items.append((i, 'tests', ('测试', 'Tests'), p['layer']))
     i += 1
     xr = [(s, PBY[s]['desc']) for s in (p['dep_slugs'] + p['dependents'])[:6]]
-    hub_links = ''.join(f'<li><a href="{{P}}index.html#{h}">{T(V1[h]["title"])}</a></li>' for h in cfg['hub'])
+    hub_links = ''.join(f'<li><a href="{{C}}index.html#{h}">{T(V1[h]["title"])}</a></li>' for h in cfg['hub'])
     extra = f'<div class="moved">{T(("总览页上与本包相关的第一版章节：", "First-edition sections about this package that stay on the overview:"))}<ul>{hub_links}</ul></div>' if hub_links else ''
     body.append(xref_section(i, p, xr, extra)); items.append((i, 'xref', ('交叉链接', 'Cross-links'), p['layer']))
-    i += 1; body.append(sec_open(i, 'plan', 'infra', ('深挖计划', 'Deep-dive plan'), 'Roadmap') + f'<p class="note">{T(("按包模板的进度（绿 = 完成，半 = 已有第一版内容）：", "Progress against the package template (green = done, half = first-edition content exists):"))}</p>' + checklist(cfg['done'], cfg['half']) + f'<p class="note"><a href="{{P}}roadmap/index.html">{T(("查看完整路线图 →", "See the full roadmap →"))}</a></p></section>')
+    i += 1; body.append(sec_open(i, 'plan', 'infra', ('深挖计划', 'Deep-dive plan'), 'Roadmap') + f'<p class="note">{T(("按包模板的进度（绿 = 完成，半 = 已有第一版内容）：", "Progress against the package template (green = done, half = first-edition content exists):"))}</p>' + checklist(cfg['done'], cfg['half']) + f'<p class="note"><a href="{{C}}roadmap/index.html">{T(("查看完整路线图 →", "See the full roadmap →"))}</a></p></section>')
     items.append((i, 'plan', ('深挖计划', 'Deep-dive plan'), 'infra'))
     toc = toc_build([(GROUP_TOC['v1'], items[:len(cfg['v1'])]), (GROUP_TOC['ref'], items[len(cfg['v1']):])],
                     [f'<a href="{gh(pkg_tree(p))}" target="_blank" rel="noopener">GitHub · {pkg_tree(p)} · {REF}</a>'])
     intro = f'<p class="takeaway" style="--l:var(--{p["layer"]})"><span class="tl">{T(("状态：部分完成", "Status: partial"))}</span>{T(cfg["lead"])}</p>'
-    page(f'{pkg_folder(slug)}/{slug}/index.html', (f'{slug} · {SITE[0]}', f'{slug} · {SITE[1]}'), intro + ''.join(body), 'pkg', toc, slug, hero=pkg_hero(p))
+    page(f'{CODE}/{pkg_folder(slug)}/{slug}/index.html', (f'{slug} · {SITE[0]}', f'{slug} · {SITE[1]}'), intro + ''.join(body), 'pkg', toc, slug, hero=pkg_hero(p))
 
 def build_stub(slug):
     p = PBY[slug]
@@ -1125,9 +1164,9 @@ def build_stub(slug):
         n = {k: len(v) for k, v in cl['secs'].items()}
         cnt = ' · '.join(f'{k} {v}' for k, v in n.items())
         add('changes', (f'{VERSION} 变更', f'Changes in {VERSION}'), f'<p class="note">{flink(cl["path"], cl["line"], f"CHANGELOG.md · [{VERSION}] · {cl["date"]}")} · {esc(cnt) or "—"}</p>')
-    add('plan', ('模板清单', 'Template checklist'), checklist(set()) + f'<p class="note"><a href="{{P}}roadmap/index.html">{T(("查看完整路线图 →", "See the full roadmap →"))}</a></p>', 'infra')
+    add('plan', ('模板清单', 'Template checklist'), checklist(set()) + f'<p class="note"><a href="{{C}}roadmap/index.html">{T(("查看完整路线图 →", "See the full roadmap →"))}</a></p>', 'infra')
     toc = toc_build([(('占位页', 'Placeholder'), items)], [f'<a href="{gh(pkg_tree(p))}" target="_blank" rel="noopener">GitHub · {pkg_tree(p)} · {REF}</a>'])
-    page(f'{pkg_folder(slug)}/{slug}/index.html', (f'{slug} · {SITE[0]}', f'{slug} · {SITE[1]}'), ''.join(body), 'pkg', toc, slug, hero=pkg_hero(p))
+    page(f'{CODE}/{pkg_folder(slug)}/{slug}/index.html', (f'{slug} · {SITE[0]}', f'{slug} · {SITE[1]}'), ''.join(body), 'pkg', toc, slug, hero=pkg_hero(p))
 
 # ---------------------------------------------------------------- hub
 MOVED = {'loop': 'agent-core', 'toolexec': 'agent-core', 'providers': 'pi-ai', 'session': 'coding-agent', 'compaction': 'coding-agent',
@@ -1137,13 +1176,17 @@ assert set(MOVED) | set(HUB_SECS) == set(V1), 'every first-edition section must 
 
 def pkg_cards(prefix):
     out = []
-    for gid, gname in pkgmeta.GROUP_NAME.items():
-        items = [p for p in PK if p['group'] == gid]
-        out.append(f'<div class="grp-h">{T(gname)}</div><div class="pkgcards">')
-        for p in items:
+    by_slug = {p['slug']: p for p in PK}
+    for lid, gname, blurb, slugs in pkgmeta.ARCH_LINES:
+        out.append(f'<div class="grp-h" id="line-{lid}">{T(gname)}</div><p class="note">{T(blurb)}</p><div class="pkgcards">')
+        for slug in slugs:
+            p = by_slug[slug]
             st = STATS_BY.get(p['dir'], {})
+            note = ''
+            if slug == 'p4':
+                note = T((" · 快照路径 apps/p4，v1.11.0 改名为 apps/roam", " · snapshot path apps/p4; renamed to apps/roam in v1.11.0"))
             out.append(f'<a class="pkgcard L-{p["layer"]} {p["status"]}" href="{pkg_href(prefix, p["slug"])}"><span class="h"><span class="dotL"></span><b>{p["slug"]}</b>{status_dot(p["status"])}</span>'
-                       f'<p>{T((p["desc"][0], p["desc"][1]))}</p><span class="m"><span>{fmt(st.get("src_loc", 0))} LOC</span><span>{len(tests_of(p["dir"]))} tests</span><span>{len(p["dep_slugs"])} deps</span></span></a>')
+                       f'<p>{T((p["desc"][0], p["desc"][1]))}{note}</p><span class="m"><span>{fmt(st.get("src_loc", 0))} LOC</span><span>{len(tests_of(p["dir"]))} tests</span><span>{len(p["dep_slugs"])} deps</span></span></a>')
         out.append('</div>')
     return ''.join(out)
 
@@ -1170,24 +1213,25 @@ def stats_section(i):
 
 def build_hub(n_slides):
     P = '{P}'
+    C = '{C}'
     n_pkg = sum(1 for p in PK if p.get('root', 'packages') == 'packages')
     i = 1
-    body = [sec_open(i, 'frameworks', 'coding', ('Pi 三大框架', 'Pi three frameworks'), 'Architecture') + f'''
-<p class="takeaway"><span class="tl">{T(("一句话结论", "Takeaway"))}</span>{T(("先分清三条线：Pi CLI 是单进程终端代理；Pi Durable 是可嵌入的可恢复运行时；Pi Roam 是建在 Durable 与 Chord 上的多人平台。CLI 与 Roam 不共享对方的运行时。", "Start with three lines: Pi CLI is a single-process terminal agent; Pi Durable is an embeddable resumable runtime; Pi Roam is the multiplayer platform built on Durable and Chord. The CLI and Roam do not share each other's runtime."))}</p>
+    body = [sec_open(i, 'frameworks', 'coding', ('对应的架构概念', 'Matching architecture concepts'), 'Architecture') + f'''
+<p class="takeaway"><span class="tl">{T(("一句话结论", "Takeaway"))}</span>{T(("这一页是 v1.10.0 源码快照的目录。先懂为什么，去架构篇；这里按四条架构线对照代码。", "This page is the v1.10.0 source snapshot index. For the why, open Architecture; here the packages are grouped by four architectural lines."))}</p>
 <div class="pkgcards">
-<a class="pkgcard L-coding done" href="{P}architecture/index.html#cli"><span class="h"><span class="dotL"></span><b>Pi CLI</b></span><p>{T(("`packages/coding-agent`：pi-agent-core + pi-tui，本地 JSONL 会话。", "`packages/coding-agent`: pi-agent-core + pi-tui, local JSONL sessions."))}</p></a>
-<a class="pkgcard L-agent done" href="{P}architecture/index.html#durable"><span class="h"><span class="dotL"></span><b>Pi Durable</b></span><p>{T(("`packages/durable`：原子提交、可插拔存储、park / replay。", "`packages/durable`: atomic commits, pluggable storage, park / replay."))}</p></a>
-<a class="pkgcard L-modes done" href="{P}architecture/index.html#roam"><span class="h"><span class="dotL"></span><b>Pi Roam</b></span><p>{T(("`apps/roam`（v1.10.0 快照里仍叫 `apps/p4`）：Chord + Durable，每人一个 Pi。", "`apps/roam` (still `apps/p4` in the v1.10.0 snapshot): Chord + Durable, one Pi per person."))}</p></a>
+<a class="pkgcard L-coding done" href="{P}arch/index.html#cli"><span class="h"><span class="dotL"></span><b>Pi CLI</b></span><p>{T(("`packages/coding-agent`：pi-agent-core + pi-tui，本地 JSONL 会话。", "`packages/coding-agent`: pi-agent-core + pi-tui, local JSONL sessions."))}</p></a>
+<a class="pkgcard L-agent done" href="{P}arch/index.html#durable"><span class="h"><span class="dotL"></span><b>Pi Durable</b></span><p>{T(("`packages/durable`：原子提交、可插拔存储、park / replay。", "`packages/durable`: atomic commits, pluggable storage, park / replay."))}</p></a>
+<a class="pkgcard L-modes done" href="{P}arch/index.html#roam"><span class="h"><span class="dotL"></span><b>Pi Roam</b></span><p>{T(("`apps/roam`（v1.10.0 快照里仍叫 `apps/p4`）：Chord + Durable，每人一个 Pi。", "`apps/roam` (still `apps/p4` in the v1.10.0 snapshot): Chord + Durable, one Pi per person."))}</p></a>
 </div>
-<p class="note"><a href="{P}architecture/index.html">{T(("打开版本无关的架构页 →", "Open the version-independent architecture page →"))}</a></p>
+<p class="note"><a href="{P}arch/index.html">{T(("打开版本无关的架构篇 →", "Open the version-independent Architecture plane →"))}</a></p>
 </section>''']
     i = 2
     body.append(sec_open(i, 'pkgs', 'coding', (f'{n_pkg} 个包与应用', f'{n_pkg} packages and the apps'), 'Packages') + f'''
-<p class="takeaway"><span class="tl">{T(("一句话结论", "Takeaway"))}</span>{T(("从这里进入每个包的子页面。CLI 是 `coding-agent → agent-core → pi-ai`，外加 `tui`；它不依赖 `chord` 或 `pi-durable`。`schema` 在几乎每个包下面。`apps/p4` 才是 chord 与 durable 的产品。v1.1.0 里的 `protocol`、`client`、`server` 在 v1.10.0 已经不在仓库里。", "Enter each package's page from here. The CLI is `coding-agent → agent-core → pi-ai`, plus `tui`; it does not depend on `chord` or `pi-durable`. `schema` sits under almost every package. `apps/p4` is the product built on chord and durable. `protocol`, `client` and `server` from v1.1.0 are not in the v1.10.0 tree."))}</p>
+<p class="takeaway"><span class="tl">{T(("一句话结论", "Takeaway"))}</span>{T(("按四条架构线进入每个包：共享底座、CLI 线、平台线、工程与评测。CLI 是 `coding-agent → agent-core → pi-ai`，外加 `tui`；它不依赖 `chord` 或 `pi-durable`。`apps/p4` 是 chord 与 durable 的产品，v1.11.0 起改名为 `apps/roam`。v1.1.0 里的 `protocol`、`client`、`server` 在 v1.10.0 已经不在仓库里。", "Enter each package through four architectural lines: Shared Base, CLI Line, Platform Line, and Engineering & Evals. The CLI is `coding-agent → agent-core → pi-ai`, plus `tui`; it does not depend on `chord` or `pi-durable`. `apps/p4` is the product built on chord and durable, renamed to `apps/roam` in v1.11.0. `protocol`, `client` and `server` from v1.1.0 are not in the v1.10.0 tree."))}</p>
 {pkg_cards(P)}
 <div class="moved">{T(("第一版中按包划分的章节已迁移到对应子页面（旧链接 `index.html#loop` 等会自动跳转）：", "First-edition sections that belong to one package now live on that package's page (old links such as `index.html#loop` redirect automatically):"))}<ul>
 {"".join(f'<li><a href="{pkg_href(P, s)}#{k}">{T(V1[k]["title"])}</a> → <code>{s}</code></li>' for k, s in MOVED.items())}</ul></div></section>''')
-    toc_items = [(1, 'frameworks', ('Pi 三大框架', 'Pi three frameworks'), 'coding'),
+    toc_items = [(1, 'frameworks', ('对应的架构概念', 'Matching architecture concepts'), 'coding'),
                  (2, 'pkgs', (f'{n_pkg} 个包与应用', f'{n_pkg} packages and the apps'), 'coding')]
     legend = f'''<div class="legend" id="legend"><h2>{T(("如何阅读这些图", "How to read the diagrams"))}</h2>
 <div class="chips">{''.join(f'<span class="chip L-{k}">{v}</span>' for k, v in LAYER_NAME.items())}</div>
@@ -1198,9 +1242,10 @@ def build_hub(n_slides):
     for sid in HUB_SECS:
         i += 1; s = V1[sid]; body.append(section(i, s)); toc_items.append((i, sid, s['title'], s['layer']))
     i += 1; body.append(stats_section(i)); toc_items.append((i, 'stats', ('仓库统计', 'Repository stats'), 'infra'))
-    toc = toc_build([(('总览', 'Overview'), toc_items[:2]), (('全局', 'Big picture'), toc_items[2:-1]), (('数据', 'Data'), toc_items[-1:])],
-                    [f'<a href="{P}roadmap/index.html">{T(("路线图与变更日志", "Roadmap & changelog"))}</a>',
+    toc = toc_build([(('源码篇', 'Source'), toc_items[:2]), (('全局', 'Big picture'), toc_items[2:-1]), (('数据', 'Data'), toc_items[-1:])],
+                    [f'<a href="{C}roadmap/index.html">{T(("路线图与变更日志", "Roadmap & changelog"))}</a>',
                      f'<a href="{P}slides.html">▶ {T((f"演示模式（{n_slides} 页）", f"Presentation ({n_slides} slides)"))}</a>',
+                     f'<a href="{P}arch/index.html">{T(("架构篇", "Architecture"))}</a>',
                      f'<a href="{GH}/tree/{REF}" target="_blank" rel="noopener">GitHub · {REF}</a>'])
     stat_cards = [(fmt(FACTS['packages']), ('个 workspace 包', 'workspace packages')), (f'{SRC_LOC/1000:.0f}k', ('行 TypeScript 源码', 'lines of TS source')),
                   (f'{TEST_LOC/1000:.0f}k', ('行测试代码', 'lines of tests')), (str(FACTS['providers']), ('个内置 LLM provider', 'built-in LLM providers')),
@@ -1219,16 +1264,17 @@ def build_hub(n_slides):
 <a class="eyebrow" href="{GH}/releases/tag/{REF}" target="_blank" rel="noopener"><b>{REF}</b>{T(SUBTITLE)} · {COMMIT_DATE[:10]}</a>
 <h1>{T(("图解 <grad>Pi Agent</grad>", "<grad>Pi Agent</grad>,<br>Illustrated"), cls="h1")}</h1>
 <p class="lead">{T((f"基于 Pi v{VERSION} 源码逐行核对的架构导读。总览页给出全局；{FACTS['packages']} 个包和 `apps/p4` 各有深挖子页面。CLI 是 `coding-agent`、`agent-core`、`pi-ai`、`tui`。`schema` 是新的共享底层。`chord`、`durable`、`env` 支撑 `apps/p4`（以及仍标为原型的 `apps/p2`）。v1.1.0 的 `protocol`、`client`、`server` 已从仓库删除。共 {len(FIGS)} 张手绘架构图，每个结论都链接到 `{REF}` 标签中的具体代码行。", f"An architecture walkthrough checked line by line against the Pi v{VERSION} source. This overview gives the big picture. All {FACTS['packages']} packages and `apps/p4` have a deep-dive page. The CLI is `coding-agent`, `agent-core`, `pi-ai` and `tui`. `schema` is the new shared base. `chord`, `durable` and `env` support `apps/p4` (and `apps/p2`, still marked as a prototype). `protocol`, `client` and `server` from v1.1.0 are gone from the tree. {len(FIGS)} hand-laid diagrams, and every claim links to the exact lines at tag `{REF}`."))}</p>
-<div class="cta"><a class="btn primary" href="{P}architecture/index.html">{T(("Pi 三大框架", "Pi three frameworks"))} →</a><a class="btn" href="#pkgs">{T((f"浏览 {n_pkg} 个包", f"Browse the {n_pkg} packages"))}</a><a class="btn" href="{P}blog/overview/index.html">{T(("长文版", "Blog"))}</a><a class="btn" href="{P}slides.html">{ICON["play"].replace("<svg", "<svg width=15 height=15")}{T((f"演示模式 · {n_slides} 页", f"Presentation · {n_slides} slides"))}</a></div>
+<div class="cta"><a class="btn primary" href="#pkgs">{T((f"浏览 {n_pkg} 个包", f"Browse the {n_pkg} packages"))} →</a><a class="btn" href="{P}arch/index.html">{T(("架构篇", "Architecture"))}</a><a class="btn" href="{P}blog/overview/index.html">{T(("长文版", "Blog"))}</a><a class="btn" href="{P}slides.html">{ICON["play"].replace("<svg", "<svg width=15 height=15")}{T((f"演示模式 · {n_slides} 页", f"Presentation · {n_slides} slides"))}</a></div>
 <div class="stats">{stats}</div></div>
 {stack}
 </div></section>'''
     moved_js = esc(json.dumps({k: f'packages/{s}/index.html#{k}' for k, s in MOVED.items()}))
-    page('index.html', (f'{SITE[0]} · {SUBTITLE[0]}', f'{SITE[1]} · {SUBTITLE[1]}'), ''.join(body[:2]) + legend + ''.join(body[2:]), 'hub', toc, hero=hero, body_attrs=f' data-moved="{moved_js}"')
+    page(f'{CODE}/index.html', (f'{SITE[0]} · {SUBTITLE[0]}', f'{SITE[1]} · {SUBTITLE[1]}'), ''.join(body[:2]) + legend + ''.join(body[2:]), 'code', toc, hero=hero, body_attrs=f' data-moved="{moved_js}"')
 
 # ---------------------------------------------------------------- roadmap + changelog
 def build_roadmap():
     P = '{P}'
+    C = '{C}'
     rows = ''.join(f'<tr><td><a class="chip L-{p["layer"]}" href="{pkg_href(P, p["slug"])}">{p["slug"]}</a></td><td><code>{p["npm"]}</code></td><td>{status_dot(p["status"])}</td><td class="col-role">{T(p["desc"])}</td></tr>' for p in PK)
     cnt = {s: sum(1 for p in PK if p['status'] == s) for s in ('done', 'partial', 'planned')}
     plan = f'''<p class="takeaway"><span class="tl">{T(("一句话结论", "Takeaway"))}</span>{T((f"信息架构 = 一个总览页 + 每个包一个子页面，全部使用同一个包模板。计划已完成：全部 {cnt['done']} 个包都已深挖（9 项模板齐全、各有 10 页演示），全站 {len(FIGS)} 张图。", f"Information architecture = one overview page + one page per package, all following the same package template. The plan is complete: all {cnt['done']} packages are fully covered (all nine template parts, a 10-slide deck each), {len(FIGS)} diagrams site-wide.") if cnt['done'] == len(PK) else (f"信息架构 = 一个总览页 + 每个包一个子页面，全部使用同一个包模板。当前 {cnt['done']} 个完成、{cnt['partial']} 个部分完成、{cnt['planned']} 个计划中（已有自动生成的占位页，链接全部有效）。", f"Information architecture = one overview page + one page per package, all following the same package template. Currently {cnt['done']} done, {cnt['partial']} partial and {cnt['planned']} planned (each already has a generated placeholder page, so every link works)."))}</p>
@@ -1304,12 +1350,12 @@ def build_roadmap():
     body, items = [], []
     for i, (sid, title, h, layer) in enumerate(secs, 1):
         body.append(sec_open(i, sid, layer, title, 'Roadmap' if i < 4 else 'Changelog') + h + '</section>'); items.append((i, sid, title, layer))
-    toc = toc_build([(('路线图', 'Roadmap'), items[:3]), (('变更日志', 'Changelog'), items[3:])], [f'<a href="{P}index.html">{T(("← 返回总览", "← Back to overview"))}</a>'])
-    hero = f'''<section class="phero L-coding"><div class="wrap">{crumbs(P, [(None, ("路线图", "Roadmap"))])}
+    toc = toc_build([(('路线图', 'Roadmap'), items[:3]), (('变更日志', 'Changelog'), items[3:])], [f'<a href="{C}index.html">{T(("← 返回源码篇", "← Back to Source"))}</a>'])
+    hero = f'''<section class="phero L-coding"><div class="wrap">{crumbs(P, [(C + "index.html", ("源码篇", "Source")), (None, ("路线图", "Roadmap"))])}
 <h1>{T(("路线图与变更日志", "Roadmap & changelog"))}<span class="npm">{SITE[1]} · Pi {REF}</span></h1>
 <p class="lead">{T(("站点如何组织、每个包的进度，以及这一版相对 v1.1.0 标签的变化。", "How the site is organised, where each package stands, and what changed relative to the v1.1.0 tag."))}</p>
 <div class="cta blog-cta"><a class="btn sm" href="{P}blog/roadmap/index.html">{T(("长文版", "Blog"))}</a></div></div></section>'''
-    page('roadmap/index.html', (f'路线图 · {SITE[0]}', f'Roadmap · {SITE[1]}'), ''.join(body), 'roadmap', toc, hero=hero)
+    page(f'{CODE}/roadmap/index.html', (f'路线图 · {SITE[0]}', f'Roadmap · {SITE[1]}'), ''.join(body), 'roadmap', toc, hero=hero)
 
 # ---------------------------------------------------------------- slides
 def render_deck(relpath, slides=None, **kw):
@@ -1339,7 +1385,7 @@ def pkg_deck(slug, mod):
             sl.append(dict(kind='wide', layer=s['layer'], diagram=k, kicker=kick, title=s['title'], note=s['points'][0]))
     sl.append(dict(kind='close', layer=p['layer'], kicker=('扩展点', 'Extension points'), title=(f'{slug} 的扩展点', f'Where to plug into {slug}'),
                    items=[((k, k), d, p['layer']) for k, d in mod.EXT_POINTS[:5]]))
-    render_deck(f'{pkg_folder(slug)}/{slug}/slides.html', sl, back='index.html', deck_title=(f'{slug} · {SITE[0]} · 演示', f'{slug} · {SITE[1]} · Slides'))
+    render_deck(f'{CODE}/{pkg_folder(slug)}/{slug}/slides.html', sl, back='index.html', deck_title=(f'{slug} · {SITE[0]} · 演示', f'{slug} · {SITE[1]} · Slides'))
     return len(sl)
 
 # ---------------------------------------------------------------- fonts (subset, offline)
@@ -1365,15 +1411,47 @@ def build_fonts(text):
         sub(path, f'cjk-{w}.woff2', None, cjk, idx)
     return len(cjk)
 
+def redirect_stub(relpath, target):
+    depth = relpath.count('/')
+    prefix = '../' * depth
+    href = prefix + target
+    html = f'''<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="refresh" content="0; url={esc(href)}">
+<link rel="canonical" href="{LIVE}{target}">
+<title>Moved · {SITE[1]}</title>
+<script src="{prefix}assets/prefs.js"></script>
+</head>
+<body>
+<p><span class="zh" lang="zh-CN">页面已移动到 <a href="{esc(href)}">{esc(target)}</a>。</span>
+<span class="en" lang="en">This page has moved to <a href="{esc(href)}">{esc(target)}</a>.</span></p>
+</body></html>'''
+    dst = OUT / relpath
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    dst.write_text(html)
+    PAGES.append(relpath)
+
+def write_redirects():
+    redirect_stub('architecture/index.html', 'arch/index.html')
+    redirect_stub('roadmap/index.html', f'{CODE}/roadmap/index.html')
+    for p in PK:
+        folder = pkg_folder(p['slug'])
+        redirect_stub(f'{folder}/{p["slug"]}/index.html', f'{CODE}/{folder}/{p["slug"]}/index.html')
+        redirect_stub(f'{folder}/{p["slug"]}/slides.html', f'{CODE}/{folder}/{p["slug"]}/slides.html')
+    frozen = OUT / 'code' / 'v1.1.0'
+    if frozen.exists():
+        for html in sorted(frozen.rglob('*.html')):
+            rel = html.relative_to(frozen).as_posix()
+            redirect_stub(f'v/v1.1.0/{rel}', f'code/v1.1.0/{rel}')
+
 def main():
     import tempfile, snapshot
     snap_hold = None
     repo_site = HERE.parent / 'site'
-    if (OUT / 'v').exists():
-        snap_hold = Path(tempfile.mkdtemp()) / 'v'
-        shutil.copytree(OUT / 'v', snap_hold)
-    elif (repo_site / 'v').exists() and OUT.resolve() != repo_site.resolve():
-        snap_hold = repo_site / 'v'
+    src = snapshot.existing_archive(OUT) or snapshot.existing_archive(repo_site)
+    if src:
+        snap_hold = Path(tempfile.mkdtemp()) / 'v1.1.0'
+        shutil.copytree(src, snap_hold)
     if OUT.exists(): shutil.rmtree(OUT)
     (OUT / 'assets').mkdir(parents=True)
     for f in (HERE / 'static').iterdir():
@@ -1434,17 +1512,22 @@ def main():
         if p['status'] == 'planned': build_stub(p['slug'])
     render_deck('slides.html')
     build_hub(len(SLIDES)); build_roadmap()
-    import arch
+    import arch, lobby
     arch.build(sys.modules[__name__])
+    lobby.build(sys.modules[__name__], len(SLIDES))
+    dest = OUT / 'code' / 'v1.1.0'
+    dest.parent.mkdir(parents=True, exist_ok=True)
     if snap_hold and Path(snap_hold).exists():
-        if (OUT / 'v').exists(): shutil.rmtree(OUT / 'v')
-        shutil.copytree(snap_hold, OUT / 'v')
+        if dest.exists(): shutil.rmtree(dest)
+        shutil.copytree(snap_hold, dest)
     else:
-        snapshot.archive_from_tag('v1.1.0', OUT / 'v' / 'v1.1.0')
-    snapshot.patch_tree(OUT / 'v' / 'v1.1.0', 'v1.1.0')
+        snapshot.archive_from_tag('v1.1.0', dest)
+    snapshot.patch_tree(dest, 'v1.1.0')
+    write_redirects()
     import blog
     blog.generate(sys.modules[__name__])
-    text = ''.join((OUT / r).read_text() for r in PAGES) + ''.join(p.read_text() for p in (OUT / 'assets').glob('*.js'))
+    latest_pages = [r for r in PAGES if r.startswith(CODE + '/') or r.startswith('arch/') or r in ('index.html', 'slides.html')]
+    text = ''.join((OUT / r).read_text() for r in latest_pages) + ''.join(p.read_text() for p in (OUT / 'assets').glob('*.js'))
     assert 'v1.10.0' in text
     for gone in ('packages/protocol/', 'packages/client/', 'packages/server/'):
         assert gone not in text, gone

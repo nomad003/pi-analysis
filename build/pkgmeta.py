@@ -22,6 +22,39 @@ PKGS = [
 ]
 GROUP_NAME = {'core': ('核心栈', 'Core stack'), 'capabilities': ('能力包', 'Capabilities'), 'runtime': ('持久化与运行时', 'Durable runtime'),
               'apps': ('应用', 'Apps'), 'tooling': ('工具链', 'Tooling')}
+# Four architectural lines for the Source Reference index. Order is the reading order.
+ARCH_LINES = [
+    ('base', ('共享底座', 'Shared Base'),
+     ('两条运行时都用的库，不是第三条产品线。', 'Libraries both runtimes use; not a third product line.'),
+     ['pi-ai', 'schema', 'codemode', 'mcp', 'telemetry']),
+    ('cli', ('CLI 线', 'CLI Line'),
+     ('单进程终端代理：coding-agent、agent-core、tui。', 'Single-process terminal agent: coding-agent, agent-core, tui.'),
+     ['agent-core', 'tui', 'coding-agent']),
+    ('platform', ('平台线', 'Platform Line'),
+     ('Durable 与 Chord，以及建在它们上面的 apps/p4（v1.11.0 起改名为 apps/roam / Pi Roam）。',
+      'Durable and Chord, plus apps/p4 built on them (renamed to apps/roam / Pi Roam in v1.11.0).'),
+     ['durable', 'chord', 'p4']),
+    ('eng', ('工程与评测', 'Engineering & Evals'),
+     ('远程执行环境与行为评测。', 'Remote execution environments and behavioural evals.'),
+     ['env', 'evals']),
+]
+# slug -> (line id, architecture concept path under site root, concept title)
+ARCH_CONCEPT = {
+    'pi-ai': ('base', 'arch/index.html', ('三大框架', 'Three frameworks')),
+    'schema': ('base', 'arch/index.html', ('三大框架', 'Three frameworks')),
+    'codemode': ('base', 'arch/tools/index.html', ('工具与执行', 'Tools & Execution')),
+    'mcp': ('base', 'arch/tools/index.html', ('工具与执行', 'Tools & Execution')),
+    'telemetry': ('base', 'arch/index.html', ('三大框架', 'Three frameworks')),
+    'agent-core': ('cli', 'arch/tools/index.html', ('工具与执行', 'Tools & Execution')),
+    'tui': ('cli', 'arch/index.html#cli', ('Pi CLI', 'Pi CLI')),
+    'coding-agent': ('cli', 'arch/session/index.html', ('会话与状态', 'Session & State')),
+    'durable': ('platform', 'arch/session/index.html', ('会话与状态', 'Session & State')),
+    'chord': ('platform', 'arch/extensions/index.html', ('扩展与进程', 'Extensions & Processes')),
+    'p4': ('platform', 'arch/collab/index.html', ('协作与权限', 'Collaboration & Roles')),
+    'env': ('eng', 'arch/index.html#roam', ('Pi Roam', 'Pi Roam')),
+    'evals': ('eng', 'arch/index.html', ('三大框架', 'Three frameworks')),
+}
+LINE_BY_ID = {lid: (name, blurb, slugs) for lid, name, blurb, slugs in ARCH_LINES}
 STATUS_NAME = {'done': ('已完成', 'Done'), 'partial': ('部分完成', 'Partial'), 'planned': ('计划中', 'Planned')}
 
 def load():
