@@ -489,7 +489,7 @@ def page(relpath, title_pair, body_html, active, toc_html=None, cur_slug=None, h
 <body data-title-zh="{esc(title_pair[0])}" data-title-en="{esc(title_pair[1])}"{body_attrs}>
 {topbar(prefix, active, cur_slug, toc=bool(toc_html))}
 {hero}
-<div class="wrap layout">{f'<aside class="toc" aria-label="Contents">{toc_html}</aside>' if toc_html else '<aside class="toc" aria-hidden="true"></aside>'}
+<div class="wrap layout{'' if toc_html else ' layout-cover'}">{f'<aside class="toc" aria-label="Contents">{toc_html}</aside>' if toc_html else ''}
 <main id="main">{DEFS}{body_html}
 {footer()}</main></div>
 <script src="{prefix}assets/dg.js"></script><script src="{prefix}assets/site.js"></script>

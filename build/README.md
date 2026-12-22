@@ -11,14 +11,14 @@ release tag `v1.10.0` (`23b38e60d`).
 - Status: two-plane site. Versionless Architecture at `/arch/`. Latest source snapshot at `/code/v1.10.0/` with 12 packages plus `apps/p4`. `protocol`, `client` and `server` are not in this tag.
 - Latest snapshot: `build/` always generates the current Pi tag under `code/v1.10.0/`. Frozen editions live in `../site/code/<tag>/` and are not rebuilt from this tree.
 - Architecture plane: `arch.py` writes `arch/` (three frameworks, four mechanism pages, evolution). Conceptual `fw_*` diagrams. No source line numbers. No version switcher.
-- Homepage: `lobby.py` writes a thin `/` with the two-plane map and the two primary entries.
+- Homepage: `lobby.py` writes a full-width editorial cover at `/` with stats, the three frameworks, the two-plane map, guided reading paths, and the version timeline.
 - Version switcher: `versions.json` is copied to `assets/versions.json`. The switcher appears only inside `/code/`.
 - Build: `PI_OUT=../site python3 build.py`. The same run writes the interactive site, `site/blog/` and `../blog/` (Markdown + SVG), then restores archived snapshots under `site/code/` and writes redirect stubs for the old top-level paths. Verify links: `PI_SITE=../site python3 -c "import shoot2; print(shoot2.link_check())"`. `pages.json` includes the blog pages, redirect stubs and the archived snapshot pages.
 
 ## Two-plane information architecture
 
 ```
-/index.html                      thin lobby: map, Architecture entry, Source entry
+/index.html                      editorial cover: stats, frameworks, two-plane map, reading paths
 /arch/                           versionless Architecture plane
 /arch/session|tools|extensions|collab|evolution/
 /code/v1.10.0/                   latest Source Reference snapshot
