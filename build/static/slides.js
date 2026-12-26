@@ -24,7 +24,14 @@
     document.querySelectorAll('[data-i18n-title]').forEach((b) => { const [z, e] = b.dataset.i18nTitle.split('|'); b.title = zh() ? z : e; b.setAttribute('aria-label', b.title); });
     document.title = zh() ? document.body.dataset.titleZh : document.body.dataset.titleEn;
   }
-  async function toggleTheme() { d.dataset.theme = d.dataset.theme === 'dark' ? 'light' : 'dark'; save('pi-theme', d.dataset.theme); }
+  async function toggleTheme() {
+    d.dataset.theme = d.dataset.theme === 'dark' ? 'light' : 'dark';
+    d.style.colorScheme = d.dataset.theme;
+    save('theme', d.dataset.theme);
+    save('pi-theme', d.dataset.theme);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', d.dataset.theme === 'dark' ? '#101012' : '#F7F6F3');
+  }
   function toggleLang() { d.dataset.lang = zh() ? 'en' : 'zh'; d.lang = zh() ? 'zh-CN' : 'en'; save('pi-lang', d.dataset.lang); syncText(); }
   function fullscreen() { if (document.fullscreenElement) document.exitFullscreen(); else d.requestFullscreen?.().catch(() => {}); }
   const ov = document.getElementById('overview');

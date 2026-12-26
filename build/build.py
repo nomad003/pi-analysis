@@ -443,8 +443,9 @@ def topbar(prefix, active, cur_slug=None, toc=True):
 <div class="tools">
 <a class="btn sm" href="{prefix}slides.html">{ICON["play"].replace("<svg", "<svg width=14 height=14")}<span class="t2">{T(("演示", "Slides"))}</span></a>
 <div class="seg" role="group" aria-label="Language"><button type="button" data-set-lang="zh">中</button><button type="button" data-set-lang="en">EN</button></div>
-<button class="iconbtn" id="theme-btn" type="button" data-i18n-title="切换明暗|Toggle theme"><span class="th-moon">{ICON["moon"]}</span><span class="th-sun">{ICON["sun"]}</span></button>
-<a class="iconbtn gh" href="{GH}/tree/{REF}" target="_blank" rel="noopener" data-i18n-title="GitHub 源码（{REF}）|Source on GitHub ({REF})">{ICON["gh"]}</a>
+<button class="btn" id="theme-btn" type="button" aria-pressed="false" data-i18n-title="切换明暗|Toggle theme"><span class="when-light"><span class="zh" lang="zh-CN">深色</span><span class="en" lang="en">Dark</span></span><span class="when-dark"><span class="zh" lang="zh-CN">浅色</span><span class="en" lang="en">Light</span></span></button>
+<a class="home-link" rel="noreferrer" href="https://nomad003.github.io/"><span class="zh" lang="zh-CN">Nomad 主页</span><span class="en" lang="en">Nomad</span></a>
+<a class="btn primary gh" href="{GH}/tree/{REF}" target="_blank" rel="noopener" data-i18n-title="GitHub 源码（{REF}）|Source on GitHub ({REF})">GitHub</a>
 </div></div><div class="progress"></div></header>'''
 
 def crumbs(prefix, items):
@@ -472,7 +473,23 @@ def HEAD(prefix, title_pair, css, extra='', desc=None, path=''):
 <meta property="og:title" content="{esc(title_pair[1])}"><meta property="og:description" content="{esc(d)}">
 <meta property="og:url" content="{canon}">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0d12'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23a78bfa' font-family='serif'%3E%CF%80%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#F7F6F3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b63d3'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='%23ffffff' font-family='serif'%3E%CF%80%3C/text%3E%3C/svg%3E">
+<script>
+(function () {{
+  try {{
+    var q = new URLSearchParams(location.search).get("theme");
+    var s = localStorage.getItem("theme") || localStorage.getItem("pi-theme");
+    var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var t = q === "light" || q === "dark" ? q : (s === "light" || s === "dark" ? s : (document.documentElement.dataset.defaultTheme || (dark ? "dark" : "light")));
+    var el = document.documentElement;
+    el.setAttribute("data-theme", t);
+    el.style.colorScheme = t;
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", t === "dark" ? "#101012" : "#F7F6F3");
+  }} catch (e) {{}}
+}})();
+</script>
 <script src="{prefix}assets/prefs.js"></script>
 <link rel="stylesheet" href="{prefix}assets/base.css">{''.join(f'<link rel="stylesheet" href="{prefix}assets/{c}">' for c in css)}
 </head>'''
@@ -1420,6 +1437,20 @@ def redirect_stub(relpath, target):
 <meta http-equiv="refresh" content="0; url={esc(href)}">
 <link rel="canonical" href="{LIVE}{target}">
 <title>Moved · {SITE[1]}</title>
+<meta name="theme-color" content="#F7F6F3">
+<script>
+(function () {{
+  try {{
+    var q = new URLSearchParams(location.search).get("theme");
+    var s = localStorage.getItem("theme") || localStorage.getItem("pi-theme");
+    var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var t = q === "light" || q === "dark" ? q : (s === "light" || s === "dark" ? s : (dark ? "dark" : "light"));
+    var el = document.documentElement;
+    el.setAttribute("data-theme", t);
+    el.style.colorScheme = t;
+  }} catch (e) {{}}
+}})();
+</script>
 <script src="{prefix}assets/prefs.js"></script>
 </head>
 <body>

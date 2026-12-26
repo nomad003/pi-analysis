@@ -3,6 +3,22 @@
 <meta http-equiv="refresh" content="0; url=../../../../code/v1.1.0/packages/server/index.html">
 <link rel="canonical" href="https://pi-analysis-apv.pages.dev/code/v1.1.0/packages/server/index.html">
 <title>Moved · Pi Agent, Illustrated</title>
+<meta name="theme-color" content="#F7F6F3">
+<script>
+(function () {
+  try {
+    var q = new URLSearchParams(location.search).get("theme");
+    var s = localStorage.getItem("theme") || localStorage.getItem("pi-theme");
+    var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var t = q === "light" || q === "dark" ? q : (s === "light" || s === "dark" ? s : (document.documentElement.dataset.defaultTheme || (dark ? "dark" : "light")));
+    var el = document.documentElement;
+    el.setAttribute("data-theme", t);
+    el.style.colorScheme = t;
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", t === "dark" ? "#101012" : "#F7F6F3");
+  } catch (e) {}
+})();
+</script>
 <script src="../../../../assets/prefs.js"></script>
 </head>
 <body>

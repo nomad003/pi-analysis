@@ -25,7 +25,7 @@ body.deck{background:var(--bg);font-size:16px}
 /* title */
 .k-title{justify-content:center;background:radial-gradient(900px 500px at 80% 20%,color-mix(in srgb,var(--coding) 22%,transparent),transparent 70%),color-mix(in srgb,var(--surface) 72%,transparent)}
 .title-wrap{position:relative;z-index:2}
-.k-title h1{font-size:150px;line-height:1;letter-spacing:-.055em;font-weight:780;margin:34px 0 18px;background:linear-gradient(100deg,var(--text) 10%,var(--coding) 55%,var(--agent) 80%,var(--ai));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:10px}
+.k-title h1{font-size:150px;line-height:1;letter-spacing:-.04em;font-weight:650;margin:34px 0 18px;color:var(--text);padding-bottom:10px}
 .title-sub{font-size:40px;color:var(--text-2);margin:0 0 44px;letter-spacing:-.015em}
 .title-layers{display:flex;gap:12px;flex-wrap:wrap}
 .title-layers .chip{font-size:17px;padding:9px 15px}
@@ -113,7 +113,7 @@ body.idle .hud{opacity:0}
 .count{font:500 14px var(--mono);color:var(--text-3);padding:8px 14px;border-radius:12px;background:color-mix(in srgb,var(--surface) 85%,transparent);border:1px solid var(--border)}
 .count b{color:var(--text);font-weight:600}
 .bar-progress{position:fixed;left:0;right:0;top:0;height:3px;z-index:21;background:transparent}
-.bar-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--coding),var(--agent),var(--ai));transition:width .4s cubic-bezier(.2,.7,.2,1)}
+.bar-progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s cubic-bezier(.2,.7,.2,1)}
 .overview{position:fixed;inset:0;z-index:40;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(16px);display:grid;place-items:center;padding:30px}
 .overview[hidden]{display:none}
 .ov-in{width:min(1100px,100%);max-height:100%;overflow:auto}
