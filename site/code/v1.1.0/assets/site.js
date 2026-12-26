@@ -7,12 +7,25 @@
     document.querySelectorAll('[data-set-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setLang === d.dataset.lang)));
     document.querySelectorAll('[data-i18n-title]').forEach((b) => { const [z, e] = b.dataset.i18nTitle.split('|'); b.title = zh() ? z : e; b.setAttribute('aria-label', b.title); });
     document.title = zh() ? document.body.dataset.titleZh : document.body.dataset.titleEn;
+    const themeBtn = document.getElementById('theme-btn');
+    if (themeBtn) {
+      const dark = d.dataset.theme === 'dark';
+      themeBtn.setAttribute('aria-pressed', String(dark));
+      themeBtn.setAttribute('aria-label', dark ? (zh() ? '切换到浅色' : 'Switch to light') : (zh() ? '切换到深色' : 'Switch to dark'));
+    }
   }
   document.querySelectorAll('[data-set-lang]').forEach((b) => b.addEventListener('click', () => {
     d.dataset.lang = b.dataset.setLang; d.lang = b.dataset.setLang === 'en' ? 'en' : 'zh-CN'; save('pi-lang', d.dataset.lang); syncButtons(); fitDiagrams();
   }));
-  document.getElementById('theme-btn').addEventListener('click', async () => {
-    d.dataset.theme = d.dataset.theme === 'dark' ? 'light' : 'dark'; save('pi-theme', d.dataset.theme);
+  const themeBtn = document.getElementById('theme-btn');
+  if (themeBtn) themeBtn.addEventListener('click', () => {
+    d.dataset.theme = d.dataset.theme === 'dark' ? 'light' : 'dark';
+    d.style.colorScheme = d.dataset.theme;
+    save('theme', d.dataset.theme);
+    save('pi-theme', d.dataset.theme);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', d.dataset.theme === 'dark' ? '#101012' : '#F7F6F3');
+    syncButtons();
   });
 
   /* mobile TOC drawer */
@@ -71,6 +84,11 @@
   if (sw) {
     document.addEventListener('click', (e) => { if (sw.open && !e.target.closest('.pkgsw')) sw.open = false; });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sw.open) { sw.open = false; sw.querySelector('summary').focus(); } });
+  }
+  const vw = document.querySelector('.versw');
+  if (vw) {
+    document.addEventListener('click', (e) => { if (vw.open && !e.target.closest('.versw')) vw.open = false; });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && vw.open) { vw.open = false; vw.querySelector('summary').focus(); } });
   }
   /* v1 deep links (index.html#loop …) now live on package pages */
   const moved = document.body.dataset.moved ? JSON.parse(document.body.dataset.moved) : null;

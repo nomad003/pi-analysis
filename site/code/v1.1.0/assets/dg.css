@@ -1,8 +1,8 @@
 /* Hand-drawn SVG diagram system: one palette (layer tokens from base.css), light + dark via CSS variables */
-:root{--dg-grid:#e3e7ee;--dg-card:#fbfcfe;--dg-card-top:#ffffff;--dg-card-stroke:#dde2ea;--dg-edge:#97a1b2;--dg-edge-2:#c3cad6;
-  --dg-shadow:rgba(15,23,42,.10);--dg-shadow2:rgba(15,23,42,.07);--dg-step-text:#ffffff;--dg-label:#ffffff;--dg-band:#f6f7f9;--dg-fx:rgba(255,255,255,.95);--accent-c:#6b4cf6}
-:root[data-theme=dark]{--dg-grid:#1b1f29;--dg-card:#131720;--dg-card-top:#181d28;--dg-card-stroke:#2a3141;--dg-edge:#5f6a7e;--dg-edge-2:#3a4252;
-  --dg-shadow:rgba(0,0,0,.55);--dg-shadow2:rgba(0,0,0,.35);--dg-step-text:#0b0d12;--dg-label:#0f1218;--dg-band:#10131a;--dg-fx:rgba(255,255,255,.75);--accent-c:#a78bfa}
+:root{--dg-grid:#e4e0d8;--dg-card:#fffcf8;--dg-card-top:#ffffff;--dg-card-stroke:#d4cfc5;--dg-edge:#8a847a;--dg-edge-2:#c4bfb5;
+  --dg-shadow:rgba(28,27,25,.10);--dg-shadow2:rgba(28,27,25,.07);--dg-step-text:#ffffff;--dg-label:#fffcf8;--dg-band:#f7f6f3;--dg-fx:rgba(255,255,255,.95);--accent-c:#5b63d3}
+:root[data-theme=dark]{--dg-grid:#2a2a30;--dg-card:#17171a;--dg-card-top:#1c1c20;--dg-card-stroke:#3a3a42;--dg-edge:#8a8a84;--dg-edge-2:#3a3a42;
+  --dg-shadow:rgba(0,0,0,.55);--dg-shadow2:rgba(0,0,0,.35);--dg-step-text:#101012;--dg-label:#17171a;--dg-band:#1c1c20;--dg-fx:rgba(255,255,255,.75);--accent-c:#8c93f2}
 .dg{line-height:1}
 .dg svg.pd{display:block;margin:0 auto;height:auto;max-width:100%}
 .pd{font-family:var(--font);user-select:none;-webkit-user-select:none}

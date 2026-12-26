@@ -143,14 +143,12 @@ def build(B, n_slides):
 </div>'''
 
     body = f'''<section class="sec L-coding" id="frameworks" aria-labelledby="h-frameworks">
-<div class="sec-meta"><span class="sec-no">01</span></div>
-<h2 id="h-frameworks">{T(("三大框架", "Three frameworks"))}</h2>
+<div class="sec-h"><div><p class="sec-k">Frameworks</p><h2 id="h-frameworks">{T(("三大框架", "Three frameworks"))}</h2></div></div>
 <p class="takeaway"><span class="tl">{T(("一句话结论", "Takeaway"))}</span>{T(("Pi 不是一条产品线的三代。CLI 是轻量终端代理，Durable 是可嵌入运行时，Roam 是建在 Durable 与 Chord 上的自托管平台，并且不取代 CLI。", "Pi is not three generations of one product. The CLI is a lightweight terminal agent, Durable is an embeddable runtime, and Roam is the self-hosted platform built on Durable and Chord. Roam does not replace the CLI."))}</p>
 {fw_cards}
 </section>
 <section class="sec L-agent" id="planes" aria-labelledby="h-planes">
-<div class="sec-meta"><span class="sec-no">02</span></div>
-<h2 id="h-planes">{T(("两个阅读平面", "Two reading planes"))}</h2>
+<div class="sec-h"><div><p class="sec-k">Planes</p><h2 id="h-planes">{T(("两个阅读平面", "Two reading planes"))}</h2></div></div>
 <p class="takeaway"><span class="tl">{T(("一句话结论", "Takeaway"))}</span>{T(("架构篇讲为什么，源码篇对照某一版代码看怎么写。版本切换只发生在源码篇。", "Architecture explains why; Source Reference shows how one snapshot is written. Version switching happens only inside Source."))}</p>
 {diagram}
 <div class="lobby-cards">
@@ -171,27 +169,24 @@ def build(B, n_slides):
 </div>
 </section>
 <section class="sec L-ext" id="paths" aria-labelledby="h-paths">
-<div class="sec-meta"><span class="sec-no">03</span></div>
-<h2 id="h-paths">{T(("按意图阅读", "Read by intent"))}</h2>
+<div class="sec-h"><div><p class="sec-k">Paths</p><h2 id="h-paths">{T(("按意图阅读", "Read by intent"))}</h2></div></div>
 <p class="takeaway"><span class="tl">{T(("一句话结论", "Takeaway"))}</span>{T(("三条短路径对应三种来意：先建立全局，再改 CLI，或去做长驻 / 多用户平台。", "Three short paths match three reasons to visit: get the global picture, work on the CLI, or build a long-running / multi-user platform."))}</p>
 {paths}
 </section>
 <section class="sec L-infra" id="timeline" aria-labelledby="h-timeline">
-<div class="sec-meta"><span class="sec-no">04</span></div>
-<h2 id="h-timeline">{T(("版本演进", "Version evolution"))}</h2>
+<div class="sec-h"><div><p class="sec-k">Timeline</p><h2 id="h-timeline">{T(("版本演进", "Version evolution"))}</h2></div></div>
 <p class="takeaway"><span class="tl">{T(("一句话结论", "Takeaway"))}</span>{T(("从单机 CLI，到双运行时加 P4 平台，再到 Roam 公开 Alpha。源码快照停在 v1.10.0；v1.11.0 的改名写在架构演进线。", "From a single-machine CLI, to dual runtimes plus the P4 platform, to the Roam Public Alpha. Source snapshots stop at v1.10.0; the v1.11.0 rename is written on the architecture evolution page."))}</p>
 {timeline}
 </section>
 <section class="sec L-ai" id="derived" aria-labelledby="h-derived">
-<div class="sec-meta"><span class="sec-no">05</span></div>
-<h2 id="h-derived">{T(("衍生阅读", "Derived reading"))}</h2>
+<div class="sec-h"><div><p class="sec-k">Reading</p><h2 id="h-derived">{T(("衍生阅读", "Derived reading"))}</h2></div></div>
 {derived}
 </section>'''
 
     hero = f'''<section class="hero" id="top"><div class="wrap"><div>
-<span class="eyebrow">{T(("导读封面 · 版本无关入口", "Guided cover · version-independent entry"))}</span>
-<h1>{T(("图解 <grad>Pi Agent</grad>", "<grad>Pi Agent</grad>,<br>Illustrated"), cls="h1")}</h1>
-<p class="lead">{T(("六十秒看清 Pi：三条并行框架、两个阅读平面，以及从单机 CLI 到 Roam 的演进。先建立心智模型，再按快照对照源码。", "See Pi in sixty seconds: three parallel frameworks, two reading planes, and the path from a single-machine CLI to Roam. Build the mental model first, then read one source snapshot."))}</p>
+<p class="kicker"><span>{T(("导读封面", "Guided cover"))}</span><span class="dot" aria-hidden="true"></span><span>{T(("版本无关入口", "Version-independent entry"))}</span></p>
+<h1>{T(("图解 Pi Agent", "Pi Agent, Illustrated"), cls="h1")}</h1>
+<p class="lead lede">{T(("六十秒看清 Pi：三条并行框架、两个阅读平面，以及从单机 CLI 到 Roam 的演进。先建立心智模型，再按快照对照源码。", "See Pi in sixty seconds: three parallel frameworks, two reading planes, and the path from a single-machine CLI to Roam. Build the mental model first, then read one source snapshot."))}</p>
 <div class="cta"><a class="btn primary" href="{P}arch/index.html">{T(("架构篇", "Architecture"))} →</a><a class="btn" href="{C}index.html">{T(("源码篇 v1.10.0", "Source v1.10.0"))}</a><a class="btn" href="{P}blog/index.html">{T(("长文版", "Blog"))}</a><a class="btn" href="{P}slides.html">{T(("幻灯片", "Slides"))}</a></div>
 <div class="stats" aria-label="Site facts">{stats}</div>
 </div></div></section>'''
