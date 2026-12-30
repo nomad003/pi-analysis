@@ -1,8 +1,8 @@
 /* Hand-drawn SVG diagram system: one palette (layer tokens from base.css), light + dark via CSS variables */
-:root{--dg-grid:#e4e0d8;--dg-card:#fffcf8;--dg-card-top:#ffffff;--dg-card-stroke:#d4cfc5;--dg-edge:#8a847a;--dg-edge-2:#c4bfb5;
-  --dg-shadow:rgba(28,27,25,.10);--dg-shadow2:rgba(28,27,25,.07);--dg-step-text:#ffffff;--dg-label:#fffcf8;--dg-band:#f7f6f3;--dg-fx:rgba(255,255,255,.95);--accent-c:#5b63d3}
-:root[data-theme=dark]{--dg-grid:#2a2a30;--dg-card:#17171a;--dg-card-top:#1c1c20;--dg-card-stroke:#3a3a42;--dg-edge:#8a8a84;--dg-edge-2:#3a3a42;
-  --dg-shadow:rgba(0,0,0,.55);--dg-shadow2:rgba(0,0,0,.35);--dg-step-text:#101012;--dg-label:#17171a;--dg-band:#1c1c20;--dg-fx:rgba(255,255,255,.75);--accent-c:#8c93f2}
+:root{--dg-grid:#e0d5c3;--dg-card:#fbf8f1;--dg-card-top:#fbf8f1;--dg-card-stroke:#cbbca6;--dg-edge:#7d7061;--dg-edge-2:#cbbca6;
+  --dg-shadow:rgba(33,28,23,.10);--dg-shadow2:rgba(33,28,23,.07);--dg-step-text:#ffffff;--dg-label:#fbf8f1;--dg-band:#f4ede1;--dg-fx:rgba(251,248,241,.95);--accent-c:#c45a2d}
+:root[data-theme=dark]{--dg-grid:#342c26;--dg-card:#1d1815;--dg-card-top:#26201c;--dg-card-stroke:#483d35;--dg-edge:#9a8c7c;--dg-edge-2:#483d35;
+  --dg-shadow:rgba(0,0,0,.55);--dg-shadow2:rgba(0,0,0,.35);--dg-step-text:#14110f;--dg-label:#1d1815;--dg-band:#26201c;--dg-fx:rgba(243,236,226,.75);--accent-c:#e07b4f}
 .dg{line-height:1}
 .dg svg.pd{display:block;margin:0 auto;height:auto;max-width:100%}
 .pd{font-family:var(--font);user-select:none;-webkit-user-select:none}
@@ -14,8 +14,7 @@
 .pd .c-agent{--c:var(--agent);--cb:var(--agent-bg);--cf:var(--agent-fg)}
 .pd .c-ai{--c:var(--ai);--cb:var(--ai-bg);--cf:var(--ai-fg)}
 .pd .c-tui{--c:var(--tui);--cb:var(--tui-bg);--cf:var(--tui-fg)}
-.pd .c-infra{--c:#8b95a7;--cb:var(--infra-bg);--cf:var(--infra-fg)}
-:root[data-theme=dark] .pd .c-infra{--c:#7d889c}
+.pd .c-infra{--c:var(--infra);--cb:var(--infra-bg);--cf:var(--infra-fg)}
 .pd .c-err{--c:var(--err);--cb:color-mix(in srgb,var(--err) 10%,var(--surface));--cf:var(--err)}
 .pd .c-accent{--c:var(--accent-c);--cb:var(--accent-soft);--cf:var(--accent)}
 .pd .c-term{--c:var(--text);--cb:var(--text);--cf:var(--bg)}
