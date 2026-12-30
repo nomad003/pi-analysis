@@ -473,8 +473,8 @@ def HEAD(prefix, title_pair, css, extra='', desc=None, path=''):
 <meta property="og:title" content="{esc(title_pair[1])}"><meta property="og:description" content="{esc(d)}">
 <meta property="og:url" content="{canon}">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F7F6F3">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b63d3'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='%23ffffff' font-family='serif'%3E%CF%80%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#F4EDE1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b04d24'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='%23ffffff' font-family='serif'%3E%CF%80%3C/text%3E%3C/svg%3E">
 <script>
 (function () {{
   try {{
@@ -486,7 +486,7 @@ def HEAD(prefix, title_pair, css, extra='', desc=None, path=''):
     el.setAttribute("data-theme", t);
     el.style.colorScheme = t;
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", t === "dark" ? "#101012" : "#F7F6F3");
+    if (meta) meta.setAttribute("content", t === "dark" ? "#14110F" : "#F4EDE1");
   }} catch (e) {{}}
 }})();
 </script>
@@ -1437,7 +1437,7 @@ def redirect_stub(relpath, target):
 <meta http-equiv="refresh" content="0; url={esc(href)}">
 <link rel="canonical" href="{LIVE}{target}">
 <title>Moved · {SITE[1]}</title>
-<meta name="theme-color" content="#F7F6F3">
+<meta name="theme-color" content="#F4EDE1">
 <script>
 (function () {{
   try {{

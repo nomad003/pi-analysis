@@ -24,7 +24,7 @@
     save('theme', d.dataset.theme);
     save('pi-theme', d.dataset.theme);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', d.dataset.theme === 'dark' ? '#101012' : '#F7F6F3');
+    if (meta) meta.setAttribute('content', d.dataset.theme === 'dark' ? '#14110F' : '#F4EDE1');
     syncButtons();
   });
 

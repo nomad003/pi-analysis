@@ -13,5 +13,5 @@
   d.dataset.lang = l === 'en' ? 'en' : 'zh';
   d.lang = d.dataset.lang === 'en' ? 'en' : 'zh-CN';
   var meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', t === 'dark' ? '#101012' : '#F7F6F3');
+  if (meta) meta.setAttribute('content', t === 'dark' ? '#14110F' : '#F4EDE1');
 })();

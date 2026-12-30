@@ -405,7 +405,7 @@ def provider_api_map():
 
 API_ORDER = ['openai-completions', 'anthropic-messages', 'openai-responses', 'google-generative-ai', 'azure-openai-responses', 'openai-codex-responses',
              'mistral-conversations', 'google-vertex', 'bedrock-converse-stream', 'google-interactions', 'pi-messages']
-API_COL = ['#10b981', '#d97757', '#0ea5e9', '#4f7cf7', '#6366f1', '#14b8a6', '#f59e0b', '#a855f7', '#ef8a1a', '#ec4899', '#84cc16']
+API_COL = ['#526e5c', '#c45a2d', '#3e6b6d', '#b87d28', '#8c4a56', '#6a4e3d', '#7d7061', '#a35a3a', '#4f6a58', '#8a6238', '#5c6b4a']
 
 @reg
 def providers():
